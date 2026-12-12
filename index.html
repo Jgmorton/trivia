@@ -226,7 +226,7 @@ const POOL=[
 {c:"Gridiron Lore",q:"Known as Papa Bear, he founded, owned and coached the Chicago Bears.",a:"George Halas",al:["halas"]},
 {c:"Gridiron Lore",q:"The Kansas Comet scored six touchdowns in one game for the Bears as a rookie in 1965.",a:"Gale Sayers",al:["sayers"]},
 {c:"Gridiron Lore",q:"The Bears got this quarterback from Denver in 2009 for a package including two first-round picks.",a:"Jay Cutler",al:["cutler"]},
-{c:"Gridiron Lore",q:"The \"Double Doink\" that ended the Bears' season in January 2019 came off this kicker's foot.",a:"Cody Parkey",al:["parkey","parky"]},
+{c:"Gridiron Lore",q:"The \"Double Doink\" that ended the Bears' season in January 2019 came off this kicker's foot.",a:"Cody Parkey",al:["parkey"]},
 {c:"Gridiron Lore",q:"The Colts took him first overall in 1998, one pick ahead of Ryan Leaf.",a:"Peyton Manning",al:["peyton","manning"]},
 {c:"Gridiron Lore",q:"In 2008 this team became the first to finish a season 0-16.",a:"Detroit Lions",al:["lions"]},
 {c:"Gridiron Lore",q:"This Giants receiver's one-handed touchdown catch against Dallas in 2014 became an instant classic.",a:"Odell Beckham Jr.",al:["odell beckham","beckham","obj","odell"]},
@@ -379,13 +379,24 @@ const POOL=[
 {c:"By the Numbers",q:"An NFL regular season has had this many games per team since 2021.",a:"17",al:["seventeen"]}
 ];
 const N_QUESTIONS=10, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3;
-function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^the /,"");}
-function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
-function isRight(text,Q){const g=norm(text);if(!g)return false;const opts=[Q.a].concat(Q.al||[]).map(norm);const gs=g.replace(/ /g,"");
-  for(const o of opts){if(g===o)return true;const os=o.replace(/ /g,"");if(gs===os)return true;
-    if(/^[0-9]+$/.test(os))continue;
-    const tol=os.length<=4?0:os.length<=9?1:2;if(tol&&gs[0]===os[0]&&lev(gs,os)<=tol)return true;
-    if(o.length>=4&&g.split(" ").length<=4&&(" "+g).endsWith(" "+o))return true;}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^(the|a|an) /,"");}
+// Edit distance where swapping two neighbouring letters counts as one slip.
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+  return d[m][n];}
+const NOT_SURNAMES=new Set(["field","park","center","stadium","championship","special","curtain","eaters","beach","corner","jump","union","state","college","city","united","open","masters","downs","garros","strike","dame","game","chicago","brickyard"]);
+function closeTo(g,o){if(g===o)return true;if(/^[0-9]+$/.test(o)||/^[0-9]+$/.test(g))return false;const n=o.length;if(n<=3)return false;const d=lev(g,o);
+  if(d===1)return n>=6||g[0]===o[0];if(d===2)return n>=8&&Math.abs(g.length-n)<=1&&g[0]===o[0];return false;}
+function isRight(text,Q){const g=norm(text);if(!g)return false;const gs=g.replace(/ /g,""),words=g.split(" ");
+  const opts=[Q.a].concat(Q.al||[]).map(norm);
+  for(const o of opts){const ow=o.split(" "),os=o.replace(/ /g,"");if(gs===os)return true;
+    if(ow.length===words.length&&ow.every((w,i)=>closeTo(words[i],w)))return true;
+    if(ow.length!==words.length&&os.length>=9&&closeTo(gs,os))return true;
+    if(o.length>=4&&words.length<=4&&(" "+g).endsWith(" "+o))return true;}
+  // A last name on its own is enough, typos included.
+  const aw=norm(Q.a).split(" ").filter(w=>w!=="jr"&&w!=="sr");const last=aw[aw.length-1];
+  if(words.length===1&&aw.length>=2&&aw.length<=3&&last.length>=4&&!NOT_SURNAMES.has(last)&&Q.c!=="Sports on Screen"&&closeTo(gs,last))return true;
   return false;}
 
 // ---------- Game state, derived from the room's ordered event log ----------
@@ -435,7 +446,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=3;
+const VER=4;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-300)));}
 let rejoined=false;
