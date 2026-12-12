@@ -144,77 +144,239 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
 <script>
 "use strict";
 const POOL=[
-{c:"Gridiron Lore",q:"This team recorded \"The Super Bowl Shuffle\" before it had even won the 1985 title.",a:"Chicago Bears",al:["bears","chicago"]},
-{c:"Gridiron Lore",q:"The Immaculate Reception in 1972 was caught by this Steelers rookie running back.",a:"Franco Harris",al:["harris"]},
-{c:"Gridiron Lore",q:"Scott Norwood's \"wide right\" kick sank this team in Super Bowl XXV.",a:"Buffalo Bills",al:["bills","buffalo"]},
-{c:"Gridiron Lore",q:"Known as Broadway Joe, he guaranteed a Jets win in Super Bowl III and delivered.",a:"Joe Namath",al:["namath","nameth"]},
-{c:"Gridiron Lore",q:"Mr. Irrelevant of the 2022 draft, he took the 49ers to the NFC title game as a rookie.",a:"Brock Purdy",al:["purdy"]},
-{c:"Gridiron Lore",q:"This 335-pound Bears rookie, nicknamed for a kitchen appliance, scored a touchdown in Super Bowl XX.",a:"William Perry",al:["perry","the refrigerator","refrigerator","the fridge","fridge","william refrigerator perry"]},
-{c:"Gridiron Lore",q:"The Music City Miracle in January 2000 lifted this team past Buffalo.",a:"Tennessee Titans",al:["titans","tennessee"]},
-{c:"Gridiron Lore",q:"David Tyree's helmet catch helped this team spoil the Patriots' perfect season.",a:"New York Giants",al:["giants","ny giants"]},
-{c:"Gridiron Lore",q:"He ran for 2,105 yards with the Rams in 1984, still the single-season record.",a:"Eric Dickerson",al:["dickerson"]},
-{c:"Gridiron Lore",q:"This coach's Miami Dolphins went a perfect 17-0 in 1972.",a:"Don Shula",al:["shula"]},
-{c:"Gridiron Lore",q:"\"The Catch\" in the 1981 NFC title game went from Joe Montana to this 49ers receiver.",a:"Dwight Clark",al:["clark","clarke"]},
-{c:"Gridiron Lore",q:"Nicknamed Sweetness, this Bear retired in 1987 as the NFL's all-time leading rusher.",a:"Walter Payton",al:["payton","peyton"]},
-{c:"Gridiron Lore",q:"The Colts left this city on moving vans in the middle of a March night in 1984.",a:"Baltimore",al:["baltimore maryland"]},
-{c:"Gridiron Lore",q:"The Vikings' fearsome 1970s defensive line shared this nickname with a 1958 novelty song.",a:"Purple People Eaters",al:["the purple people eaters","purple people eater"]},
-{c:"Gridiron Lore",q:"The only Super Bowl MVP from a losing team, this Cowboys linebacker won it in Super Bowl V.",a:"Chuck Howley",al:["howley","howly"]},
-{c:"Gridiron Lore",q:"Leon Lett's early celebration in Super Bowl XXVII was ruined by this hustling Bills receiver.",a:"Don Beebe",al:["beebe","bebe"]},
-{c:"Hardwood Legends",q:"In 1984 Portland passed on Michael Jordan to take this Kentucky center second overall.",a:"Sam Bowie",al:["bowie"]},
-{c:"Hardwood Legends",q:"At 5-foot-3, this Charlotte Hornets guard is the shortest player in NBA history.",a:"Muggsy Bogues",al:["bogues","mugsy bogues","tyrone bogues","muggsy"]},
-{c:"Hardwood Legends",q:"The Dream Shake was the signature move of this Rockets center.",a:"Hakeem Olajuwon",al:["olajuwon","hakeem","akeem olajuwon","olajuwan"]},
-{c:"Hardwood Legends",q:"This Laker won the first Finals MVP in 1969, in a losing effort, and his silhouette became the NBA logo.",a:"Jerry West",al:["west"]},
-{c:"Hardwood Legends",q:"Big Shot Bob won seven titles with the Rockets, Lakers and Spurs.",a:"Robert Horry",al:["horry","horrey"]},
-{c:"Hardwood Legends",q:"He scored 81 points against the Raptors in January 2006.",a:"Kobe Bryant",al:["kobe","bryant"]},
-{c:"Hardwood Legends",q:"In the 1994 playoffs this Bulls star refused to go back in when the last shot was drawn up for Toni Kukoc.",a:"Scottie Pippen",al:["pippen","pippin","scotty pippen"]},
-{c:"Hardwood Legends",q:"The Malice at the Palace in 2004 began as a scuffle between the Pistons and this team.",a:"Indiana Pacers",al:["pacers","indiana"]},
-{c:"Hardwood Legends",q:"Nicknamed the Worm, he led the NBA in rebounding seven straight seasons.",a:"Dennis Rodman",al:["rodman"]},
-{c:"Hardwood Legends",q:"Willis Reed limped out of the tunnel before Game 7 of the 1970 Finals to inspire this team.",a:"New York Knicks",al:["knicks","new york","ny knicks"]},
-{c:"Hardwood Legends",q:"Linsanity swept New York in 2012 thanks to this Harvard graduate.",a:"Jeremy Lin",al:["lin"]},
-{c:"Hardwood Legends",q:"This 7-foot-7 shot blocker from Sudan is one of the two tallest players in NBA history.",a:"Manute Bol",al:["bol"]},
-{c:"Hardwood Legends",q:"The only college player on the 1992 Dream Team was this Duke star.",a:"Christian Laettner",al:["laettner","laetner","leattner"]},
-{c:"Hardwood Legends",q:"He coached the Spurs to all five of the franchise's championships.",a:"Gregg Popovich",al:["popovich","pop","greg popovich","popovic"]},
-{c:"Hardwood Legends",q:"This 73-win team blew a 3-1 lead in the 2016 Finals.",a:"Golden State Warriors",al:["warriors","golden state"]},
-{c:"Hardwood Legends",q:"\"The Shot\" in 1989 was Michael Jordan's series winner over Craig Ehlo and this team.",a:"Cleveland Cavaliers",al:["cavaliers","cavs","cleveland"]},
-{c:"October Classics",q:"His perfect game in 1956 is still the only one thrown in a World Series.",a:"Don Larsen",al:["larsen","larson","don larson"]},
-{c:"October Classics",q:"In 1941 this Red Sox star hit .406, the last .400 season in the majors.",a:"Ted Williams",al:["williams"]},
-{c:"October Classics",q:"The \"Shot Heard 'Round the World\" won the 1951 pennant for the Giants off this man's bat.",a:"Bobby Thomson",al:["thomson","thompson","bobby thompson"]},
-{c:"October Classics",q:"His Game 7 walk-off homer won the 1960 World Series for Pittsburgh.",a:"Bill Mazeroski",al:["mazeroski","maz","mazerowski"]},
-{c:"October Classics",q:"A ground ball rolled through this Red Sox first baseman's legs in Game 6 of the 1986 World Series.",a:"Bill Buckner",al:["buckner"]},
-{c:"October Classics",q:"Barely able to walk, this Dodger hit a pinch-hit walk-off homer in Game 1 of the 1988 World Series.",a:"Kirk Gibson",al:["gibson"]},
-{c:"October Classics",q:"Homerless all regular season, this White Sox outfielder hit a walk-off in Game 2 of the 2005 World Series.",a:"Scott Podsednik",al:["podsednik","podsednick","posednik","scotty pods"]},
-{c:"October Classics",q:"In 2004 this team became the first to come back from 3-0 down in a series, beating the Yankees.",a:"Boston Red Sox",al:["red sox","boston","redsox"]},
-{c:"Diamond Notes",q:"The Big Hurt won back-to-back AL MVP awards for the White Sox in 1993 and 1994.",a:"Frank Thomas",al:["thomas"]},
-{c:"Diamond Notes",q:"As a 20-year-old Cubs rookie in 1998, he struck out 20 Astros in one game.",a:"Kerry Wood",al:["wood"]},
-{c:"Diamond Notes",q:"Eight members of this 1919 team were banned for life for throwing the World Series.",a:"Chicago White Sox",al:["white sox","black sox","chicago black sox","whitesox"]},
-{c:"Diamond Notes",q:"In 1995 he passed Lou Gehrig's record of 2,130 consecutive games played.",a:"Cal Ripken Jr.",al:["ripken","cal ripken","ripkin"]},
-{c:"Diamond Notes",q:"The last pitcher to win 30 games in a season, he won 31 for the 1968 Tigers.",a:"Denny McLain",al:["mclain","mclean","denny mclean"]},
-{c:"Diamond Notes",q:"This Yankee's backhanded \"flip\" cut down Jeremy Giambi at the plate in the 2001 playoffs.",a:"Derek Jeter",al:["jeter"]},
-{c:"Diamond Notes",q:"Michael Jordan hit .202 in 1994 for this Double-A team in Alabama.",a:"Birmingham Barons",al:["barons","birmingham"]},
-{c:"Diamond Notes",q:"Fernandomania hit Los Angeles in 1981 thanks to this rookie left-hander from Mexico.",a:"Fernando Valenzuela",al:["valenzuela","fernando","valenzuala"]},
-{c:"Diamond Notes",q:"This Royals star's 1983 home run was briefly wiped out for too much pine tar on his bat.",a:"George Brett",al:["brett","bret"]},
-{c:"College Try",q:"The only two-time Heisman winner, he ran for Ohio State in the 1970s.",a:"Archie Griffin",al:["griffin"]},
-{c:"College Try",q:"In 2018 this Maryland school became the first 16 seed to beat a 1 seed in the men's tournament.",a:"UMBC",al:["maryland baltimore county","university of maryland baltimore county","umbc retrievers"]},
-{c:"College Try",q:"Magic Johnson's Michigan State beat Larry Bird and this school in the 1979 title game.",a:"Indiana State",al:["indiana st","sycamores"]},
-{c:"College Try",q:"Doug Flutie's Hail Mary beat Miami in 1984 for this school.",a:"Boston College",al:["bc"]},
-{c:"College Try",q:"Christian Laettner's turnaround buzzer-beater in 1992 broke the hearts of this school.",a:"Kentucky",al:["university of kentucky","kentucky wildcats","uk"]},
-{c:"College Try",q:"After NC State's 1983 upset title, this coach ran around the court looking for someone to hug.",a:"Jim Valvano",al:["valvano","jimmy v","jimmy valvano"]},
-{c:"College Try",q:"\"The Play\" in 1982 ended with a Cal player crashing through this rival school's band.",a:"Stanford",al:["stanford university","stanford cardinal"]},
-{c:"College Try",q:"The Wizard of Westwood won 10 national titles coaching UCLA.",a:"John Wooden",al:["wooden"]},
-{c:"Wide World of Sports",q:"The Golden Bear won his sixth green jacket in 1986 at age 46.",a:"Jack Nicklaus",al:["nicklaus","nicklous"]},
-{c:"Wide World of Sports",q:"Holes 11, 12 and 13 at Augusta National share this prayerful nickname.",a:"Amen Corner",al:["amen"]},
-{c:"Wide World of Sports",q:"This Frenchman waded barefoot into a creek while blowing a three-shot lead on the last hole of the 1999 British Open.",a:"Jean van de Velde",al:["van de velde","vandevelde","van de veld"]},
-{c:"Wide World of Sports",q:"He beat Nicolas Mahut 70-68 in the fifth set at Wimbledon in 2010.",a:"John Isner",al:["isner"]},
-{c:"Wide World of Sports",q:"Billie Jean King beat this 55-year-old hustler in 1973's Battle of the Sexes.",a:"Bobby Riggs",al:["riggs"]},
-{c:"Wide World of Sports",q:"He scored both the Hand of God goal and the Goal of the Century against England in 1986.",a:"Diego Maradona",al:["maradona","maradonna"]},
-{c:"Wide World of Sports",q:"Zinedine Zidane's career ended with a headbutt to this Italian defender in the 2006 World Cup final.",a:"Marco Materazzi",al:["materazzi","materazi"]},
-{c:"Wide World of Sports",q:"A 42-to-1 underdog, he knocked out Mike Tyson in Tokyo in 1990.",a:"Buster Douglas",al:["douglas","james douglas","james buster douglas"]},
-{c:"Wide World of Sports",q:"Muhammad Ali used the rope-a-dope to beat this champion in the Rumble in the Jungle.",a:"George Foreman",al:["foreman"]},
-{c:"Wide World of Sports",q:"His seven swimming golds in 1972 stood as a record until Michael Phelps won eight.",a:"Mark Spitz",al:["spitz"]},
-{c:"Wide World of Sports",q:"At 14, this Romanian scored the first perfect 10 in Olympic gymnastics in 1976.",a:"Nadia Comaneci",al:["comaneci","nadia","comanechi"]},
-{c:"Wide World of Sports",q:"He won four gold medals in front of Hitler at the 1936 Berlin Olympics.",a:"Jesse Owens",al:["owens"]},
-{c:"Wide World of Sports",q:"This colt won the 1973 Belmont Stakes by 31 lengths to complete the Triple Crown.",a:"Secretariat",al:["secretariet"]},
-{c:"Wide World of Sports",q:"NASCAR's \"King\" won 200 races and seven Daytona 500s.",a:"Richard Petty",al:["petty"]}
+{c:"Gridiron Lore",q:"The Ice Bowl, the frozen 1967 NFL Championship Game, was played at this stadium.",a:"Lambeau Field",al:["lambeau"]},
+{c:"Gridiron Lore",q:"\"Just win, baby\" was the motto of this longtime Raiders owner.",a:"Al Davis",al:["davis"]},
+{c:"Gridiron Lore",q:"\"The Drive,\" 98 yards against Cleveland in the 1986 AFC title game, was led by this Broncos quarterback.",a:"John Elway",al:["elway"]},
+{c:"Gridiron Lore",q:"Earnest Byner's goal-line mistake, known as \"The Fumble,\" cost this team a Super Bowl trip in January 1988.",a:"Cleveland Browns",al:["browns"]},
+{c:"Gridiron Lore",q:"He was the headband-wearing \"punky QB\" of the 1985 Bears.",a:"Jim McMahon",al:["mcmahon","mcmahan"]},
+{c:"Gridiron Lore",q:"This kicker's last-second field goals won Super Bowls XXXVI and XXXVIII for New England.",a:"Adam Vinatieri",al:["vinatieri","vinateri","vinitieri"]},
+{c:"Gridiron Lore",q:"Pittsburgh's dominant 1970s defense went by this metallic nickname.",a:"Steel Curtain",al:["the steel curtain"]},
+{c:"Gridiron Lore",q:"The Minister of Defense signed with Green Bay in 1993, free agency's first big prize.",a:"Reggie White",al:[]},
+{c:"Gridiron Lore",q:"In Super Bowl LII the Eagles scored on this trick play, a touchdown pass to quarterback Nick Foles.",a:"Philly Special",al:["the philly special","philadelphia special"]},
+{c:"Gridiron Lore",q:"Malcolm Butler's goal-line interception won Super Bowl XLIX against this team.",a:"Seattle Seahawks",al:["seahawks","seattle"]},
+{c:"Gridiron Lore",q:"This Bear returned the opening kickoff of Super Bowl XLI for a touchdown.",a:"Devin Hester",al:["hester"]},
+{c:"Gridiron Lore",q:"The Patriots erased a 28-3 deficit against this team in Super Bowl LI.",a:"Atlanta Falcons",al:["falcons","atlanta"]},
+{c:"Gridiron Lore",q:"Around 1999 this team's offense was called the Greatest Show on Turf.",a:"St. Louis Rams",al:["rams","saint louis rams","st louis","los angeles rams"]},
+{c:"Gridiron Lore",q:"\"Da Coach\" of the 1985 Bears was also a Hall of Fame tight end.",a:"Mike Ditka",al:["ditka"]},
+{c:"Gridiron Lore",q:"This Lion walked away in 1999 just 1,457 yards short of the career rushing record.",a:"Barry Sanders",al:["barry"]},
+{c:"Hardwood Legends",q:"The Bad Boys of the late 1980s played for this franchise.",a:"Detroit Pistons",al:["pistons","detroit"]},
+{c:"Hardwood Legends",q:"\"Havlicek stole the ball!\" This Celtic made the steal that saved the 1965 Eastern finals.",a:"John Havlicek",al:["havlicek","hondo","havlichek"]},
+{c:"Hardwood Legends",q:"As a rookie, Magic Johnson started at center in Game 6 of the 1980 Finals in place of this injured star.",a:"Kareem Abdul-Jabbar",al:["kareem","abdul jabbar","jabbar"]},
+{c:"Hardwood Legends",q:"Nicknamed the Answer, he delivered a famous rant about \"practice\" in 2002.",a:"Allen Iverson",al:["iverson","ai"]},
+{c:"Hardwood Legends",q:"Shaq dubbed this Spurs big man the Big Fundamental.",a:"Tim Duncan",al:["duncan"]},
+{c:"Hardwood Legends",q:"Ray Allen's corner three in Game 6 of the 2013 Finals rescued this team.",a:"Miami Heat",al:["heat","miami"]},
+{c:"Hardwood Legends",q:"In 2010's \"The Decision,\" LeBron James said he was taking his talents here.",a:"South Beach",al:["southbeach"]},
+{c:"Hardwood Legends",q:"Known as Mr. Big Shot, this Pistons guard was the 2004 Finals MVP.",a:"Chauncey Billups",al:["billups","chauncy billups"]},
+{c:"Hardwood Legends",q:"This trash-talking Sonics point guard was nicknamed the Glove.",a:"Gary Payton",al:[]},
+{c:"Hardwood Legends",q:"In 2004 this Rocket scored 13 points in the final 33 seconds to stun the Spurs.",a:"Tracy McGrady",al:["mcgrady","t mac","tmac"]},
+{c:"Hardwood Legends",q:"Kawhi Leonard's four-bounce buzzer-beater in 2019 eliminated this team.",a:"Philadelphia 76ers",al:["76ers","sixers","philadelphia","philly"]},
+{c:"Hardwood Legends",q:"Now a championship coach, this Bulls reserve hit the shot that clinched the 1997 title.",a:"Steve Kerr",al:["kerr"]},
+{c:"Hardwood Legends",q:"The Zen Master coached the Bulls to all six of their championships.",a:"Phil Jackson",al:[]},
+{c:"Hardwood Legends",q:"After the final three seconds were replayed, the US lost the 1972 Olympic basketball final to this country.",a:"Soviet Union",al:["ussr","the soviet union","russia","soviets"]},
+{c:"October Classics",q:"\"The Catch,\" an over-the-shoulder grab in the 1954 World Series, was made by this Giant.",a:"Willie Mays",al:["mays"]},
+{c:"October Classics",q:"Legend says he pointed to the bleachers before his \"called shot\" in the 1932 World Series.",a:"Babe Ruth",al:["ruth","the babe"]},
+{c:"October Classics",q:"\"Touch 'em all, Joe!\" This Blue Jay ended the 1993 World Series with a walk-off homer.",a:"Joe Carter",al:[]},
+{c:"October Classics",q:"Carlton Fisk waved his Game 6 home run fair in the World Series of this year.",a:"1975",al:[]},
+{c:"October Classics",q:"Grinning as he fielded it, this Cubs third baseman threw to first for the last out of the 2016 World Series.",a:"Kris Bryant",al:["chris bryant"]},
+{c:"October Classics",q:"His bloop single off Mariano Rivera won the 2001 World Series for Arizona.",a:"Luis Gonzalez",al:["gonzalez","gonzales","luis gonzales","gonzo"]},
+{c:"October Classics",q:"This pitcher's bloody sock became a symbol of Boston's 2004 comeback.",a:"Curt Schilling",al:["schilling","shilling"]},
+{c:"Diamond Notes",q:"The Curse of the Billy Goat was said to haunt this team.",a:"Chicago Cubs",al:["cubs"]},
+{c:"Diamond Notes",q:"In 1961 he hit 61 home runs to pass Babe Ruth's single-season mark.",a:"Roger Maris",al:["maris","marris"]},
+{c:"Diamond Notes",q:"This banned Black Sox outfielder went by Shoeless.",a:"Joe Jackson",al:["shoeless joe jackson"]},
+{c:"Diamond Notes",q:"Known as the Wizard, this Cardinals shortstop did backflips on his way to his position.",a:"Ozzie Smith",al:[]},
+{c:"Diamond Notes",q:"In 1993 a fly ball bounced off this Rangers outfielder's head and over the wall for a home run.",a:"Jose Canseco",al:["canseco","conseco"]},
+{c:"Diamond Notes",q:"Disco Demolition Night in 1979 wrecked the field at this White Sox ballpark.",a:"Comiskey Park",al:["comiskey","old comiskey","comisky park","comisky"]},
+{c:"Diamond Notes",q:"In 1940 this Cleveland fireballer threw the only Opening Day no-hitter.",a:"Bob Feller",al:["feller"]},
+{c:"Diamond Notes",q:"This Oakland general manager is the central figure of \"Moneyball.\"",a:"Billy Beane",al:["beane","bean","billy bean"]},
+{c:"Diamond Notes",q:"In 2024 this Dodger had the first season of 50 home runs and 50 stolen bases.",a:"Shohei Ohtani",al:["ohtani","otani"]},
+{c:"College Try",q:"The Fab Five played for this school in the early 1990s.",a:"Michigan",al:["university of michigan","michigan wolverines"]},
+{c:"College Try",q:"Chris Webber called a timeout his team didn't have in the 1993 title game against this school.",a:"North Carolina",al:["unc","tar heels","university of north carolina"]},
+{c:"College Try",q:"The \"Kick Six\" in 2013 saw this school return a missed Alabama field goal the length of the field.",a:"Auburn",al:["auburn tigers","auburn university"]},
+{c:"College Try",q:"Boise State used a Statue of Liberty play to stun this school in the 2007 Fiesta Bowl.",a:"Oklahoma",al:["oklahoma sooners","sooners","university of oklahoma","ou"]},
+{c:"College Try",q:"Vince Young's fourth-down scramble beat USC in the 2006 Rose Bowl for this school.",a:"Texas",al:["texas longhorns","longhorns","university of texas","ut"]},
+{c:"College Try",q:"The winningest coach in men's Division I basketball, he won five titles at Duke.",a:"Mike Krzyzewski",al:["krzyzewski","coach k","kryzewski","krzyzewsky","shashefski"]},
+{c:"College Try",q:"Phi Slama Jama was the nickname of this school's high-flying teams of the early 1980s.",a:"Houston",al:["university of houston","houston cougars"]},
+{c:"Wide World of Sports",q:"In 2019 Tiger Woods won this tournament for his first major in 11 years.",a:"The Masters",al:["masters","masters tournament"]},
+{c:"Wide World of Sports",q:"Phil Mickelson, right-handed in everything but golf, goes by this nickname.",a:"Lefty",al:[]},
+{c:"Wide World of Sports",q:"The Miracle at Medinah in 2012 was a European comeback in this event.",a:"Ryder Cup",al:["the ryder cup","ryder"]},
+{c:"Wide World of Sports",q:"This Swede won five straight Wimbledon titles from 1976 to 1980.",a:"Bjorn Borg",al:["borg"]},
+{c:"Wide World of Sports",q:"\"You cannot be serious!\" was this American's famous Wimbledon outburst.",a:"John McEnroe",al:["mcenroe","macenroe"]},
+{c:"Wide World of Sports",q:"She won the last of her 23 Grand Slam singles titles in 2017 while pregnant.",a:"Serena Williams",al:["serena"]},
+{c:"Wide World of Sports",q:"In 2016 this 5,000-to-1 shot won the English Premier League.",a:"Leicester City",al:["leicester","lester city"]},
+{c:"Wide World of Sports",q:"Brandi Chastain's penalty kick won the 1999 Women's World Cup final against this country.",a:"China",al:[]},
+{c:"Wide World of Sports",q:"The Thrilla in Manila was Muhammad Ali's third fight with this rival.",a:"Joe Frazier",al:["frazier","frasier","smokin joe frazier"]},
+{c:"Wide World of Sports",q:"His 1968 long jump of 29 feet 2½ inches stood as the world record for almost 23 years.",a:"Bob Beamon",al:["beamon","beaman"]},
+{c:"Wide World of Sports",q:"The Fosbury Flop transformed this track and field event.",a:"High jump",al:["the high jump","highjump"]},
+{c:"Wide World of Sports",q:"In 2015 this horse ended a 37-year Triple Crown drought.",a:"American Pharoah",al:["american pharaoh","pharoah","pharaoh"]},
+{c:"Wide World of Sports",q:"Known as the Intimidator, he died on the last lap of the 2001 Daytona 500.",a:"Dale Earnhardt",al:["earnhardt","earnhart","dale earnhardt sr"]},
+{c:"Wide World of Sports",q:"The winner of the Indianapolis 500 traditionally drinks this in Victory Lane.",a:"Milk",al:["a bottle of milk","bottle of milk"]},
+{c:"Wide World of Sports",q:"Lance Armstrong was stripped of this many Tour de France titles.",a:"7",al:["seven"]},
+{c:"Gridiron Lore",q:"The Super Bowl trophy is named for this Packers coach.",a:"Vince Lombardi",al:["lombardi"]},
+{c:"Gridiron Lore",q:"The Hogs were the beefy 1980s offensive line of this franchise.",a:"Washington",al:["redskins","washington redskins","commanders","washington commanders"]},
+{c:"Gridiron Lore",q:"His 1975 playoff heave to Drew Pearson gave the Hail Mary pass its name.",a:"Roger Staubach",al:["staubach","stauback"]},
+{c:"Gridiron Lore",q:"This Titans receiver was tackled one yard short on the final play of Super Bowl XXXIV.",a:"Kevin Dyson",al:["dyson"]},
+{c:"Gridiron Lore",q:"Known as Prime Time, he played in both a Super Bowl and a World Series.",a:"Deion Sanders",al:["deion","prime time"]},
+{c:"Gridiron Lore",q:"\"Bo knows\" ads starred this Raiders running back who was also a baseball All-Star.",a:"Bo Jackson",al:["bo"]},
+{c:"Gridiron Lore",q:"His pass to Stefon Diggs produced the Minneapolis Miracle in January 2018.",a:"Case Keenum",al:["keenum","keenam"]},
+{c:"Gridiron Lore",q:"The Butt Fumble on Thanksgiving 2012 belonged to this Jets quarterback.",a:"Mark Sanchez",al:["sanchez"]},
+{c:"Gridiron Lore",q:"This Seahawk's 2011 \"Beast Quake\" touchdown run registered on a nearby seismograph.",a:"Marshawn Lynch",al:["lynch","beast mode"]},
+{c:"Gridiron Lore",q:"This Packers quarterback started 297 consecutive regular-season games.",a:"Brett Favre",al:["favre","farve","brett farve"]},
+{c:"Gridiron Lore",q:"Earl Campbell bulldozed defenders for this team in its Luv Ya Blue era.",a:"Houston Oilers",al:["oilers"]},
+{c:"Gridiron Lore",q:"The Orange Crush was the 1970s defense of this team.",a:"Denver Broncos",al:["broncos","denver"]},
+{c:"Gridiron Lore",q:"Known as Papa Bear, he founded, owned and coached the Chicago Bears.",a:"George Halas",al:["halas"]},
+{c:"Gridiron Lore",q:"The Kansas Comet scored six touchdowns in one game for the Bears as a rookie in 1965.",a:"Gale Sayers",al:["sayers"]},
+{c:"Gridiron Lore",q:"The Bears got this quarterback from Denver in 2009 for a package including two first-round picks.",a:"Jay Cutler",al:["cutler"]},
+{c:"Gridiron Lore",q:"The \"Double Doink\" that ended the Bears' season in January 2019 came off this kicker's foot.",a:"Cody Parkey",al:["parkey","parky"]},
+{c:"Gridiron Lore",q:"The Colts took him first overall in 1998, one pick ahead of Ryan Leaf.",a:"Peyton Manning",al:["peyton","manning"]},
+{c:"Gridiron Lore",q:"In 2008 this team became the first to finish a season 0-16.",a:"Detroit Lions",al:["lions"]},
+{c:"Gridiron Lore",q:"This Giants receiver's one-handed touchdown catch against Dallas in 2014 became an instant classic.",a:"Odell Beckham Jr.",al:["odell beckham","beckham","obj","odell"]},
+{c:"Gridiron Lore",q:"Deflategate arose from the January 2015 AFC title game between the Patriots and this team.",a:"Indianapolis Colts",al:["colts","indianapolis"]},
+{c:"Gridiron Lore",q:"In 1984 this Dolphin became the first quarterback to throw for 5,000 yards in a season.",a:"Dan Marino",al:["marino"]},
+{c:"Gridiron Lore",q:"The quarterback sneak called the Tush Push is the signature play of this team.",a:"Philadelphia Eagles",al:["eagles"]},
+{c:"Gridiron Lore",q:"This 49er was the first player to win three Super Bowl MVP awards.",a:"Joe Montana",al:["montana"]},
+{c:"Gridiron Lore",q:"In Super Bowl XXII he became the first Black quarterback to win the big game.",a:"Doug Williams",al:[]},
+{c:"Gridiron Lore",q:"He quarterbacked the Chiefs to their first title in 50 years in Super Bowl LIV.",a:"Patrick Mahomes",al:["mahomes","mahomes patrick"]},
+{c:"Gridiron Lore",q:"In 1968 NBC cut away to the movie \"Heidi\" before this team scored twice to beat the Jets.",a:"Oakland Raiders",al:["raiders","oakland"]},
+{c:"Gridiron Lore",q:"This Ravens linebacker was the MVP of Super Bowl XXXV.",a:"Ray Lewis",al:[]},
+{c:"Gridiron Lore",q:"This Saints quarterback was the MVP of Super Bowl XLIV.",a:"Drew Brees",al:["brees","breese"]},
+{c:"Hardwood Legends",q:"The Big O averaged a triple-double for the entire 1961-62 season.",a:"Oscar Robertson",al:["robertson","the big o"]},
+{c:"Hardwood Legends",q:"This Celtics center won 11 championships in 13 seasons.",a:"Bill Russell",al:["russell","russel"]},
+{c:"Hardwood Legends",q:"His steal of Isiah Thomas's inbounds pass won Game 5 of the 1987 Eastern finals.",a:"Larry Bird",al:["bird"]},
+{c:"Hardwood Legends",q:"Showtime was the nickname for the 1980s fast break of this team.",a:"Los Angeles Lakers",al:["lakers","la lakers"]},
+{c:"Hardwood Legends",q:"Orlando made this LSU center the first pick of the 1992 draft.",a:"Shaquille O'Neal",al:["shaq","oneal","shaquille","shaquille oneal"]},
+{c:"Hardwood Legends",q:"The Round Mound of Rebound later became a star of \"Inside the NBA.\"",a:"Charles Barkley",al:["barkley","barkely"]},
+{c:"Hardwood Legends",q:"Pistol Pete averaged 44.2 points a game in his college career at LSU.",a:"Pete Maravich",al:["maravich","pete maravitch","maravitch"]},
+{c:"Hardwood Legends",q:"In 1995 this Pacer scored 8 points in 8.9 seconds to stun the Knicks.",a:"Reggie Miller",al:["miller"]},
+{c:"Hardwood Legends",q:"The Human Highlight Film starred for the Atlanta Hawks.",a:"Dominique Wilkins",al:["wilkins","dominique","nique"]},
+{c:"Hardwood Legends",q:"This Jazz point guard retired with the career records for both assists and steals.",a:"John Stockton",al:["stockton"]},
+{c:"Hardwood Legends",q:"This German forward was Finals MVP when Dallas beat Miami in 2011.",a:"Dirk Nowitzki",al:["nowitzki","dirk","nowitski"]},
+{c:"Hardwood Legends",q:"The Greek Freak scored 50 points to clinch the 2021 title for Milwaukee.",a:"Giannis Antetokounmpo",al:["giannis","antetokounmpo","antetokoumpo"]},
+{c:"Hardwood Legends",q:"Drafted 41st during a Taco Bell commercial, this Serbian center became a multiple-time MVP.",a:"Nikola Jokic",al:["jokic","the joker","jokich"]},
+{c:"Hardwood Legends",q:"In 2003 Detroit spent the second pick on this Serbian, ahead of Carmelo Anthony, Chris Bosh and Dwyane Wade.",a:"Darko Milicic",al:["darko","milicic","milicich"]},
+{c:"Hardwood Legends",q:"New Orleans took this Duke forward first overall in 2019.",a:"Zion Williamson",al:["zion","williamson"]},
+{c:"Hardwood Legends",q:"In 2011 this Bulls point guard became the youngest MVP in NBA history.",a:"Derrick Rose",al:["d rose","derek rose","drose"]},
+{c:"Hardwood Legends",q:"The Bulls have played their home games in this arena since 1994.",a:"United Center",al:["the united center"]},
+{c:"Hardwood Legends",q:"The Admiral scored 71 points on the final day of the 1993-94 season to grab the scoring title.",a:"David Robinson",al:["the admiral"]},
+{c:"Hardwood Legends",q:"This Warrior scored 37 points in a single quarter in 2015.",a:"Klay Thompson",al:["klay"]},
+{c:"Hardwood Legends",q:"He waved goodbye to Oklahoma City after his 37-foot series winner in 2019.",a:"Damian Lillard",al:["lillard","damien lillard","dame lillard"]},
+{c:"Hardwood Legends",q:"Lob City was the 2010s nickname of this team.",a:"Los Angeles Clippers",al:["clippers","la clippers"]},
+{c:"Hardwood Legends",q:"Grit and Grind defined the 2010s teams of this franchise.",a:"Memphis Grizzlies",al:["grizzlies","memphis"]},
+{c:"Hardwood Legends",q:"His \"junior skyhook\" in Boston Garden won Game 4 of the 1987 Finals.",a:"Magic Johnson",al:["magic","earvin johnson"]},
+{c:"Hardwood Legends",q:"Houston made this 7-foot-6 center from Shanghai the first pick of the 2002 draft.",a:"Yao Ming",al:["yao"]},
+{c:"Hardwood Legends",q:"Dr. J brought the ABA's flair to the Philadelphia 76ers.",a:"Julius Erving",al:["erving","irving","julius irving"]},
+{c:"Hardwood Legends",q:"The Iceman won four scoring titles with the Spurs.",a:"George Gervin",al:["gervin"]},
+{c:"Hardwood Legends",q:"In 2016 he became the first unanimous MVP in NBA history.",a:"Stephen Curry",al:["curry","steph curry","steph"]},
+{c:"Hardwood Legends",q:"This Celtics coach lit a victory cigar on the bench when a win was in hand.",a:"Red Auerbach",al:["auerbach","arnold auerbach","auerback"]},
+{c:"October Classics",q:"This Yankee homered on three straight swings in Game 6 of the 1977 World Series.",a:"Reggie Jackson",al:["reggie"]},
+{c:"October Classics",q:"This Giants lefty threw five shutout innings of relief on two days' rest in Game 7 of the 2014 World Series.",a:"Madison Bumgarner",al:["bumgarner","madbum","baumgarner"]},
+{c:"October Classics",q:"The Amazin's shocked baseball by winning the 1969 World Series.",a:"New York Mets",al:["mets","ny mets"]},
+{c:"October Classics",q:"He managed the White Sox to the 2005 World Series title.",a:"Ozzie Guillen",al:["guillen","guillen ozzie","ozzie guillien"]},
+{c:"October Classics",q:"This right fielder was the MVP of the 2005 World Series for the White Sox.",a:"Jermaine Dye",al:["dye"]},
+{c:"October Classics",q:"There was no World Series in 1994 because of this.",a:"A players' strike",al:["strike","players strike","the strike","a strike","player strike","labor strike"]},
+{c:"Diamond Notes",q:"In 1998 he hit 70 home runs to break Roger Maris's record.",a:"Mark McGwire",al:["mcgwire","mcguire","mark mcguire"]},
+{c:"Diamond Notes",q:"Mr. Cub was famous for saying \"Let's play two.\"",a:"Ernie Banks",al:["banks"]},
+{c:"Diamond Notes",q:"A 1984 game in which he homered twice off Bruce Sutter is still known by this Cub's name.",a:"Ryne Sandberg",al:["sandberg","ryno","sandburg"]},
+{c:"Diamond Notes",q:"Harry Caray led Wrigley Field in this song during the seventh-inning stretch.",a:"Take Me Out to the Ball Game",al:["take me out to the ballgame","take me out to the ball park"]},
+{c:"Diamond Notes",q:"From 2003 to 2016 the White Sox' ballpark carried this corporate name.",a:"U.S. Cellular Field",al:["us cellular","the cell","us cellular field","u s cellular field"]},
+{c:"Diamond Notes",q:"Known as the Cuban Comet, this White Sox legend appeared in games in five different decades.",a:"Minnie Minoso",al:["minoso","minnie"]},
+{c:"Diamond Notes",q:"In April 2012 this White Sox pitcher threw a perfect game in Seattle.",a:"Philip Humber",al:["humber","phil humber"]},
+{c:"Diamond Notes",q:"This Mariner collected a record 262 hits in 2004.",a:"Ichiro Suzuki",al:["ichiro","suzuki"]},
+{c:"Diamond Notes",q:"The Man of Steal swiped 130 bases in 1982.",a:"Rickey Henderson",al:["henderson","ricky henderson","rickey"]},
+{c:"Diamond Notes",q:"The last player to wear number 42, this Yankee closer was the first unanimous Hall of Famer.",a:"Mariano Rivera",al:["rivera","mo rivera"]},
+{c:"Diamond Notes",q:"The Iron Horse called himself \"the luckiest man on the face of the earth\" in 1939.",a:"Lou Gehrig",al:["gehrig","gherig","lou gherig"]},
+{c:"Diamond Notes",q:"This Dodgers lefty threw four no-hitters and retired at age 30.",a:"Sandy Koufax",al:["koufax","kofax"]},
+{c:"Diamond Notes",q:"The Ryan Express threw a record seven no-hitters.",a:"Nolan Ryan",al:[]},
+{c:"Diamond Notes",q:"After this Cardinal posted a 1.12 ERA in 1968, baseball lowered the mound.",a:"Bob Gibson",al:["gibson"]},
+{c:"Diamond Notes",q:"Charlie Hustle was banned from baseball in 1989 for betting on games.",a:"Pete Rose",al:[]},
+{c:"Diamond Notes",q:"This Yankees catcher supposedly said, \"It ain't over till it's over.\"",a:"Yogi Berra",al:["berra","yogi"]},
+{c:"Diamond Notes",q:"He completes the Cubs' poetic double-play trio: Tinker to Evers to this first baseman.",a:"Frank Chance",al:["chance"]},
+{c:"Diamond Notes",q:"The Green Monster looms over left field at this ballpark.",a:"Fenway Park",al:["fenway"]},
+{c:"Diamond Notes",q:"This Pirate finished with exactly 3,000 hits before dying in a plane crash while delivering earthquake relief.",a:"Roberto Clemente",al:["clemente"]},
+{c:"Diamond Notes",q:"This Braves control artist won four straight Cy Young Awards from 1992 to 1995.",a:"Greg Maddux",al:["maddux","maddox","greg maddox"]},
+{c:"Diamond Notes",q:"The Washington Nationals were born when this team left Montreal.",a:"Montreal Expos",al:["expos","the expos"]},
+{c:"Diamond Notes",q:"The Big Red Machine of the 1970s was this team.",a:"Cincinnati Reds",al:["reds","cincinnati"]},
+{c:"Diamond Notes",q:"This Angels center fielder won three AL MVP awards between 2014 and 2019.",a:"Mike Trout",al:["trout"]},
+{c:"Diamond Notes",q:"He won the first Rookie of the Year award in 1947, and it's now named for him.",a:"Jackie Robinson",al:[]},
+{c:"Diamond Notes",q:"In the Astros' sign-stealing scheme, pitches were signaled by banging on one of these.",a:"A trash can",al:["trash can","trashcan","garbage can","a garbage can","trash cans"]},
+{c:"Diamond Notes",q:"Slammin' Sammy hit 66 home runs for the Cubs in 1998.",a:"Sammy Sosa",al:["sosa"]},
+{c:"Diamond Notes",q:"Big Papi was the heart of three Red Sox championship teams.",a:"David Ortiz",al:["ortiz"]},
+{c:"College Try",q:"Wearing a houndstooth hat, this coach won six national titles at Alabama.",a:"Bear Bryant",al:["paul bryant","paul bear bryant"]},
+{c:"College Try",q:"A mural nicknamed Touchdown Jesus overlooks the stadium of this school.",a:"Notre Dame",al:["notre dame fighting irish","university of notre dame","nd"]},
+{c:"College Try",q:"This Notre Dame walk-on's one sack in 1975 inspired a 1993 movie bearing his nickname.",a:"Rudy Ruettiger",al:["rudy","ruettiger","daniel ruettiger"]},
+{c:"College Try",q:"\"The Game\" is the annual football meeting between Harvard and this rival.",a:"Yale",al:["yale university"]},
+{c:"College Try",q:"In 2007 this Florida quarterback became the first sophomore to win the Heisman.",a:"Tim Tebow",al:["tebow"]},
+{c:"College Try",q:"Johnny Football was the first freshman to win the Heisman Trophy.",a:"Johnny Manziel",al:["manziel","manzel"]},
+{c:"College Try",q:"Loyola Chicago's 2018 Final Four run made a star of this 98-year-old team chaplain.",a:"Sister Jean",al:["sister jean dolores schmidt","jean dolores schmidt","sr jean"]},
+{c:"College Try",q:"This school's 88-game winning streak ended at Notre Dame in 1974.",a:"UCLA",al:["ucla bruins","bruins"]},
+{c:"College Try",q:"This Georgetown center's Hoyas were upset by Villanova in the 1985 title game.",a:"Patrick Ewing",al:["ewing"]},
+{c:"College Try",q:"Carmelo Anthony won the 2003 national title as a freshman at this school.",a:"Syracuse",al:["syracuse orange","syracuse university","cuse"]},
+{c:"College Try",q:"His \"40 Minutes of Hell\" defense won the 1994 title for Arkansas.",a:"Nolan Richardson",al:["richardson"]},
+{c:"College Try",q:"This SEC school plays its home football games \"between the hedges.\"",a:"Georgia",al:["university of georgia","georgia bulldogs","uga"]},
+{c:"College Try",q:"Jay Berwanger won the first Heisman Trophy in 1935 playing for this school.",a:"University of Chicago",al:["chicago","uchicago","u of chicago","chicago maroons"]},
+{c:"College Try",q:"The Galloping Ghost ran wild for Illinois in the 1920s.",a:"Red Grange",al:["grange","harold grange"]},
+{c:"College Try",q:"Stephen Curry carried this small North Carolina school to the 2008 Elite Eight.",a:"Davidson",al:["davidson college","davidson wildcats"]},
+{c:"College Try",q:"The Cameron Crazies cheer for this school.",a:"Duke",al:["duke university","duke blue devils","blue devils"]},
+{c:"College Try",q:"This Butler forward's half-court heave nearly beat Duke in the 2010 title game.",a:"Gordon Hayward",al:["hayward","heyward"]},
+{c:"Wide World of Sports",q:"At the 1968 Olympics, Tommie Smith and this teammate raised gloved fists on the medal stand.",a:"John Carlos",al:["carlos"]},
+{c:"Wide World of Sports",q:"This American swimmer won eight gold medals at the 2008 Beijing Games.",a:"Michael Phelps",al:["phelps"]},
+{c:"Wide World of Sports",q:"She stuck a vault on an injured ankle to seal team gold for the US in 1996.",a:"Kerri Strug",al:["strug","kerry strug"]},
+{c:"Wide World of Sports",q:"This Ethiopian won the 1960 Olympic marathon running barefoot through Rome.",a:"Abebe Bikila",al:["bikila"]},
+{c:"Wide World of Sports",q:"In 1954 this English medical student ran the first sub-four-minute mile.",a:"Roger Bannister",al:["bannister","banister"]},
+{c:"Wide World of Sports",q:"In a 2019 exhibition in Vienna, this Kenyan ran a marathon in under two hours.",a:"Eliud Kipchoge",al:["kipchoge","kipchogi"]},
+{c:"Wide World of Sports",q:"Born Edson Arantes do Nascimento, he won three World Cups with Brazil.",a:"Pele",al:[]},
+{c:"Wide World of Sports",q:"This Argentine finally lifted the World Cup in Qatar in 2022.",a:"Lionel Messi",al:["messi","leo messi"]},
+{c:"Wide World of Sports",q:"Roberto Baggio's missed penalty handed the 1994 World Cup to Brazil over this country.",a:"Italy",al:[]},
+{c:"Wide World of Sports",q:"The Red Devils is the nickname of this English club based at Old Trafford.",a:"Manchester United",al:["man united","man utd","manchester utd","man u"]},
+{c:"Wide World of Sports",q:"Landon Donovan's stoppage-time goal at the 2010 World Cup beat this country.",a:"Algeria",al:[]},
+{c:"Wide World of Sports",q:"Known as the King, this golfer was followed by a devoted \"Army.\"",a:"Arnold Palmer",al:["palmer","arnie"]},
+{c:"Wide World of Sports",q:"The Claret Jug goes to the winner of this major.",a:"The Open Championship",al:["british open","the british open","the open","open championship"]},
+{c:"Wide World of Sports",q:"At the 1996 Masters this Australian lost a six-shot final-round lead to Nick Faldo.",a:"Greg Norman",al:["norman","the shark"]},
+{c:"Wide World of Sports",q:"His chip on the 16th at the 2005 Masters hung on the lip before dropping.",a:"Tiger Woods",al:["tiger","woods"]},
+{c:"Wide World of Sports",q:"This Swiss star won eight Wimbledon men's singles titles.",a:"Roger Federer",al:["federer","federrer"]},
+{c:"Wide World of Sports",q:"This Serbian holds the men's record for Grand Slam singles titles.",a:"Novak Djokovic",al:["djokovic","novak","djokavic"]},
+{c:"Wide World of Sports",q:"The Rocket won all four majors in a calendar year twice, in 1962 and 1969.",a:"Rod Laver",al:["laver"]},
+{c:"Wide World of Sports",q:"In 1988 she won all four majors plus Olympic gold, the Golden Slam.",a:"Steffi Graf",al:["graf","steffi","graff","steffi graff"]},
+{c:"Wide World of Sports",q:"The French Open is played on the red clay of this stadium complex.",a:"Roland Garros",al:["stade roland garros","roland garos"]},
+{c:"Wide World of Sports",q:"\"No más\": this Panamanian quit in the eighth round against Sugar Ray Leonard in 1980.",a:"Roberto Duran",al:["duran"]},
+{c:"Wide World of Sports",q:"The Brockton Blockbuster retired in 1956 as an undefeated 49-0 heavyweight champion.",a:"Rocky Marciano",al:["marciano"]},
+{c:"Wide World of Sports",q:"He retired 50-0 after stopping Conor McGregor in 2017.",a:"Floyd Mayweather",al:["mayweather","floyd mayweather jr","money mayweather"]},
+{c:"Wide World of Sports",q:"The leader of the Tour de France wears a jersey of this color.",a:"Yellow",al:["the yellow jersey","yellow jersey","maillot jaune"]},
+{c:"Wide World of Sports",q:"This British driver shares the record of seven Formula 1 titles with Michael Schumacher.",a:"Lewis Hamilton",al:["hamilton"]},
+{c:"Wide World of Sports",q:"The Indianapolis Motor Speedway got this nickname from its original paving.",a:"The Brickyard",al:["brickyard"]},
+{c:"Wide World of Sports",q:"This NASCAR driver won five straight Cup championships from 2006 to 2010.",a:"Jimmie Johnson",al:["jimmy johnson"]},
+{c:"Wide World of Sports",q:"The Kentucky Derby is run at this track.",a:"Churchill Downs",al:["churchill"]},
+{c:"Wide World of Sports",q:"In 1978 this colt became the last Triple Crown winner for 37 years.",a:"Affirmed",al:[]},
+{c:"Wide World of Sports",q:"He matched Jesse Owens with four track and field golds at the 1984 Los Angeles Games.",a:"Carl Lewis",al:[]},
+{c:"Wide World of Sports",q:"With more than 40 world and Olympic medals, she is the most decorated gymnast ever.",a:"Simone Biles",al:["biles"]},
+{c:"Sports on Screen",q:"\"If you build it, he will come\" is whispered in this 1989 baseball film.",a:"Field of Dreams",al:[]},
+{c:"Sports on Screen",q:"Tom Hanks insists \"There's no crying in baseball\" in this 1992 film.",a:"A League of Their Own",al:["league of their own"]},
+{c:"Sports on Screen",q:"Tiny Hickory High chases an Indiana state title in this 1986 film.",a:"Hoosiers",al:[]},
+{c:"Sports on Screen",q:"Adam Sandler brawls with Bob Barker in this 1996 golf comedy.",a:"Happy Gilmore",al:[]},
+{c:"Sports on Screen",q:"The Jamaican bobsled team inspired this 1993 comedy.",a:"Cool Runnings",al:[]},
+{c:"Sports on Screen",q:"A boxer runs up the steps of the Philadelphia Museum of Art in this 1976 Best Picture winner.",a:"Rocky",al:[]},
+{c:"Sports on Screen",q:"Denzel Washington coaches newly integrated T.C. Williams High in this 2000 film.",a:"Remember the Titans",al:[]},
+{c:"Sports on Screen",q:"\"Show me the money!\" comes from this 1996 film about a sports agent.",a:"Jerry Maguire",al:["jerry mcguire"]},
+{c:"Sports on Screen",q:"Michael Jordan joins the Looney Tunes in this 1996 film.",a:"Space Jam",al:[]},
+{c:"Sports on Screen",q:"Charlie Sheen is \"Wild Thing\" Ricky Vaughn in this 1989 baseball comedy.",a:"Major League",al:[]},
+{c:"Sports on Screen",q:"Kevin Costner plays veteran minor-league catcher Crash Davis in this 1988 film.",a:"Bull Durham",al:[]},
+{c:"Sports on Screen",q:"This 2020 documentary series followed the 1997-98 Chicago Bulls.",a:"The Last Dance",al:["last dance"]},
+{c:"Sports on Screen",q:"Neighborhood kids fear a dog called the Beast in this 1993 baseball film.",a:"The Sandlot",al:["sandlot"]},
+{c:"Sports on Screen",q:"Will Ferrell is NASCAR driver Ricky Bobby in this 2006 comedy.",a:"Talladega Nights",al:["talladega nights the ballad of ricky bobby","taladega nights"]},
+{c:"Sports on Screen",q:"Inmates take on the guards at football in this film, made in 1974 and remade in 2005.",a:"The Longest Yard",al:["longest yard"]},
+{c:"By the Numbers",q:"Michael Jordan wore this number for most of his career.",a:"23",al:["twenty three"]},
+{c:"By the Numbers",q:"Every MLB team has retired this number for Jackie Robinson.",a:"42",al:["forty two"]},
+{c:"By the Numbers",q:"A regulation basketball rim sits this many feet above the floor.",a:"10",al:["ten"]},
+{c:"By the Numbers",q:"The bases on a major league diamond are this many feet apart.",a:"90",al:["ninety"]},
+{c:"By the Numbers",q:"The Bears have won this many Super Bowls.",a:"1",al:["one"]},
+{c:"By the Numbers",q:"A perfect game in ten-pin bowling scores this.",a:"300",al:["three hundred"]},
+{c:"By the Numbers",q:"The Bulls won this many championships in the 1990s.",a:"6",al:["six"]},
+{c:"By the Numbers",q:"Wilt Chamberlain scored 100 points in a game in this year.",a:"1962",al:[]},
+{c:"By the Numbers",q:"The White Sox last won the World Series in this year.",a:"2005",al:[]},
+{c:"By the Numbers",q:"Each MLB team is scheduled for this many regular-season games.",a:"162",al:[]},
+{c:"By the Numbers",q:"Tiger Woods has won this many major championships.",a:"15",al:["fifteen"]},
+{c:"By the Numbers",q:"Joe DiMaggio hit safely in this many consecutive games in 1941.",a:"56",al:["fifty six"]},
+{c:"By the Numbers",q:"Before 2016, the Cubs had last won the World Series in this year.",a:"1908",al:[]},
+{c:"By the Numbers",q:"An NFL regular season has had this many games per team since 2021.",a:"17",al:["seventeen"]}
 ];
 const N_QUESTIONS=10, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3;
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^the /,"");}
@@ -222,28 +384,34 @@ function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;i
 function isRight(text,Q){const g=norm(text);if(!g)return false;const opts=[Q.a].concat(Q.al||[]).map(norm);const gs=g.replace(/ /g,"");
   for(const o of opts){if(g===o)return true;const os=o.replace(/ /g,"");if(gs===os)return true;
     if(/^[0-9]+$/.test(os))continue;
-    const tol=os.length<=4?0:os.length<=9?1:2;if(tol&&lev(gs,os)<=tol)return true;
+    const tol=os.length<=4?0:os.length<=9?1:2;if(tol&&gs[0]===os[0]&&lev(gs,os)<=tol)return true;
     if(o.length>=4&&g.split(" ").length<=4&&(" "+g).endsWith(" "+o))return true;}
   return false;}
 
 // ---------- Game state, derived from the room's ordered event log ----------
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
-function orderFor(seed,round){const r=rng(hashStr(seed+"#"+round));const a=POOL.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,N_QUESTIONS);}
+function qid(Q){return hashStr(Q.q).toString(36).slice(0,5);}
+function orderFor(seed,round,used,seen){const r=rng(hashStr(seed+"#"+round));const a=POOL.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  const U=new Set(used||[]),S=seen||new Set();
+  const fresh=a.filter(i=>!U.has(i)&&!S.has(qid(POOL[i]))),stale=a.filter(i=>!U.has(i)&&S.has(qid(POOL[i]))),old=a.filter(i=>U.has(i));
+  return fresh.concat(stale,old).slice(0,N_QUESTIONS);}
 function stageKey(st){return st.round+":"+(st.phase==="lobby"?"lobby":st.phase==="final"?"final":(st.phase==="reveal"?"r":"q")+st.i);}
 function bucket(st,i){const k=st.round+":"+i;return st.ans[k]||(st.ans[k]={win:st.win,a:{}});}
 function needed(st){const all=Object.keys(st.players);if(st.phase==="lobby")return all;const a=Object.keys(bucket(st,st.i).a);return a.length?a:all;}
 function closeIfLate(st,t){if(st.phase==="q"&&t>st.T+st.win+GRACE_S)st.phase="reveal";}
 function advance(st,t,seed){
-  if(st.phase==="lobby"){st.order=orderFor(seed,st.round);st.phase="q";st.i=0;st.T=t+LEAD_S;bucket(st,0);}
+  if(st.phase==="lobby"){if(POOL.length-st.used.length<N_QUESTIONS)st.used=[];const seen=new Set();for(const u in st.players)(st.players[u].seen||[]).forEach(x=>seen.add(x));
+    st.order=orderFor(seed,st.round,st.used,seen);st.used=st.used.concat(st.order);st.phase="q";st.i=0;st.T=t+LEAD_S;bucket(st,0);}
   else if(st.phase==="reveal"){if(st.i<st.order.length-1){st.phase="q";st.i++;st.T=t+LEAD_S;bucket(st,st.i);}else st.phase="final";}
   else if(st.phase==="final"){st.round++;st.phase="lobby";st.i=-1;st.T=0;st.order=[];}
 }
 function reduce(log,seed){
-  const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],ans:{},ready:{},n:0};
+  const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],used:[],ans:{},ready:{},n:0};
   for(const e of log){const d=e.d,t=e.time;if(!d||typeof d.u!=="string")continue;
     closeIfLate(st,t);
-    if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++};}
+    if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++,ver:d.ver||0,
+        seen:Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,400):(st.players[d.u]?st.players[d.u].seen:[])};}
     else if(d.ty==="cfg"){if(st.phase==="lobby"&&[20,30,45].includes(d.win))st.win=d.win;}
     else if(d.ty==="ans"){if(st.phase==="q"&&d.r===st.round&&d.i===st.i&&st.players[d.u]&&typeof d.t==="string"&&d.t.trim()){const B=bucket(st,st.i);
         if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};if(Object.keys(st.players).every(u=>B.a[u]))st.phase="reveal";}}}
@@ -267,6 +435,10 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
+const VER=3;
+function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-300)));}
+let rejoined=false;
 let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null;
 
 function warn(msg){const w=$("warn");if(!msg){w.hidden=true;return;}w.textContent=msg;w.hidden=false;}
@@ -313,6 +485,9 @@ function render(){
   ["s-join","s-lobby","s-q","s-reveal","s-final"].forEach(id=>{if(!st)show(id,false);});
   if(!st){$("phase").textContent=room?"Connecting":"Welcome";return;}
   const me=!!st.players[uid],ids=Object.keys(st.players).sort((a,b)=>st.players[a].at-st.players[b].at);
+  if(me&&st.players[uid].ver!==VER&&!rejoined&&!pending.join){rejoined=true;act("join",{ty:"join",name:st.players[uid].name,ver:VER,seen:loadSeen().slice(-300)});}
+  const behind=ids.filter(u=>u!==uid&&st.players[u].ver<VER).map(u=>st.players[u].name),ahead=ids.some(u=>st.players[u].ver>VER);
+  if(ahead)warn("This page is out of date. Refresh to get the latest questions.");else if(behind.length)warn(behind.join(", ")+(behind.length>1?" need":" needs")+" to refresh the page to stay in sync.");
   show("s-join",!me&&st.phase!=="final");$("b-join").disabled=!!pending.join||ids.length>=MAX_PLAYERS;
   show("s-lobby",st.phase==="lobby");show("s-q",st.phase==="q");show("s-reveal",st.phase==="reveal");show("s-final",st.phase==="final");
   $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":"Q"+(st.i+1)+" / "+st.order.length;
@@ -337,7 +512,7 @@ function render(){
     const ul=$("q-status");ul.replaceChildren();ids.forEach(u=>ul.append(el("li",B.a[u]?"done":"",label(st,u)+(B.a[u]?" ✓":" …"))));
   }
   if(st.phase==="reveal"){
-    const Q=POOL[st.order[st.i]]||{q:"",a:""},B=bucket(st,st.i);
+    const Q=POOL[st.order[st.i]]||{q:"",a:""},B=bucket(st,st.i);if(me&&Q.q)markSeen(Q);
     $("r-count").textContent="Question "+(st.i+1)+" of "+st.order.length;$("r-text").textContent=Q.q;$("r-answer").textContent=Q.a;
     const ul=$("r-rows");ul.replaceChildren();
     ids.map(u=>({u:u,a:B.a[u],s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s?"right":"wrong");
@@ -356,7 +531,7 @@ function render(){
 
 // ---------- Actions ----------
 $("b-create").onclick=()=>{room="trv"+rid(18);location.hash="r="+room;start();};
-function join(){const n=$("name").value.trim().slice(0,16);if(!n)return;myName=n;store("tv-name",n);act("join",{ty:"join",name:n});}
+function join(){const n=$("name").value.trim().slice(0,16);if(!n)return;myName=n;store("tv-name",n);act("join",{ty:"join",name:n,ver:VER,seen:loadSeen().slice(-300)});}
 $("b-join").onclick=join;$("name").addEventListener("keydown",e=>{if(e.key==="Enter")join();});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>act("cfg",{ty:"cfg",win:Number(b.dataset.win)}).then(()=>{delete pending.cfg;}));
 function ready(ty){const st=view();if(!st||st.phase==="q")return;const k=stageKey(st);act(ty+":"+k,{ty:ty,k:k});}
