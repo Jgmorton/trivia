@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports trivia night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one phone-width column; each game phase is a section, only one shown at a time. */
+:root{--bg:#f3f1ea;--surface:#ffffff;--ink:#14213a;--muted:#5d6880;--line:#d9d6ca;--accent:#c97a00;--accent-ink:#ffffff;--good:#1c7c4a;--bad:#b3372f;
+--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1626;--surface:#18233a;--ink:#eef1f7;--muted:#9aa6bd;--line:#2a3854;--accent:#f2a933;--accent-ink:#14213a;--good:#5fd093;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1,h2,.num{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+header h1{font-size:34px;text-transform:uppercase;line-height:1}
+#phase{font-family:var(--display);font-size:20px;color:var(--accent);text-transform:uppercase;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--muted);font-size:15px;margin:0}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:13px 18px;font-weight:600;font-size:17px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input[type=text]{font:inherit;width:100%;padding:13px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text]:focus{border-color:var(--accent);outline:0}
+.row{display:flex;gap:8px}
+.row>input{flex:1;min-width:0}
+#warn{background:var(--surface);border-left:5px solid var(--bad);padding:10px 12px;border-radius:6px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:500;font-size:15px}
+.chips li.done{border-color:var(--good);color:var(--good)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qmeta{display:flex;justify-content:space-between;font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(--muted)}
+.qtext{font-size:23px;font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+.clock{display:flex;align-items:center;gap:10px}
+.clock .num{font-size:36px;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar>i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transition:transform .25s linear}
+#locked{border-left:5px solid var(--good);padding:8px 12px;margin:0}
+.answer-big{font-family:var(--display);font-weight:700;font-size:38px;line-height:1.05;color:var(--accent);margin:0}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.rows .who{font-weight:600}
+.rows .what{grid-column:1;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.rows .pts{grid-row:1 / span 2;grid-column:2;font-family:var(--display);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;align-self:center}
+.rows .right .pts{color:var(--good)}
+.rows .wrong .pts{color:var(--bad)}
+.board .rank{display:inline-block;min-width:1.6em;color:var(--muted);font-family:var(--display);font-size:20px}
+.board .pts{grid-row:auto}
+h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.stack{display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Sports trivia night</h1>
+  <div id="phase">Welcome</div>
+</header>
+<div id="warn" hidden></div>
+
+<section class="card" id="s-home" hidden>
+  <h2>Start a room</h2>
+  <p class="muted">You get a link to send to your friends. Anyone who opens it joins the same room. No sign-in.</p>
+  <button class="btn" id="b-create">Create a room</button>
+</section>
+
+<section class="card" id="s-connect" hidden>
+  <p class="muted" id="connect-msg">Connecting to the room…</p>
+</section>
+
+<section class="card" id="s-join" hidden>
+  <label for="name" class="muted">Pick a name to play</label>
+  <div class="row">
+    <input type="text" id="name" maxlength="16" autocomplete="off" placeholder="Your name">
+    <button class="btn" id="b-join">Join</button>
+  </div>
+</section>
+
+<section class="card" id="s-lobby" hidden>
+  <h2>In the room</h2>
+  <ul class="chips" id="lobby-list"></ul>
+  <p class="muted" id="lobby-empty">Nobody has joined yet.</p>
+  <div class="stack">
+    <button class="btn ghost" id="b-share">Share the invite link</button>
+    <input type="text" id="link" readonly aria-label="Invite link">
+  </div>
+  <div>
+    <p class="muted" id="win-label">Seconds to answer each question</p>
+    <div class="seg" role="group" aria-labelledby="win-label">
+      <button type="button" data-win="20" aria-pressed="false">20</button>
+      <button type="button" data-win="30" aria-pressed="true">30</button>
+      <button type="button" data-win="45" aria-pressed="false">45</button>
+    </div>
+  </div>
+  <button class="btn" id="b-ready-lobby">I'm ready</button>
+  <button class="btn ghost" id="b-go-lobby" hidden>Start without the others</button>
+  <p class="muted">The game starts when everyone in the room is ready. 10 questions. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
+</section>
+
+<section class="card" id="s-q" hidden>
+  <div class="qmeta"><span id="q-count">Question 1 of 10</span><span id="q-cat"></span></div>
+  <p class="qtext" id="q-text"></p>
+  <div class="clock"><div class="bar"><i id="q-bar"></i></div><div class="num" id="q-secs">30</div></div>
+  <div class="row" id="answer-row">
+    <input type="text" id="answer" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="Type your answer" aria-label="Your answer">
+    <button class="btn" id="b-lock">Lock in</button>
+  </div>
+  <p id="locked" hidden></p>
+  <p class="muted" id="watching" hidden>You're watching this one. Join above to play.</p>
+  <ul class="chips" id="q-status"></ul>
+</section>
+
+<section class="card" id="s-reveal" hidden>
+  <div class="qmeta"><span id="r-count"></span><span>Answer</span></div>
+  <p class="muted" id="r-text"></p>
+  <p class="answer-big" id="r-answer"></p>
+  <ul class="rows" id="r-rows"></ul>
+  <h3>Standings</h3>
+  <ul class="rows board" id="r-board"></ul>
+  <ul class="chips" id="r-ready"></ul>
+  <button class="btn" id="b-ready-next">Ready for the next one</button>
+  <button class="btn ghost" id="b-go-next" hidden>Go without the others</button>
+</section>
+
+<section class="card" id="s-final" hidden>
+  <div class="qmeta"><span>Final</span><span id="f-n"></span></div>
+  <p class="answer-big" id="f-winner"></p>
+  <ul class="rows board" id="f-board"></ul>
+  <ul class="chips" id="f-ready"></ul>
+  <button class="btn" id="b-ready-again">Ready for another game</button>
+  <button class="btn ghost" id="b-go-again" hidden>Start without the others</button>
+</section>
+</main>
+<script>
+"use strict";
+const POOL=[
+{c:"NFL",q:"Which team won the very first Super Bowl?",a:"Green Bay Packers",al:["packers","green bay"]},
+{c:"NBA",q:"Who scored 100 points in a single NBA game in 1962?",a:"Wilt Chamberlain",al:["chamberlain","wilt"]},
+{c:"MLB",q:"Which pitcher has the most career strikeouts in MLB history?",a:"Nolan Ryan",al:["ryan"]},
+{c:"Soccer",q:"Which country won the first FIFA World Cup in 1930?",a:"Uruguay",al:[]},
+{c:"NFL",q:"Who is the NFL's all-time leading rusher?",a:"Emmitt Smith",al:["emmitt","e smith"]},
+{c:"NBA",q:"In which city did the Lakers play before moving to Los Angeles?",a:"Minneapolis",al:["minnesota"]},
+{c:"MLB",q:"Who hit a record 73 home runs in the 2001 season?",a:"Barry Bonds",al:["bonds"]},
+{c:"NHL",q:"Which hockey player is known as The Great One?",a:"Wayne Gretzky",al:["gretzky","gretsky"]},
+{c:"NFL",q:"Which team went 16-0 in the 2007 regular season, then lost the Super Bowl?",a:"New England Patriots",al:["patriots","new england","pats"]},
+{c:"NBA",q:"Who was the first overall pick in the 2003 NBA draft?",a:"LeBron James",al:["lebron","james"]},
+{c:"NHL",q:"What trophy goes to the NHL champion?",a:"Stanley Cup",al:["stanley","lord stanleys cup"]},
+{c:"MLB",q:"Which slugger was nicknamed Mr. October?",a:"Reggie Jackson",al:["reggie","r jackson"]},
+{c:"Olympics",q:"Which US city hosted the 1996 Summer Olympics?",a:"Atlanta",al:["atlanta georgia"]},
+{c:"NFL",q:"Which quarterback has won seven Super Bowls?",a:"Tom Brady",al:["brady"]},
+{c:"MLB",q:"Who holds MLB's record 56-game hitting streak?",a:"Joe DiMaggio",al:["dimaggio","dimagio"]},
+{c:"NBA",q:"Which team won a record 73 regular-season games in 2015-16?",a:"Golden State Warriors",al:["warriors","golden state"]},
+{c:"NFL",q:"Which Chicago Bears running back was nicknamed Sweetness?",a:"Walter Payton",al:["payton"]},
+{c:"Golf",q:"Which golfer has won a record 18 men's major championships?",a:"Jack Nicklaus",al:["nicklaus","nicklaus jack","nicklous"]},
+{c:"MLB",q:"Who broke Major League Baseball's color barrier in 1947?",a:"Jackie Robinson",al:["robinson"]},
+{c:"Tennis",q:"Which Grand Slam tennis tournament is played on grass?",a:"Wimbledon",al:["wimbeldon"]},
+{c:"NFL",q:"Which team completed the NFL's only perfect season, in 1972?",a:"Miami Dolphins",al:["dolphins","miami"]},
+{c:"NBA",q:"Who is the NBA's career leader in assists?",a:"John Stockton",al:["stockton"]},
+{c:"Soccer",q:"How many players does each soccer team have on the field at kickoff?",a:"11",al:["eleven"]},
+{c:"Boxing",q:"Which heavyweight champion was born Cassius Clay?",a:"Muhammad Ali",al:["ali","mohammed ali","mohammad ali"]},
+{c:"NBA",q:"Which team did Michael Jordan play for in his final two NBA seasons?",a:"Washington Wizards",al:["wizards","washington"]},
+{c:"MLB",q:"Which pitcher won a record 511 games and has an award named after him?",a:"Cy Young",al:["young"]},
+{c:"Soccer",q:"Which country has won the most men's World Cups, with five?",a:"Brazil",al:["brasil"]},
+{c:"NFL",q:"Who has the most receiving yards in NFL history?",a:"Jerry Rice",al:["rice"]},
+{c:"MLB",q:"In what year did the Chicago Cubs end their 108-year World Series drought?",a:"2016",al:[]},
+{c:"NHL",q:"Which NHL franchise has won the most Stanley Cups?",a:"Montreal Canadiens",al:["canadiens","montreal","habs","canadians"]},
+{c:"MLB",q:"Which Iron Man played 2,632 consecutive games?",a:"Cal Ripken Jr.",al:["ripken","cal ripken","ripkin"]},
+{c:"NBA",q:"Which college did Michael Jordan play for?",a:"North Carolina",al:["unc","tar heels","university of north carolina","carolina"]},
+{c:"NFL",q:"How many points is a touchdown worth, before the extra point?",a:"6",al:["six"]},
+{c:"NBA",q:"Which Utah Jazz forward was nicknamed The Mailman?",a:"Karl Malone",al:["malone"]},
+{c:"NBA",q:"Which team drafted Kobe Bryant in 1996 before trading him to the Lakers?",a:"Charlotte Hornets",al:["hornets","charlotte"]},
+{c:"MLB",q:"Which White Sox pitcher threw a perfect game in July 2009?",a:"Mark Buehrle",al:["buehrle","buerhle","burley","buehrl"]},
+{c:"Racing",q:"Which city hosts the Kentucky Derby?",a:"Louisville",al:["louisville kentucky"]},
+{c:"MLB",q:"Which franchise has won the most World Series titles?",a:"New York Yankees",al:["yankees","ny yankees"]},
+{c:"NFL",q:"With which team did Peyton Manning win his second Super Bowl?",a:"Denver Broncos",al:["broncos","denver"]},
+{c:"MLB",q:"Which 6-foot-10 left-hander was nicknamed The Big Unit?",a:"Randy Johnson",al:["johnson","r johnson"]},
+{c:"Olympics",q:"Which city hosted the 2016 Summer Olympics?",a:"Rio de Janeiro",al:["rio"]}
+];
+const N_QUESTIONS=10, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3;
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^the /,"");}
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function isRight(text,Q){const g=norm(text);if(!g)return false;const opts=[Q.a].concat(Q.al||[]).map(norm);const gs=g.replace(/ /g,"");
+  for(const o of opts){if(g===o)return true;const os=o.replace(/ /g,"");if(gs===os)return true;
+    if(/^[0-9]+$/.test(os))continue;
+    const tol=os.length<=4?0:os.length<=7?1:2;if(tol&&lev(gs,os)<=tol)return true;
+    if(o.length>=4&&g.split(" ").length<=4&&(" "+g+" ").includes(" "+o+" "))return true;}
+  return false;}
+
+// ---------- Game state, derived from the room's ordered event log ----------
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function orderFor(seed,round){const r=rng(hashStr(seed+"#"+round));const a=POOL.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,N_QUESTIONS);}
+function stageKey(st){return st.round+":"+(st.phase==="lobby"?"lobby":st.phase==="final"?"final":(st.phase==="reveal"?"r":"q")+st.i);}
+function bucket(st,i){const k=st.round+":"+i;return st.ans[k]||(st.ans[k]={win:st.win,a:{}});}
+function needed(st){const all=Object.keys(st.players);if(st.phase==="lobby")return all;const a=Object.keys(bucket(st,st.i).a);return a.length?a:all;}
+function closeIfLate(st,t){if(st.phase==="q"&&t>st.T+st.win+GRACE_S)st.phase="reveal";}
+function advance(st,t,seed){
+  if(st.phase==="lobby"){st.order=orderFor(seed,st.round);st.phase="q";st.i=0;st.T=t+LEAD_S;bucket(st,0);}
+  else if(st.phase==="reveal"){if(st.i<st.order.length-1){st.phase="q";st.i++;st.T=t+LEAD_S;bucket(st,st.i);}else st.phase="final";}
+  else if(st.phase==="final"){st.round++;st.phase="lobby";st.i=-1;st.T=0;st.order=[];}
+}
+function reduce(log,seed){
+  const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],ans:{},ready:{},n:0};
+  for(const e of log){const d=e.d,t=e.time;if(!d||typeof d.u!=="string")continue;
+    closeIfLate(st,t);
+    if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++};}
+    else if(d.ty==="cfg"){if(st.phase==="lobby"&&[20,30,45].includes(d.win))st.win=d.win;}
+    else if(d.ty==="ans"){if(st.phase==="q"&&d.r===st.round&&d.i===st.i&&st.players[d.u]&&typeof d.t==="string"&&d.t.trim()){const B=bucket(st,st.i);
+        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};if(Object.keys(st.players).every(u=>B.a[u]))st.phase="reveal";}}}
+    else if(d.ty==="ready"||d.ty==="go"){
+      if(st.phase==="q"&&d.k===st.round+":r"+st.i)st.phase="reveal";
+      if(d.k!==stageKey(st)||st.phase==="q"||!st.players[d.u])continue;
+      const R=st.ready[d.k]||(st.ready[d.k]={});R[d.u]=1;
+      if(d.ty==="go"||needed(st).every(u=>R[u]))advance(st,t,seed);}
+  }
+  return st;
+}
+function pointsFor(st,i,u){const B=st.ans[st.round+":"+i];const a=B&&B.a[u];if(!a)return 0;const Q=POOL[st.order[i]];if(!Q||!isRight(a.t,Q))return 0;return 100+Math.round(50*a.rem/B.win);}
+function standings(st,upto){return Object.keys(st.players).map(u=>{let s=0;for(let k=0;k<=upto;k++)s+=pointsFor(st,k,u);return{id:u,name:st.players[u].name,at:st.players[u].at,score:s};}).sort((x,y)=>y.score-x.score||x.at-y.at);}
+
+// ---------- Runtime ----------
+const RELAY="https://ntfy.sh/";
+const $=id=>document.getElementById(id);
+const show=(id,on)=>{$(id).hidden=!on;};
+function rid(n){const c="abcdefghijkmnpqrstuvwxyz23456789";let s="";const a=new Uint8Array(n);crypto.getRandomValues(a);for(const b of a)s+=c[b%c.length];return s;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
+let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
+let myName=store("tv-name")||"";$("name").value=myName;
+let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null;
+
+function warn(msg){const w=$("warn");if(!msg){w.hidden=true;return;}w.textContent=msg;w.hidden=false;}
+function sample(timeS,localMs){offs.push(timeS*1000+500-localMs);if(offs.length>9)offs.shift();}
+function nowS(){const o=offs.length?Math.max.apply(null,offs):0;return(Date.now()+o)/1000;}
+function ingest(m){
+  if(!m||m.event!=="message"||seen.has(m.id))return;seen.add(m.id);lastId=m.id;
+  let d=null;try{d=JSON.parse(m.message);}catch(e){}
+  if(d&&d.v===1){log.push({time:m.time,d:d});base=reduce(log,room);}
+}
+function connect(){
+  if(es){es.close();es=null;}
+  es=new EventSource(RELAY+room+"/sse?since="+(lastId||"all"));
+  const settle=ms=>{if(loaded)return;clearTimeout(loadTimer);loadTimer=setTimeout(()=>{loaded=true;if(!base)base=reduce(log,room);render();},ms);};
+  es.addEventListener("open",e=>{if(e.data){try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}}warn("");settle(900);});
+  es.addEventListener("keepalive",e=>{try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}});
+  es.onmessage=e=>{let m=null;try{m=JSON.parse(e.data);}catch(x){return;}if(loaded)sample(m.time,Date.now());ingest(m);settle(350);if(loaded)render();};
+  es.onerror=()=>{if(loaded)warn("Reconnecting to the room…");};
+}
+async function send(d){
+  d.u=uid;d.v=1;const t0=Date.now();
+  const res=await fetch(RELAY+room,{method:"POST",body:JSON.stringify(d)});
+  if(!res.ok)throw new Error(res.status===429?"busy":"fail");
+  try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}
+}
+async function act(key,d){
+  if(pending[key])return;pending[key]=true;render();
+  try{await send(d);warn("");setTimeout(()=>{delete pending[key];render();},6000);}
+  catch(e){delete pending[key];warn(e.message==="busy"?"The relay is slowing us down. Wait a few seconds and tap again.":"That didn't send. Check your signal and tap again.");render();}
+}
+function view(){if(!base)return null;const v=Object.assign({},base);closeIfLate(v,nowS());return v;}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function label(st,u){return st.players[u].name+(u===uid?" (you)":"");}
+function fillBoard(ul,st,upto){ul.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");const who=el("span","who");who.append(el("span","rank",(i+1)+"."),document.createTextNode(p.name+(p.id===uid?" (you)":"")));li.append(who,el("span","pts",String(p.score)));ul.append(li);});}
+function fillReady(ul,st){const R=st.ready[stageKey(st)]||{};ul.replaceChildren();needed(st).forEach(u=>ul.append(el("li",R[u]?"done":"",label(st,u)+(R[u]?" ✓":" …"))));return R;}
+function readyUI(st,bReady,bGo,R,readyText){
+  const me=!!st.players[uid],k=stageKey(st),mine=!!R[uid],busy=!!pending["ready:"+k];
+  $(bReady).hidden=!me;$(bReady).disabled=mine||busy;$(bReady).textContent=mine?"Waiting for the others…":busy?"Sending…":readyText;
+  $(bGo).hidden=!(me&&mine&&needed(st).some(u=>!R[u]));$(bGo).disabled=!!pending["go:"+k];
+}
+function render(){
+  show("s-home",!room);show("s-connect",!!room&&!loaded);
+  const st=loaded?view():null;
+  ["s-join","s-lobby","s-q","s-reveal","s-final"].forEach(id=>{if(!st)show(id,false);});
+  if(!st){$("phase").textContent=room?"Connecting":"Welcome";return;}
+  const me=!!st.players[uid],ids=Object.keys(st.players).sort((a,b)=>st.players[a].at-st.players[b].at);
+  show("s-join",!me&&st.phase!=="final");$("b-join").disabled=!!pending.join||ids.length>=MAX_PLAYERS;
+  show("s-lobby",st.phase==="lobby");show("s-q",st.phase==="q");show("s-reveal",st.phase==="reveal");show("s-final",st.phase==="final");
+  $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":"Q"+(st.i+1)+" / "+st.order.length;
+  if(st.phase==="lobby"){
+    const R=st.ready[stageKey(st)]||{};const ul=$("lobby-list");ul.replaceChildren();
+    ids.forEach(u=>ul.append(el("li",R[u]?"done":"",label(st,u)+(R[u]?" ✓ ready":""))));
+    $("lobby-empty").hidden=ids.length>0;if($("link").value!==location.href)$("link").value=location.href;
+    document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
+    readyUI(st,"b-ready-lobby","b-go-lobby",R,"I'm ready");
+  }
+  if(st.phase==="q"){
+    const Q=POOL[st.order[st.i]]||{q:"",c:""},key=st.round+":"+st.i,B=bucket(st,st.i),my=B.a[uid],t=nowS(),lead=t<st.T;
+    if(key!==lastQ){lastQ=key;$("answer").value="";}
+    $("q-count").textContent="Question "+(st.i+1)+" of "+st.order.length;$("q-cat").textContent=Q.c;
+    $("q-text").textContent=lead?"Get ready…":Q.q;
+    const rem=st.T+st.win-t,sending=!!pending["ans:"+key];
+    $("q-secs").textContent=String(lead?Math.ceil(st.T-t):Math.max(0,Math.ceil(rem)));
+    $("q-bar").style.transform="scaleX("+(lead?1:Math.max(0,Math.min(1,rem/st.win)))+")";
+    show("answer-row",me&&!my&&!lead&&!sending);show("locked",!!my||sending);show("watching",!me);
+    $("b-lock").disabled=rem<0;
+    if(my)$("locked").textContent="Locked in: "+my.t;else if(sending)$("locked").textContent="Sending your answer…";
+    const ul=$("q-status");ul.replaceChildren();ids.forEach(u=>ul.append(el("li",B.a[u]?"done":"",label(st,u)+(B.a[u]?" ✓":" …"))));
+  }
+  if(st.phase==="reveal"){
+    const Q=POOL[st.order[st.i]]||{q:"",a:""},B=bucket(st,st.i);
+    $("r-count").textContent="Question "+(st.i+1)+" of "+st.order.length;$("r-text").textContent=Q.q;$("r-answer").textContent=Q.a;
+    const ul=$("r-rows");ul.replaceChildren();
+    ids.map(u=>({u:u,a:B.a[u],s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s?"right":"wrong");
+      li.append(el("span","who",label(st,r.u)),el("span","pts",r.s?"+"+r.s:"0"),el("span","what",r.a?r.a.t:"No answer"));ul.append(li);});
+    fillBoard($("r-board"),st,st.i);
+    readyUI(st,"b-ready-next","b-go-next",fillReady($("r-ready"),st),st.i>=st.order.length-1?"Ready for final scores":"Ready for the next one");
+  }
+  if(st.phase==="final"){
+    const s=standings(st,st.order.length-1),top=s[0],tie=s.filter(p=>top&&p.score===top.score);
+    $("f-n").textContent=st.order.length+" questions";
+    $("f-winner").textContent=!top?"No players":tie.length>1?"Tie: "+tie.map(p=>p.name).join(" & "):top.name+" wins";
+    fillBoard($("f-board"),st,st.order.length-1);
+    readyUI(st,"b-ready-again","b-go-again",fillReady($("f-ready"),st),"Ready for another game");
+  }
+}
+
+// ---------- Actions ----------
+$("b-create").onclick=()=>{room="trv"+rid(18);location.hash="r="+room;start();};
+function join(){const n=$("name").value.trim().slice(0,16);if(!n)return;myName=n;store("tv-name",n);act("join",{ty:"join",name:n});}
+$("b-join").onclick=join;$("name").addEventListener("keydown",e=>{if(e.key==="Enter")join();});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>act("cfg",{ty:"cfg",win:Number(b.dataset.win)}).then(()=>{delete pending.cfg;}));
+function ready(ty){const st=view();if(!st||st.phase==="q")return;const k=stageKey(st);act(ty+":"+k,{ty:ty,k:k});}
+["b-ready-lobby","b-ready-next","b-ready-again"].forEach(id=>$(id).onclick=()=>ready("ready"));
+["b-go-lobby","b-go-next","b-go-again"].forEach(id=>$(id).onclick=()=>ready("go"));
+function lockIn(){const st=view();const t=$("answer").value.trim();if(!st||st.phase!=="q"||!t||!st.players[uid]||nowS()<st.T)return;act("ans:"+st.round+":"+st.i,{ty:"ans",r:st.round,i:st.i,t:t.slice(0,60)});}
+$("b-lock").onclick=lockIn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")lockIn();});
+$("b-share").onclick=async()=>{const url=location.href;
+  try{if(navigator.share){await navigator.share({title:"Sports trivia night",url:url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText(url);$("b-share").textContent="Link copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
+$("link").onclick=()=>$("link").select();
+
+function start(){if(!room){render();return;}render();connect();
+  setTimeout(()=>{if(!loaded)$("connect-msg").textContent="Still connecting. Check your signal; this page keeps trying.";},10000);}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&room&&loaded)connect();});
+window.addEventListener("hashchange",()=>{const r=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";if(r!==room)location.reload();});
+setInterval(()=>{if(loaded&&base&&(base.phase==="q"))render();},250);
+start();
+</script>
+</body>
+</html>
