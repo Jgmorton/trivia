@@ -35,7 +35,7 @@ input[type=text]{font:inherit;width:100%;padding:13px 12px;border-radius:8px;bor
 input[type=text]:focus{border-color:var(--accent);outline:0}
 .row{display:flex;gap:8px}
 .row>input{flex:1;min-width:0}
-#warn{background:var(--surface);border-left:5px solid var(--bad);padding:10px 12px;border-radius:6px;font-size:15px}
+#warn{position:sticky;top:8px;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.25);background:var(--surface);border-left:5px solid var(--bad);padding:10px 12px;border-radius:6px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:500;font-size:15px}
 .chips li.done{border-color:var(--good);color:var(--good)}
@@ -107,8 +107,9 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
     </div>
   </div>
   <button class="btn" id="b-ready-lobby">I'm ready</button>
-  <button class="btn ghost" id="b-go-lobby" hidden>Start without the others</button>
-  <p class="muted">The game starts when everyone in the room is ready. Tap ✕ to remove someone who isn't playing; starting without the others leaves them out too. 20 questions: half sports, half everything else. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
+  <button class="btn" id="b-go-lobby" hidden>Start the game</button>
+  <p class="muted" id="lobby-note"></p>
+  <p class="muted">20 questions: half sports, half everything else. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
 </section>
 
 <section class="card" id="s-q" hidden>
@@ -131,6 +132,7 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
   <ul class="rows" id="r-rows"></ul>
   <h3>Standings</h3>
   <ul class="rows board" id="r-board"></ul>
+  <p class="muted" id="r-next" hidden></p>
   <ul class="chips" id="r-ready"></ul>
   <button class="btn" id="b-ready-next">Ready for the next one</button>
   <button class="btn ghost" id="b-go-next" hidden>Go without the others</button>
@@ -144,6 +146,7 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
   <button class="btn" id="b-ready-again">Ready for another game</button>
   <button class="btn ghost" id="b-go-again" hidden>Start without the others</button>
 </section>
+<p class="muted" id="diag" style="text-align:center"></p>
 </main>
 <script>
 "use strict";
@@ -944,7 +947,7 @@ const POOL=[
 {g:1,c:"Potpourri",q:"Reporters Woodward and Bernstein broke the Watergate story for this newspaper.",a:"The Washington Post",al:["washington post","wapo","the post"]},
 {g:1,c:"Potpourri",q:"Pi, rounded to two decimal places, is this.",a:"3.14",al:[]}
 ];
-const N_QUESTIONS=20, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3;
+const N_QUESTIONS=20, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3, PAUSE_S=10, HOST_WAIT_S=120;
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^(the|a|an) /,"");}
 // Edit distance where swapping two neighbouring letters counts as one slip.
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;
@@ -981,31 +984,41 @@ function bucket(st,i){const k=st.round+":"+i;return st.ans[k]||(st.ans[k]={win:s
 function needed(st){const all=Object.keys(st.players);if(st.phase==="lobby")return all;const a=Object.keys(bucket(st,st.i).a);return a.length?a:all;}
 // Who the room waits for before revealing early: everyone on the first question, then only people still answering.
 function expected(st){const all=Object.keys(st.players);if(st.i<=0)return all;const prev=bucket(st,st.i-1).a;return all.filter(u=>prev[u]||(st.players[u].since&&st.players[u].since.r===st.round&&st.players[u].since.i>=st.i-1));}
-function closeIfLate(st,t){if(st.phase==="q"&&t>st.T+st.win+GRACE_S)st.phase="reveal";}
+function hostOf(st){let h=null;for(const u in st.players)if(h===null||st.players[u].at<st.players[h].at)h=u;return h;}
+// Time moves the game along: a question closes when its clock runs out, and (in games started under the
+// current rules) the next one begins a few seconds after the answer is shown, as long as somebody answered.
+function tick(st,t,seed){for(let n=0;n<80;n++){
+  if(st.phase==="q"&&t>st.T+st.win+GRACE_S){st.phase="reveal";st.rev=st.T+st.win+GRACE_S;continue;}
+  if(st.phase==="reveal"&&st.auto&&typeof st.rev==="number"&&t>=st.rev+PAUSE_S-LEAD_S&&Object.keys(bucket(st,st.i).a).length){advance(st,st.rev+PAUSE_S-LEAD_S,seed);continue;}
+  break;}}
 function advance(st,t,seed){
   if(st.phase==="lobby"){[true,false].forEach(gen=>{const U0=new Set(st.used),all=POOL.map((q,i)=>i).filter(i=>!!POOL[i].g===gen);if(all.filter(i=>!U0.has(i)).length<N_QUESTIONS/2){const G=new Set(all);st.used=st.used.filter(i=>!G.has(i));}});const seen=new Set();for(const u in st.players)(st.players[u].seen||[]).forEach(x=>seen.add(x));
     st.order=orderFor(seed,st.round,st.used,seen);st.used=st.used.concat(st.order);st.phase="q";st.i=0;st.T=t+LEAD_S;bucket(st,0);}
   else if(st.phase==="reveal"){if(st.i<st.order.length-1){st.phase="q";st.i++;st.T=t+LEAD_S;bucket(st,st.i);}else st.phase="final";}
-  else if(st.phase==="final"){st.round++;st.phase="lobby";st.i=-1;st.T=0;st.order=[];}
+  else if(st.phase==="final"){st.round++;st.phase="lobby";st.i=-1;st.T=0;st.order=[];st.auto=false;st.lobbyAt=t;}
 }
 function reduce(log,seed){
-  const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],used:[],ans:{},ready:{},n:0};
+  const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],used:[],ans:{},ready:{},n:0,maxE:0,auto:false,lobbyAt:0,rev:null};
   for(const e of log){const d=e.d,t=e.time;if(!d||typeof d.u!=="string")continue;
-    closeIfLate(st,t);
+    tick(st,t,seed);if(d.e>st.maxE)st.maxE=d.e;if(!st.lobbyAt)st.lobbyAt=t;
     if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++,ver:d.ver||0,since:st.players[d.u]?st.players[d.u].since:{r:st.round,i:st.i},
         seen:typeof d.seen==="string"?(d.seen.slice(0,4000).match(/.{5}/g)||[]):Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,800):(st.players[d.u]?st.players[d.u].seen:[])};}
     else if(d.ty==="cfg"){if(st.phase==="lobby"&&[20,30,45].includes(d.win))st.win=d.win;}
     else if(d.ty==="ans"){if(st.phase==="q"&&d.r===st.round&&d.i===st.i&&st.players[d.u]&&typeof d.t==="string"&&d.t.trim()){const B=bucket(st,st.i);
-        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};const ex=d.e>=9?expected(st):Object.keys(st.players);if(ex.length&&ex.every(u=>B.a[u]))st.phase="reveal";}}}
+        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};const ex=d.e===9?expected(st):Object.keys(st.players);if(ex.length&&ex.every(u=>B.a[u])){st.phase="reveal";st.rev=t;}}}}
     else if(d.ty==="ready"||d.ty==="go"){
-      if(st.phase==="q"&&d.k===st.round+":r"+st.i)st.phase="reveal";
+      if(st.phase==="q"&&d.k===st.round+":r"+st.i){st.phase="reveal";st.rev=t;}
       if(d.k!==stageKey(st)||st.phase==="q"||!st.players[d.u])continue;
       const R=st.ready[d.k]||(st.ready[d.k]={});R[d.u]=1;
+      if(st.phase==="lobby"&&st.maxE>=10){ // only the host starts a game; readying up is just a signal
+        if(d.ty==="go"&&d.e>=10&&d.u===hostOf(st)){for(const u of Object.keys(st.players))if(!R[u])delete st.players[u];st.auto=true;advance(st,t,seed);}
+        continue;}
       if(d.ty==="go"&&d.e>=9&&st.phase==="lobby")for(const u of Object.keys(st.players))if(!R[u])delete st.players[u];
       const lonely=st.phase==="lobby"&&d.e>=9&&Object.keys(st.players).length<2; // one person readying alone waits for company
       if(d.ty==="go"||(!lonely&&needed(st).every(u=>R[u])))advance(st,t,seed);}
     else if(d.ty==="kick"){if(st.phase==="lobby"&&st.players[d.u]&&typeof d.t==="string"&&d.t!==d.u&&st.players[d.t]){const R=st.ready[stageKey(st)]||{};
-        if(!R[d.t]){delete st.players[d.t];const left=Object.keys(st.players);if(left.length>=2&&left.every(u=>R[u]))advance(st,t,seed);}}}
+        if(st.maxE>=10){const hst=hostOf(st);if(d.e>=10&&(d.u===hst||(d.t===hst&&t-st.lobbyAt>=HOST_WAIT_S))){delete st.players[d.t];delete R[d.t];}}
+        else if(!R[d.t]){delete st.players[d.t];const left=Object.keys(st.players);if(left.length>=2&&left.every(u=>R[u]))advance(st,t,seed);}}}
   }
   return st;
 }
@@ -1021,11 +1034,15 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=9;
+const VER=10;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
-let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null;
+let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null,backoff=3000,retryTimer=null,hiddenAt=0,live=false;
+let quota="",sends=0;
+function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+(room?(live?" · connected to the room":" · not connected"):"")+quota;}
+async function checkQuota(){try{const r=await fetch(RELAY+"v1/account");if(!r.ok)return;const j=await r.json(),s=j&&j.stats,l=j&&j.limits;
+  if(s&&typeof s.messages_remaining==="number"){quota=" · "+s.messages_remaining+(l&&l.messages?" of "+l.messages:"")+" sends left today on this network";diag();}}catch(e){}}
 
 function warn(msg){const w=$("warn");if(!msg){w.hidden=true;return;}w.textContent=msg;w.hidden=false;}
 function sample(timeS,localMs){offs.push(timeS*1000+500-localMs);if(offs.length>9)offs.shift();}
@@ -1036,26 +1053,32 @@ function ingest(m){
   if(d&&d.v===1){log.push({time:m.time,d:d});base=reduce(log,room);}
 }
 function connect(){
-  if(es){es.close();es=null;}
-  es=new EventSource(RELAY+room+"/sse?since="+(lastId||"all"));
+  clearTimeout(retryTimer);if(es){es.close();es=null;}
+  es=new EventSource(RELAY+room+"/sse?since="+(lastId||"all"));const mine=es;
   const settle=ms=>{if(loaded)return;clearTimeout(loadTimer);loadTimer=setTimeout(()=>{loaded=true;if(!base)base=reduce(log,room);render();},ms);};
-  es.addEventListener("open",e=>{if(e.data){try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}}warn("");settle(900);});
+  es.addEventListener("open",e=>{live=true;backoff=3000;diag();if(e.data){try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}}warn("");settle(900);});
   es.addEventListener("keepalive",e=>{try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}});
   es.onmessage=e=>{let m=null;try{m=JSON.parse(e.data);}catch(x){return;}if(loaded)sample(m.time,Date.now());ingest(m);settle(350);if(loaded)render();};
-  es.onerror=()=>{if(loaded)warn("Reconnecting to the room…");};
+  es.onerror=()=>{if(mine!==es)return;live=false;diag();
+    if(es.readyState===2){retryTimer=setTimeout(connect,backoff);backoff=Math.min(backoff*2,40000);}
+    if(loaded)warn("Lost the connection to the room. Reconnecting…");};
 }
 async function send(d){
-  d.u=uid;d.v=1;d.e=9;const t0=Date.now();
+  d.u=uid;d.v=1;d.e=10;const t0=Date.now();
   const res=await fetch(RELAY+room,{method:"POST",body:JSON.stringify(d)});
   if(!res.ok)throw new Error(res.status===429?"busy":"fail");
   try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}
+  if(++sends%10===0)checkQuota();
 }
 async function act(key,d){
   if(pending[key])return;pending[key]=true;render();
-  try{await send(d);warn("");setTimeout(()=>{delete pending[key];render();},6000);}
-  catch(e){delete pending[key];warn(e.message==="busy"?"The relay is slowing us down. Wait a few seconds and tap again.":"That didn't send. Check your signal and tap again.");render();}
+  try{await send(d);warn("");setTimeout(()=>{delete pending[key];
+      const m=key.match(/^ans:(\d+):(\d+)$/);const B=m&&base&&base.ans[m[1]+":"+m[2]];
+      if(m&&!(B&&B.a[uid])){warn("Your answer was sent, but this phone isn't hearing back from the room. Reconnecting…");connect();}
+      render();},6000);}
+  catch(e){delete pending[key];if(e.message==="busy")checkQuota();warn(e.message==="busy"?"The free relay has cut this network off for sending too much today. Switch this phone between Wi-Fi and cellular, then tap again.":"That didn't send. Check your signal and tap again.");render();}
 }
-function view(){if(!base)return null;const v=Object.assign({},base);closeIfLate(v,nowS());return v;}
+function view(){if(!base)return null;const v=Object.assign({},base,{ans:Object.assign({},base.ans)});tick(v,nowS(),room);return v;}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function label(st,u){return st.players[u].name+(u===uid?" (you)":"");}
 function fillBoard(ul,st,upto){ul.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");const who=el("span","who");who.append(el("span","rank",(i+1)+"."),document.createTextNode(p.name+(p.id===uid?" (you)":"")));li.append(who,el("span","pts",String(p.score)));ul.append(li);});}
@@ -1082,12 +1105,18 @@ function render(){
   $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":"Q"+(st.i+1)+" / "+st.order.length;
   if(st.phase==="lobby"){
     const R=st.ready[stageKey(st)]||{};const ul=$("lobby-list");ul.replaceChildren();
-    ids.forEach(u=>{const li=el("li",R[u]?"done":"",label(st,u)+(R[u]?" ✓ ready":""));
-      if(me&&u!==uid&&!R[u]){const b=el("button","kick","✕");b.type="button";b.setAttribute("aria-label","Remove "+st.players[u].name);b.disabled=!!pending["kick:"+u];b.onclick=()=>act("kick:"+u,{ty:"kick",t:u});li.append(b);}
+    const hst=hostOf(st),amHost=hst===uid,hostGone=nowS()-st.lobbyAt>=HOST_WAIT_S;
+    ids.forEach(u=>{const li=el("li",(R[u]||u===hst)?"done":"",label(st,u)+(u===hst?" · host":R[u]?" ✓ ready":""));
+      if(me&&u!==uid&&(amHost||(u===hst&&hostGone))){const b=el("button","kick","✕");b.type="button";b.setAttribute("aria-label","Remove "+st.players[u].name);b.disabled=!!pending["kick:"+u];b.onclick=()=>act("kick:"+u,{ty:"kick",t:u});li.append(b);}
       ul.append(li);});
     $("lobby-empty").hidden=ids.length>0;if($("link").value!==location.href)$("link").value=location.href;
     document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
-    readyUI(st,"b-ready-lobby","b-go-lobby",R,"I'm ready");
+    const k=stageKey(st),mine=!!R[uid],nReady=ids.filter(u=>R[u]||u===hst).length;
+    $("b-ready-lobby").hidden=!me||amHost;$("b-ready-lobby").disabled=mine||!!pending["ready:"+k];
+    $("b-ready-lobby").textContent=mine?"Ready. Waiting for the host to start…":pending["ready:"+k]?"Sending…":"I'm ready";
+    $("b-go-lobby").hidden=!(me&&amHost);$("b-go-lobby").disabled=!!pending["go:"+k];$("b-go-lobby").className="btn";
+    $("b-go-lobby").textContent=ids.length<2?"Start a solo game":"Start the game ("+nReady+" of "+ids.length+" ready)";
+    $("lobby-note").textContent=!me?"":amHost?"You're the host. Start when everyone is ready. Anyone who hasn't tapped ready sits this game out and can join once it's under way. Tap ✕ to remove someone.":"Only the host can start the game.";
   }
   if(st.phase==="q"){
     const Q=POOL[st.order[st.i]]||{q:"",c:""},key=st.round+":"+st.i,B=bucket(st,st.i),my=B.a[uid],t=nowS(),lead=t<st.T;
@@ -1109,14 +1138,20 @@ function render(){
     ids.map(u=>({u:u,a:B.a[u],s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s?"right":"wrong");
       li.append(el("span","who",label(st,r.u)),el("span","pts",r.s?"+"+r.s:"0"),el("span","what",r.a?r.a.t:"No answer"));ul.append(li);});
     fillBoard($("r-board"),st,st.i);
-    readyUI(st,"b-ready-next","b-go-next",fillReady($("r-ready"),st),st.i>=st.order.length-1?"Ready for final scores":"Ready for the next one");
+    if(st.auto){const last=st.i>=st.order.length-1,stalled=!Object.keys(B.a).length,left=Math.max(0,Math.ceil(st.rev+PAUSE_S-LEAD_S-nowS()));
+      show("r-ready",false);show("b-ready-next",false);show("r-next",true);
+      $("r-next").textContent=stalled?"Nobody answered that one, so the game is paused.":(last?"Final scores in ":"Next question in ")+left+"…";
+      $("b-go-next").hidden=!(me&&stalled);$("b-go-next").disabled=!!pending["go:"+stageKey(st)];$("b-go-next").textContent="Continue";
+    }else{show("r-ready",true);show("r-next",false);$("b-go-next").textContent="Go without the others";
+      readyUI(st,"b-ready-next","b-go-next",fillReady($("r-ready"),st),st.i>=st.order.length-1?"Ready for final scores":"Ready for the next one");}
   }
   if(st.phase==="final"){
     const s=standings(st,st.order.length-1),top=s[0],tie=s.filter(p=>top&&p.score===top.score);
     $("f-n").textContent=st.order.length+" questions";
     $("f-winner").textContent=!top?"No players":tie.length>1?"Tie: "+tie.map(p=>p.name).join(" & "):top.name+" wins";
     fillBoard($("f-board"),st,st.order.length-1);
-    readyUI(st,"b-ready-again","b-go-again",fillReady($("f-ready"),st),"Ready for another game");
+    show("f-ready",false);show("b-ready-again",false);$("b-go-again").hidden=!me;$("b-go-again").className="btn";
+    $("b-go-again").disabled=!!pending["go:"+stageKey(st)];$("b-go-again").textContent="Back to the lobby";
   }
 }
 
@@ -1135,11 +1170,12 @@ $("b-share").onclick=async()=>{const url=location.href;
   try{await navigator.clipboard.writeText("Join our sports trivia game! "+url);$("b-share").textContent="Invite copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
 $("link").onclick=()=>$("link").select();
 
-function start(){if(!room){render();return;}render();connect();
+function start(){if(!room){render();return;}render();connect();checkQuota();
   setTimeout(()=>{if(!loaded)$("connect-msg").textContent="Still connecting. Check your signal; this page keeps trying.";},10000);}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&room&&loaded)connect();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return;}
+  if(room&&loaded&&(!es||es.readyState===2||Date.now()-hiddenAt>15000))connect();render();});
 window.addEventListener("hashchange",()=>{const r=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";if(r!==room)location.reload();});
-setInterval(()=>{if(loaded&&base&&(base.phase==="q"))render();},250);
+setInterval(()=>{if(loaded&&base&&(base.phase==="q"||base.phase==="reveal"))render();},250);diag();
 start();
 </script>
 </body>
