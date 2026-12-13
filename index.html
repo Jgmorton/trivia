@@ -39,6 +39,7 @@ input[type=text]:focus{border-color:var(--accent);outline:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:500;font-size:15px}
 .chips li.done{border-color:var(--good);color:var(--good)}
+.chips .kick{margin-left:8px;border:0;background:var(--line);color:var(--ink);border-radius:999px;width:26px;height:26px;line-height:1;font-size:14px;padding:0}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -107,7 +108,7 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
   </div>
   <button class="btn" id="b-ready-lobby">I'm ready</button>
   <button class="btn ghost" id="b-go-lobby" hidden>Start without the others</button>
-  <p class="muted">The game starts when everyone in the room is ready. 20 questions: half sports, half everything else. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
+  <p class="muted">The game starts when everyone in the room is ready. Tap ✕ to remove someone who isn't playing; starting without the others leaves them out too. 20 questions: half sports, half everything else. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
 </section>
 
 <section class="card" id="s-q" hidden>
@@ -978,6 +979,8 @@ function orderFor(seed,round,used,seen){const r=rng(hashStr(seed+"#"+round));con
 function stageKey(st){return st.round+":"+(st.phase==="lobby"?"lobby":st.phase==="final"?"final":(st.phase==="reveal"?"r":"q")+st.i);}
 function bucket(st,i){const k=st.round+":"+i;return st.ans[k]||(st.ans[k]={win:st.win,a:{}});}
 function needed(st){const all=Object.keys(st.players);if(st.phase==="lobby")return all;const a=Object.keys(bucket(st,st.i).a);return a.length?a:all;}
+// Who the room waits for before revealing early: everyone on the first question, then only people still answering.
+function expected(st){const all=Object.keys(st.players);if(st.i<=0)return all;const prev=bucket(st,st.i-1).a;return all.filter(u=>prev[u]||(st.players[u].since&&st.players[u].since.r===st.round&&st.players[u].since.i>=st.i-1));}
 function closeIfLate(st,t){if(st.phase==="q"&&t>st.T+st.win+GRACE_S)st.phase="reveal";}
 function advance(st,t,seed){
   if(st.phase==="lobby"){[true,false].forEach(gen=>{const U0=new Set(st.used),all=POOL.map((q,i)=>i).filter(i=>!!POOL[i].g===gen);if(all.filter(i=>!U0.has(i)).length<N_QUESTIONS/2){const G=new Set(all);st.used=st.used.filter(i=>!G.has(i));}});const seen=new Set();for(const u in st.players)(st.players[u].seen||[]).forEach(x=>seen.add(x));
@@ -989,16 +992,19 @@ function reduce(log,seed){
   const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],used:[],ans:{},ready:{},n:0};
   for(const e of log){const d=e.d,t=e.time;if(!d||typeof d.u!=="string")continue;
     closeIfLate(st,t);
-    if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++,ver:d.ver||0,
+    if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++,ver:d.ver||0,since:st.players[d.u]?st.players[d.u].since:{r:st.round,i:st.i},
         seen:typeof d.seen==="string"?(d.seen.slice(0,4000).match(/.{5}/g)||[]):Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,800):(st.players[d.u]?st.players[d.u].seen:[])};}
     else if(d.ty==="cfg"){if(st.phase==="lobby"&&[20,30,45].includes(d.win))st.win=d.win;}
     else if(d.ty==="ans"){if(st.phase==="q"&&d.r===st.round&&d.i===st.i&&st.players[d.u]&&typeof d.t==="string"&&d.t.trim()){const B=bucket(st,st.i);
-        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};if(Object.keys(st.players).every(u=>B.a[u]))st.phase="reveal";}}}
+        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};const ex=expected(st);if(ex.length&&ex.every(u=>B.a[u]))st.phase="reveal";}}}
     else if(d.ty==="ready"||d.ty==="go"){
       if(st.phase==="q"&&d.k===st.round+":r"+st.i)st.phase="reveal";
       if(d.k!==stageKey(st)||st.phase==="q"||!st.players[d.u])continue;
       const R=st.ready[d.k]||(st.ready[d.k]={});R[d.u]=1;
+      if(d.ty==="go"&&st.phase==="lobby")for(const u of Object.keys(st.players))if(!R[u])delete st.players[u];
       if(d.ty==="go"||needed(st).every(u=>R[u]))advance(st,t,seed);}
+    else if(d.ty==="kick"){if(st.phase==="lobby"&&st.players[d.u]&&typeof d.t==="string"&&d.t!==d.u&&st.players[d.t]){const R=st.ready[stageKey(st)]||{};
+        if(!R[d.t]){delete st.players[d.t];const left=Object.keys(st.players);if(left.length&&left.every(u=>R[u]))advance(st,t,seed);}}}
   }
   return st;
 }
@@ -1014,7 +1020,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=7;
+const VER=8;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
@@ -1072,7 +1078,9 @@ function render(){
   $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":"Q"+(st.i+1)+" / "+st.order.length;
   if(st.phase==="lobby"){
     const R=st.ready[stageKey(st)]||{};const ul=$("lobby-list");ul.replaceChildren();
-    ids.forEach(u=>ul.append(el("li",R[u]?"done":"",label(st,u)+(R[u]?" ✓ ready":""))));
+    ids.forEach(u=>{const li=el("li",R[u]?"done":"",label(st,u)+(R[u]?" ✓ ready":""));
+      if(me&&u!==uid&&!R[u]){const b=el("button","kick","✕");b.type="button";b.setAttribute("aria-label","Remove "+st.players[u].name);b.disabled=!!pending["kick:"+u];b.onclick=()=>act("kick:"+u,{ty:"kick",t:u});li.append(b);}
+      ul.append(li);});
     $("lobby-empty").hidden=ids.length>0;if($("link").value!==location.href)$("link").value=location.href;
     document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
     readyUI(st,"b-ready-lobby","b-go-lobby",R,"I'm ready");
