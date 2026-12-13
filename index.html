@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sports trivia night</title>
+<meta property="og:title" content="Join our sports trivia game">
+<meta property="og:description" content="Tap to join the room, pick a name and play. No sign-in needed.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -816,8 +819,8 @@ function ready(ty){const st=view();if(!st||st.phase==="q")return;const k=stageKe
 function lockIn(){const st=view();const t=$("answer").value.trim();if(!st||st.phase!=="q"||!t||!st.players[uid]||nowS()<st.T)return;act("ans:"+st.round+":"+st.i,{ty:"ans",r:st.round,i:st.i,t:t.slice(0,60)});}
 $("b-lock").onclick=lockIn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")lockIn();});
 $("b-share").onclick=async()=>{const url=location.href;
-  try{if(navigator.share){await navigator.share({title:"Sports trivia night",url:url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
-  try{await navigator.clipboard.writeText(url);$("b-share").textContent="Link copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
+  try{if(navigator.share){await navigator.share({title:"Sports trivia night",text:"Join our sports trivia game!",url:url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText("Join our sports trivia game! "+url);$("b-share").textContent="Invite copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
 $("link").onclick=()=>$("link").select();
 
 function start(){if(!room){render();return;}render();connect();
