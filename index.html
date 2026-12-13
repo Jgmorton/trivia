@@ -996,15 +996,16 @@ function reduce(log,seed){
         seen:typeof d.seen==="string"?(d.seen.slice(0,4000).match(/.{5}/g)||[]):Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,800):(st.players[d.u]?st.players[d.u].seen:[])};}
     else if(d.ty==="cfg"){if(st.phase==="lobby"&&[20,30,45].includes(d.win))st.win=d.win;}
     else if(d.ty==="ans"){if(st.phase==="q"&&d.r===st.round&&d.i===st.i&&st.players[d.u]&&typeof d.t==="string"&&d.t.trim()){const B=bucket(st,st.i);
-        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};const ex=expected(st);if(ex.length&&ex.every(u=>B.a[u]))st.phase="reveal";}}}
+        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};const ex=d.e>=9?expected(st):Object.keys(st.players);if(ex.length&&ex.every(u=>B.a[u]))st.phase="reveal";}}}
     else if(d.ty==="ready"||d.ty==="go"){
       if(st.phase==="q"&&d.k===st.round+":r"+st.i)st.phase="reveal";
       if(d.k!==stageKey(st)||st.phase==="q"||!st.players[d.u])continue;
       const R=st.ready[d.k]||(st.ready[d.k]={});R[d.u]=1;
-      if(d.ty==="go"&&st.phase==="lobby")for(const u of Object.keys(st.players))if(!R[u])delete st.players[u];
-      if(d.ty==="go"||needed(st).every(u=>R[u]))advance(st,t,seed);}
+      if(d.ty==="go"&&d.e>=9&&st.phase==="lobby")for(const u of Object.keys(st.players))if(!R[u])delete st.players[u];
+      const lonely=st.phase==="lobby"&&d.e>=9&&Object.keys(st.players).length<2; // one person readying alone waits for company
+      if(d.ty==="go"||(!lonely&&needed(st).every(u=>R[u])))advance(st,t,seed);}
     else if(d.ty==="kick"){if(st.phase==="lobby"&&st.players[d.u]&&typeof d.t==="string"&&d.t!==d.u&&st.players[d.t]){const R=st.ready[stageKey(st)]||{};
-        if(!R[d.t]){delete st.players[d.t];const left=Object.keys(st.players);if(left.length&&left.every(u=>R[u]))advance(st,t,seed);}}}
+        if(!R[d.t]){delete st.players[d.t];const left=Object.keys(st.players);if(left.length>=2&&left.every(u=>R[u]))advance(st,t,seed);}}}
   }
   return st;
 }
@@ -1020,7 +1021,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=8;
+const VER=9;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
@@ -1044,7 +1045,7 @@ function connect(){
   es.onerror=()=>{if(loaded)warn("Reconnecting to the room…");};
 }
 async function send(d){
-  d.u=uid;d.v=1;const t0=Date.now();
+  d.u=uid;d.v=1;d.e=9;const t0=Date.now();
   const res=await fetch(RELAY+room,{method:"POST",body:JSON.stringify(d)});
   if(!res.ok)throw new Error(res.status===429?"busy":"fail");
   try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}
@@ -1062,7 +1063,10 @@ function fillReady(ul,st){const R=st.ready[stageKey(st)]||{};ul.replaceChildren(
 function readyUI(st,bReady,bGo,R,readyText){
   const me=!!st.players[uid],k=stageKey(st),mine=!!R[uid],busy=!!pending["ready:"+k];
   $(bReady).hidden=!me;$(bReady).disabled=mine||busy;$(bReady).textContent=mine?"Waiting for the others…":busy?"Sending…":readyText;
-  $(bGo).hidden=!(me&&mine&&needed(st).some(u=>!R[u]));$(bGo).disabled=!!pending["go:"+k];
+  const solo=st.phase==="lobby"&&Object.keys(st.players).length<2;
+  if(mine&&solo)$(bReady).textContent="Waiting for others to join…";
+  $(bGo).hidden=!(me&&mine&&(solo||needed(st).some(u=>!R[u])));$(bGo).disabled=!!pending["go:"+k];
+  if(bGo==="b-go-lobby")$(bGo).textContent=solo?"Play solo":"Start without the others";
 }
 function render(){
   show("s-home",!room);show("s-connect",!!room&&!loaded);
