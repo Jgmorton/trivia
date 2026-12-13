@@ -104,11 +104,11 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
   </div>
   <button class="btn" id="b-ready-lobby">I'm ready</button>
   <button class="btn ghost" id="b-go-lobby" hidden>Start without the others</button>
-  <p class="muted">The game starts when everyone in the room is ready. 10 questions. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
+  <p class="muted">The game starts when everyone in the room is ready. 20 questions. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
 </section>
 
 <section class="card" id="s-q" hidden>
-  <div class="qmeta"><span id="q-count">Question 1 of 10</span><span id="q-cat"></span></div>
+  <div class="qmeta"><span id="q-count">Question 1 of 20</span><span id="q-cat"></span></div>
   <p class="qtext" id="q-text"></p>
   <div class="clock"><div class="bar"><i id="q-bar"></i></div><div class="num" id="q-secs">30</div></div>
   <div class="row" id="answer-row">
@@ -643,7 +643,7 @@ const POOL=[
 {c:"By the Numbers",q:"LeBron James was drafted first overall in this year.",a:"2003",al:[]},
 {c:"By the Numbers",q:"The Golden State Warriors won this many regular-season games in 2015-16.",a:"73",al:["seventy three"]}
 ];
-const N_QUESTIONS=10, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3;
+const N_QUESTIONS=20, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3;
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^(the|a|an) /,"");}
 // Edit distance where swapping two neighbouring letters counts as one slip.
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;
@@ -711,7 +711,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=5;
+const VER=6;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
