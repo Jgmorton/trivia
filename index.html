@@ -64,6 +64,8 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
 .stack{display:flex;flex-direction:column;gap:8px}
 .qmeta h2{font-size:inherit;color:var(--ink)}
 .linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+.qr-phone{width:220px;max-width:70%;aspect-ratio:1;margin:4px auto 0;background:#fff;border-radius:10px;padding:6px}
+.qr-phone svg{display:block;width:100%;height:100%}
 #code{text-transform:uppercase;letter-spacing:.08em}
 /* TV view: one screen-filling stage. Everything is sized in --u, 1% of a 16:9 screen's width, so it scales to any TV or mirrored device. */
 body.tv{--bg:#0b1220;--surface:#16213a;--ink:#f2f5fb;--muted:#9fb0cc;--line:#2a3a5c;--accent:#f2a933;--accent-ink:#14213a;--good:#5fd093;--bad:#ff8a80;color-scheme:dark;--u:min(1vw,1.78vh)}
@@ -108,6 +110,9 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
 .tv-board .pts{font-family:var(--display);font-weight:700;font-size:calc(var(--u)*3.2);font-variant-numeric:tabular-nums}
 .tv-foot{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);color:var(--muted);font-size:calc(var(--u)*1.7)}
 .tv-foot button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*1.2);font-size:calc(var(--u)*1.5);margin-left:auto}
+#tv-q{position:relative}
+#tv-status{padding-right:calc(var(--u)*13)}
+#tv-qr-small{position:absolute;right:0;bottom:0;width:calc(var(--u)*11);height:calc(var(--u)*11);padding:calc(var(--u)*.3);border-radius:calc(var(--u)*.6)}
 #tv-rotate{display:none}
 @media (orientation:portrait){body.tv #tv-rotate{display:block}}
 </style>
@@ -164,6 +169,8 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
   <div class="stack">
     <button class="btn ghost" id="b-share">Share the invite link</button>
     <input type="text" id="link" readonly aria-label="Invite link">
+    <div class="qr-phone" id="lobby-qr"></div>
+    <p class="muted" style="text-align:center">Scan with a phone camera to join</p>
   </div>
   <div>
     <p class="muted" id="win-label">Seconds to answer each question</p>
@@ -237,6 +244,7 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
     <p class="tv-question" id="tv-text"></p>
     <div class="tv-clock"><div class="bar"><i id="tv-bar"></i></div><div class="num" id="tv-secs"></div></div>
     <ul class="tv-players" id="tv-status"></ul>
+    <div class="qr" id="tv-qr-small"></div>
   </div>
   <div class="tv-pane" id="tv-reveal">
     <div class="tv-main">
@@ -1830,7 +1838,8 @@ function renderTV(st,ids){
   const site=location.href.split("#")[0].replace(/^https?:\/\//,"").replace(/\/$/,""),code=room.toUpperCase(),typed=host===dbHost(DEFAULT_DB)||host===dbHost(SUGGEST_DB)||ALSO_TRY.includes(host);
   $("tv-phase").textContent=L?"Lobby":F?"Final scores":"Question "+(st.i+1)+" of "+st.order.length;
   $("tv-foot-join").textContent=L?"":typed?"Join in at "+site+" with code "+code:"Join in with the invite link from the host";
-  if(L){const url=linkFor(false);if(qrFor!==url){qrFor=url;$("tv-qr").innerHTML=qrSvg(url);}
+  if(L||Qp){const url=linkFor(false);if(qrFor!==url){qrFor=url;$("tv-qr").innerHTML=$("tv-qr-small").innerHTML=qrSvg(url);}}
+  if(L){
     show("tv-typed",typed);$("tv-site").textContent=site;$("tv-code").textContent=code;
     const Rd=st.ready[stageKey(st)]||{},hst=hostOf(st),ul=$("tv-lobby-list");ul.replaceChildren();
     ids.forEach(u=>ul.append(el("li",(Rd[u]||u===hst)?"done":"",st.players[u].name+(u===hst?" · host":Rd[u]?" ✓":""))));
@@ -1874,7 +1883,7 @@ function render(){
     ids.forEach(u=>{const li=el("li",(R[u]||u===hst)?"done":"",label(st,u)+(u===hst?" · host":R[u]?" ✓ ready":""));
       if(me&&u!==uid&&(amHost||(u===hst&&hostGone))){const b=el("button","kick","✕");b.type="button";b.setAttribute("aria-label","Remove "+st.players[u].name);b.disabled=!!pending["kick:"+u];b.onclick=()=>act("kick:"+u,{ty:"kick",t:u});li.append(b);}
       ul.append(li);});
-    $("lobby-empty").hidden=ids.length>0;const url=linkFor(false);if($("link").value!==url)$("link").value=url;$("lobby-code").textContent="Room code "+room.toUpperCase();
+    $("lobby-empty").hidden=ids.length>0;const url=linkFor(false);if($("link").value!==url)$("link").value=url;if(qrFor!=="p"+url){qrFor="p"+url;$("lobby-qr").innerHTML=qrSvg(url);}$("lobby-code").textContent="Room code "+room.toUpperCase();
     document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
     const k=stageKey(st),mine=!!R[uid],nReady=ids.filter(u=>R[u]||u===hst).length;
     $("b-ready-lobby").hidden=!me||amHost;$("b-ready-lobby").disabled=mine||!!pending["ready:"+k];
