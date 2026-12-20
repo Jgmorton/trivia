@@ -121,12 +121,13 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
 <div id="warn" hidden></div>
 
 <section class="card" id="s-db" hidden>
-  <h2>Connect your database</h2>
-  <p class="muted">Rooms are kept in a free Firebase database. Paste its link here once. Invite links carry it, so nobody else has to do this.</p>
-  <label for="db" class="muted">Database link</label>
-  <input type="text" id="db" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://your-project-default-rtdb.firebaseio.com">
-  <button class="btn" id="b-db">Save and check</button>
+  <h2>Setting up</h2>
   <p class="muted" id="db-msg"></p>
+  <div class="stack" id="db-form">
+    <label for="db" class="muted">Database link</label>
+    <input type="text" id="db" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://your-project-default-rtdb.firebaseio.com">
+    <button class="btn" id="b-db">Save and check</button>
+  </div>
 </section>
 
 <section class="card" id="s-home" hidden>
@@ -1149,6 +1150,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const DEFAULT_DB="";
 // Tried automatically on a device that has no database link yet; adopted only if the database answers.
 const SUGGEST_DB="trivia-1b473-default-rtdb.firebaseio.com";
+// Other addresses Firebase gives a database depending on its region and age.
+const ALSO_TRY=["trivia-1b473-default-rtdb.europe-west1.firebasedatabase.app","trivia-1b473-default-rtdb.asia-southeast1.firebasedatabase.app","trivia-1b473.firebaseio.com"];
 const $=id=>document.getElementById(id);
 const show=(id,on)=>{$(id).hidden=!on;};
 function rid(n){const c="abcdefghijkmnpqrstuvwxyz23456789";let s="";const a=new Uint8Array(n);crypto.getRandomValues(a);for(const b of a)s+=c[b%c.length];return s;}
@@ -1161,7 +1164,7 @@ const H0=readHash();
 let host=H0.d||dbHost(store("tv-db"))||dbHost(DEFAULT_DB),room=host?H0.room:"",tvMode=H0.tv,editDb=false;
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=15;
+const VER=16;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
@@ -1271,7 +1274,7 @@ async function keepAwake(){try{if(tvMode&&room&&navigator.wakeLock&&!document.hi
 function renderTV(st,ids){
   const L=st.phase==="lobby",Qp=st.phase==="q",Rv=st.phase==="reveal",F=st.phase==="final",t=nowS();
   show("tv-lobby",L);show("tv-q",Qp);show("tv-reveal",Rv);show("tv-final",F);
-  const site=location.href.split("#")[0].replace(/^https?:\/\//,"").replace(/\/$/,""),code=room.toUpperCase(),typed=host===dbHost(DEFAULT_DB)||host===dbHost(SUGGEST_DB);
+  const site=location.href.split("#")[0].replace(/^https?:\/\//,"").replace(/\/$/,""),code=room.toUpperCase(),typed=host===dbHost(DEFAULT_DB)||host===dbHost(SUGGEST_DB)||ALSO_TRY.includes(host);
   $("tv-phase").textContent=L?"Lobby":F?"Final scores":"Question "+(st.i+1)+" of "+st.order.length;
   $("tv-foot-join").textContent=L?"":typed?"Join in at "+site+" with code "+code:"Join in with the invite link from the host";
   if(L){const url=linkFor(false);if(qrFor!==url){qrFor=url;$("tv-qr").innerHTML=qrSvg(url);}
@@ -1395,7 +1398,10 @@ $("b-share").onclick=async()=>{const url=linkFor(false);
 $("link").onclick=()=>$("link").select();
 
 function start(){render();
-  if(!host&&dbHost(SUGGEST_DB)){$("db-msg").textContent="Checking the database…";tryDb(dbHost(SUGGEST_DB));return;}
+  if(!host&&dbHost(SUGGEST_DB)){$("db-msg").textContent="Checking the database…";show("db-form",false);
+    (async()=>{for(const h of ALSO_TRY){if((await clockCheck(h))===200){host=h;store("tv-db",h);render();start();return;}}
+      if(await tryDb(dbHost(SUGGEST_DB))){start();return;}show("db-form",true);
+      $("db-msg").textContent="The game's database isn't answering yet, so rooms can't be created. "+$("db-msg").textContent;})();return;}
   if(!room)return;grace=Date.now()+4000;connect();clockCheck();keepAwake();
   setTimeout(()=>{if(!loaded)$("connect-msg").textContent="Still connecting. Check your signal; this page keeps trying.";},10000);}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return;}
