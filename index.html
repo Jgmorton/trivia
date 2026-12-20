@@ -62,6 +62,54 @@ input[type=text]:focus{border-color:var(--accent);outline:0}
 .board .pts{grid-row:auto}
 h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 .stack{display:flex;flex-direction:column;gap:8px}
+.qmeta h2{font-size:inherit;color:var(--ink)}
+.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+#code{text-transform:uppercase;letter-spacing:.08em}
+/* TV view: one screen-filling stage. Everything is sized in --u, 1% of a 16:9 screen's width, so it scales to any TV or mirrored device. */
+body.tv{--bg:#0b1220;--surface:#16213a;--ink:#f2f5fb;--muted:#9fb0cc;--line:#2a3a5c;--accent:#f2a933;--accent-ink:#14213a;--good:#5fd093;--bad:#ff8a80;color-scheme:dark;--u:min(1vw,1.78vh)}
+body.tv main{max-width:none;padding:0;gap:0}
+body.tv header,body.tv #diag{display:none}
+body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:calc(var(--u)*4);font-size:calc(var(--u)*1.8);z-index:9}
+#s-tv{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:calc(var(--u)*2.2);padding:calc(var(--u)*2.5) calc(var(--u)*4) calc(var(--u)*1.5);font-size:calc(var(--u)*2.2);line-height:1.25}
+#s-tv p{margin:0}
+.tv-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:calc(var(--u)*.3) solid var(--ink);padding-bottom:calc(var(--u)*.8);font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:calc(var(--u)*3.2);line-height:1}
+#tv-phase{color:var(--accent)}
+.tv-pane{flex:1;display:grid;grid-template-columns:1.6fr 1fr;gap:calc(var(--u)*4);align-items:start;min-height:0}
+#tv-lobby{align-items:center;grid-template-columns:auto 1fr}
+#tv-q{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2.4)}
+.tv-kicker{font-family:var(--display);font-weight:700;text-transform:uppercase;color:var(--muted);font-size:calc(var(--u)*2.6);letter-spacing:.03em;line-height:1.1}
+.tv-question{font-weight:600;line-height:1.2;text-wrap:balance}
+.tv-answer{font-family:var(--display);font-weight:700;color:var(--accent);font-size:calc(var(--u)*7);line-height:1.02;text-wrap:balance}
+.tv-sub{color:var(--muted)}
+.tv-big{font-family:var(--display);font-weight:700;font-size:calc(var(--u)*6);line-height:1;white-space:nowrap}
+.tv-code{font-family:var(--display);font-weight:700;font-size:calc(var(--u)*8);letter-spacing:.12em;color:var(--accent);line-height:1}
+.tv-join{display:flex;gap:calc(var(--u)*3.5);align-items:center}
+.tv-join>div:last-child,#tv-typed{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.qr{width:calc(var(--u)*30);height:calc(var(--u)*30);flex:none;background:#fff;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.5)}
+.qr svg{display:block;width:100%;height:100%}
+.tv-side,.tv-main{display:flex;flex-direction:column;gap:calc(var(--u)*1.5);min-width:0}
+.tv-players{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.2)}
+.tv-players li{border:calc(var(--u)*.22) solid var(--line);border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*1.8);font-weight:600;font-size:calc(var(--u)*2.6)}
+.tv-players li.done{border-color:var(--good);color:var(--good)}
+.tv-clock{display:flex;align-items:center;gap:calc(var(--u)*2)}
+.tv-clock .bar{height:calc(var(--u)*1.4);border-radius:calc(var(--u)*.7)}
+.tv-clock .num{font-size:calc(var(--u)*8);min-width:2ch;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.tv-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--u)*3)}
+.tv-rows li{display:grid;grid-template-columns:1fr auto;gap:0 calc(var(--u)*1.5);padding:calc(var(--u)*.8) 0;border-top:1px solid var(--line);align-items:center;min-width:0}
+.tv-rows .who{font-weight:600;font-size:calc(var(--u)*2.4)}
+.tv-rows .what{grid-column:1;grid-row:2;color:var(--muted);font-size:calc(var(--u)*1.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-rows .pts{grid-column:2;grid-row:1 / span 2;font-family:var(--display);font-weight:700;font-size:calc(var(--u)*3.6);font-variant-numeric:tabular-nums}
+.tv-rows .right .pts{color:var(--good)}
+.tv-rows .wrong .pts{color:var(--bad)}
+.tv-board{list-style:none;margin:0;padding:0}
+.tv-board li{display:grid;grid-template-columns:calc(var(--u)*3.2) 1fr auto;align-items:baseline;padding:calc(var(--u)*.7) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*2.6)}
+.tv-board .rank{font-family:var(--display);color:var(--muted)}
+.tv-board .who{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-board .pts{font-family:var(--display);font-weight:700;font-size:calc(var(--u)*3.2);font-variant-numeric:tabular-nums}
+.tv-foot{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);color:var(--muted);font-size:calc(var(--u)*1.7)}
+.tv-foot button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*1.2);font-size:calc(var(--u)*1.5);margin-left:auto}
+#tv-rotate{display:none}
+@media (orientation:portrait){body.tv #tv-rotate{display:block}}
 </style>
 </head>
 <body>
@@ -72,10 +120,26 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
 </header>
 <div id="warn" hidden></div>
 
+<section class="card" id="s-db" hidden>
+  <h2>Connect your database</h2>
+  <p class="muted">Rooms are kept in a free Firebase database. Paste its link here once. Invite links carry it, so nobody else has to do this.</p>
+  <label for="db" class="muted">Database link</label>
+  <input type="text" id="db" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://your-project-default-rtdb.firebaseio.com">
+  <button class="btn" id="b-db">Save and check</button>
+  <p class="muted" id="db-msg"></p>
+</section>
+
 <section class="card" id="s-home" hidden>
   <h2>Start a room</h2>
   <p class="muted">You get a link to send to your friends. Anyone who opens it joins the same room. No sign-in.</p>
   <button class="btn" id="b-create">Create a room</button>
+  <h3>Have a room code?</h3>
+  <div class="row">
+    <input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Room code">
+    <button class="btn" id="b-code">Join</button>
+  </div>
+  <button class="btn ghost" id="b-code-tv">Open that room as the TV screen</button>
+  <p class="muted"><span id="db-now"></span> · <button type="button" class="linkish" id="b-db-change">change</button></p>
 </section>
 
 <section class="card" id="s-connect" hidden>
@@ -88,10 +152,12 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
     <input type="text" id="name" maxlength="16" autocomplete="off" placeholder="Your name">
     <button class="btn" id="b-join">Join</button>
   </div>
+  <button class="btn ghost" id="b-tv">This is the TV screen</button>
+  <p class="muted">Only for the laptop or tablet that's showing on the TV. Players join on their phones.</p>
 </section>
 
 <section class="card" id="s-lobby" hidden>
-  <h2>In the room</h2>
+  <div class="qmeta"><h2>In the room</h2><span id="lobby-code"></span></div>
   <ul class="chips" id="lobby-list"></ul>
   <p class="muted" id="lobby-empty">Nobody has joined yet.</p>
   <div class="stack">
@@ -110,6 +176,7 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
   <button class="btn" id="b-go-lobby" hidden>Start the game</button>
   <p class="muted" id="lobby-note"></p>
   <p class="muted">20 questions: half sports, half everything else. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
+  <p class="muted">Playing on a TV? Open the invite link on the laptop or tablet that's on the TV and choose “This is the TV screen”.</p>
 </section>
 
 <section class="card" id="s-q" hidden>
@@ -145,6 +212,52 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(
   <ul class="chips" id="f-ready"></ul>
   <button class="btn" id="b-ready-again">Ready for another game</button>
   <button class="btn ghost" id="b-go-again" hidden>Start without the others</button>
+</section>
+<section id="s-tv" hidden>
+  <div class="tv-top"><span>Sports trivia night</span><span id="tv-phase"></span></div>
+  <p class="tv-sub" id="tv-rotate">Turn this device sideways to fill the TV.</p>
+  <div class="tv-pane" id="tv-lobby">
+    <div class="tv-join">
+      <div class="qr" id="tv-qr"></div>
+      <div>
+        <p class="tv-kicker">Join on your phone</p>
+        <p class="tv-big">Scan to play</p>
+        <div id="tv-typed"><p class="tv-sub">or open <b id="tv-site"></b> and enter</p><p class="tv-code" id="tv-code"></p></div>
+      </div>
+    </div>
+    <div class="tv-side">
+      <p class="tv-kicker" id="tv-count"></p>
+      <ul class="tv-players" id="tv-lobby-list"></ul>
+      <p class="tv-sub" id="tv-lobby-note"></p>
+    </div>
+  </div>
+  <div id="tv-q">
+    <p class="tv-kicker" id="tv-cat"></p>
+    <p class="tv-question" id="tv-text"></p>
+    <div class="tv-clock"><div class="bar"><i id="tv-bar"></i></div><div class="num" id="tv-secs"></div></div>
+    <ul class="tv-players" id="tv-status"></ul>
+  </div>
+  <div class="tv-pane" id="tv-reveal">
+    <div class="tv-main">
+      <p class="tv-sub" id="tv-r-text"></p>
+      <p class="tv-answer" id="tv-r-answer"></p>
+      <ul class="tv-rows" id="tv-r-rows"></ul>
+    </div>
+    <div class="tv-side">
+      <p class="tv-kicker">Standings</p>
+      <ol class="tv-board" id="tv-r-board"></ol>
+      <p class="tv-sub" id="tv-r-next"></p>
+    </div>
+  </div>
+  <div class="tv-pane" id="tv-final">
+    <div class="tv-main">
+      <p class="tv-kicker">Final scores</p>
+      <p class="tv-answer" id="tv-winner"></p>
+      <p class="tv-sub">The host can head back to the lobby from their phone to play again.</p>
+    </div>
+    <div class="tv-side"><ol class="tv-board" id="tv-f-board"></ol></div>
+  </div>
+  <div class="tv-foot"><span id="tv-foot-join"></span><button type="button" id="b-tv-exit">Exit TV view</button></div>
 </section>
 <p class="muted" id="diag" style="text-align:center"></p>
 </main>
@@ -1029,74 +1142,96 @@ function pointsFor(st,i,u){const B=st.ans[st.round+":"+i];const a=B&&B.a[u];if(!
 function standings(st,upto){return Object.keys(st.players).map(u=>{let s=0;for(let k=0;k<=upto;k++)s+=pointsFor(st,k,u);return{id:u,name:st.players[u].name,at:st.players[u].at,score:s};}).sort((x,y)=>y.score-x.score||x.at-y.at);}
 
 // ---------- Runtime ----------
-const RELAY="https://ntfy.sh/";
+// QR code generator (qrcode-generator 1.4.4 by Kazuhiko Arase, MIT licence), used for the join code on the TV view.
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+// The room lives in a Firebase Realtime Database: every action is one small record appended to the room's
+// list, and every screen replays that list. The database link comes from the invite link, or from this device.
+const DEFAULT_DB="";
+// Tried automatically on a device that has no database link yet; adopted only if the database answers.
+const SUGGEST_DB="trivia-1b473-default-rtdb.firebaseio.com";
 const $=id=>document.getElementById(id);
 const show=(id,on)=>{$(id).hidden=!on;};
 function rid(n){const c="abcdefghijkmnpqrstuvwxyz23456789";let s="";const a=new Uint8Array(n);crypto.getRandomValues(a);for(const b of a)s+=c[b%c.length];return s;}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
-let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
+// Accepts a pasted database link in any form and returns its bare host, or "" unless it is a Firebase database address.
+function dbHost(s){s=String(s||"").trim().replace(/^https?:\/\//i,"").split(/[\/?#\s]/)[0].toLowerCase();return/^[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/.test(s)?s:"";}
+function readHash(){const h=location.hash||"";let d="";try{d=decodeURIComponent((h.match(/[#&]d=([^&]*)/)||[])[1]||"");}catch(e){}
+  return{room:((h.match(/[#&]r=([A-Za-z0-9_-]{4,64})/)||[])[1]||"").toLowerCase(),d:dbHost(d),tv:/[#&]tv=1(&|$)/.test(h)};}
+const H0=readHash();
+let host=H0.d||dbHost(store("tv-db"))||dbHost(DEFAULT_DB),room=host?H0.room:"",tvMode=H0.tv,editDb=false;
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=14;
+const VER=15;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
-let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null,backoff=3000,retryTimer=null,hiddenAt=0,live=false;
-let quota="",sends=0;
-function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+(room?(live?" · connected to the room":" · not connected"):"")+(txPref!=="post"||encPref?" · sending via "+(encPref?"wrapped ":"")+txPref:"")+quota;}
-async function checkQuota(){try{const r=await fetch(RELAY+"v1/account");if(!r.ok)return;const j=await r.json(),s=j&&j.stats,l=j&&j.limits;
-  if(s&&typeof s.messages_remaining==="number"){quota=" · "+s.messages_remaining+(l&&l.messages?" of "+l.messages:"")+" sends left today on this network";diag();}}catch(e){}}
-
+let log=[],keys=new Set(),base=null,loaded=false,es=null,offs=[],pending={},lastQ="",backoff=3000,retryTimer=null,hiddenAt=0,live=false,lost=false,downSince=0;
+let streamAt=0,polledAt=0,pollBusy=false,grace=0,lastConnect=0,maxKey="",keyMarks=[];
+const evUrl=()=>"https://"+host+"/trv/"+room+"/ev.json";
+function linkFor(tv){return location.href.split("#")[0]+"#r="+room+(host!==dbHost(DEFAULT_DB)?"&d="+host:"")+(tv?"&tv=1":"");}
+const RULES_HELP="The database is refusing this page. In Firebase, open Realtime Database, then Rules, set both \".read\" and \".write\" to true, and tap Publish.";
+function streamOk(){return Date.now()-streamAt<45000;}
+function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+(room?(live?" · connected to the room"+(streamOk()?"":" (backup mode)"):" · not connected"):"");}
 function warn(msg){const w=$("warn");if(!msg){w.hidden=true;return;}w.textContent=msg;w.hidden=false;}
-function sample(timeS,localMs){offs.push(timeS*1000+500-localMs);if(offs.length>9)offs.shift();}
+// Server clock: each sample is (server time - the moment we heard about it), which can only be too low, so the largest recent one is closest.
+function sample(serverMs,localMs){offs.push(serverMs-localMs);if(offs.length>9)offs.shift();}
 function nowS(){const o=offs.length?Math.max.apply(null,offs):0;return(Date.now()+o)/1000;}
-function ingest(m){
-  if(!m||m.event!=="message"||seen.has(m.id))return;seen.add(m.id);lastId=m.id;
-  let d=null;try{d=JSON.parse(unwrap(m.message));}catch(e){}
-  if(d&&d.x)echoes.add(d.x);
-  if(d&&d.v===1){log.push({time:m.time,d:d});base=reduce(log,room);}
-}
-function connect(){
-  clearTimeout(retryTimer);if(es){es.close();es=null;}
-  es=new EventSource(RELAY+room+"/sse?since="+(lastId||"all"));const mine=es;
-  const settle=ms=>{if(loaded)return;clearTimeout(loadTimer);loadTimer=setTimeout(()=>{loaded=true;if(!base)base=reduce(log,room);render();},ms);};
-  es.addEventListener("open",e=>{live=true;backoff=3000;diag();if(e.data){try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}}warn("");settle(900);});
-  es.addEventListener("keepalive",e=>{try{sample(JSON.parse(e.data).time,Date.now());}catch(x){}});
-  es.onmessage=e=>{let m=null;try{m=JSON.parse(e.data);}catch(x){return;}if(loaded)sample(m.time,Date.now());ingest(m);settle(350);if(loaded)render();};
-  es.onerror=()=>{if(mine!==es)return;live=false;diag();
-    if(es.readyState===2){retryTimer=setTimeout(connect,backoff);backoff=Math.min(backoff*2,40000);}
-    if(loaded)warn("Lost the connection to the room. Reconnecting…");};
-}
-// Four ways to get a message to the relay. The page uses whichever one works on this phone and remembers it.
-// Success is confirmed by the relay's reply where the browser lets us read it, otherwise by the message coming back on the stream.
-let txPref=store("tv-tx")||"post",encPref=store("tv-enc")==="1";const echoes=new Set();
-function wrap(json){return"b64."+btoa(unescape(encodeURIComponent(json))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
-function unwrap(s){if(typeof s!=="string"||s.slice(0,4)!=="b64.")return s;try{return decodeURIComponent(escape(atob(s.slice(4).replace(/-/g,"+").replace(/_/g,"/"))));}catch(e){return s;}}
-function waitEcho(x,ms){return new Promise(res=>{const t0=Date.now();(function chk(){if(echoes.has(x))return res(true);if(Date.now()-t0>=ms)return res(false);setTimeout(chk,150);})();});}
 function why(e){return String(e&&e.message||e).slice(0,40);}
-const TX={
-  post:async(body,x)=>{const t0=Date.now();let res;try{res=await fetch(RELAY+room,{method:"POST",body:body});}catch(e){return(await waitEcho(x,1500))?"ok":"failed ("+why(e)+")";}
-    if(res.status===429)return"429";if(!res.ok)return"error "+res.status;try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}return"ok";},
-  get:async(body,x)=>{let res;try{res=await fetch(RELAY+room+"/publish?message="+encodeURIComponent(body));}catch(e){return(await waitEcho(x,1500))?"ok":"failed ("+why(e)+")";}
-    if(res.status===429)return"429";return res.ok?"ok":"error "+res.status;},
-  beacon:async(body,x)=>{let q=false;try{q=!!(navigator.sendBeacon&&navigator.sendBeacon(RELAY+room,body));}catch(e){}if(!q)return"refused";return(await waitEcho(x,3000))?"ok":"nothing came back";},
-  stream:async(body,x)=>{try{const e=new EventSource(RELAY+room+"/publish?message="+encodeURIComponent(body));const done=()=>{try{e.close();}catch(z){}};e.onerror=done;e.onopen=done;setTimeout(done,4000);}catch(e){return"failed";}
-    return(await waitEcho(x,3500))?"ok":"nothing came back";},
-  img:async(body,x)=>{try{const im=new Image();im.src=RELAY+room+"/publish?message="+encodeURIComponent(body);}catch(e){return"failed";}return(await waitEcho(x,3000))?"ok":"nothing came back";}
-};
+let dbSaid="";
+async function clockCheck(h){dbSaid="";try{const u="https://"+(h||host)+"/trv-check/"+uid+".json";const r=await fetch(u,{method:"PUT",body:'{".sv":"timestamp"}'});const t1=Date.now();
+  if(!r.ok){try{const j=await r.json();if(j&&typeof j.error==="string")dbSaid=j.error.slice(0,300);}catch(e){}return r.status;}let v=null;try{v=await r.json();}catch(e){}
+  if(typeof v!=="number"){try{v=await(await fetch(u)).json();}catch(e){}}
+  if(typeof v==="number")sample(v,t1);return 200;}catch(e){return 0;}}
+// One shared order for everyone: by the server's timestamp, then by record key.
+function byTime(a,b){return a.time-b.time||(a.key<b.key?-1:a.key>b.key?1:0);}
+function add(k,v){if(keys.has(k)||!v||typeof v!=="object"||typeof v.ts!=="number")return false;keys.add(k);
+  if(k>maxKey){maxKey=k;keyMarks.push({t:Date.now(),k:k});if(keyMarks.length>40)keyMarks.shift();}
+  if(v.v===1)log.push({time:v.ts/1000,key:k,d:v});return true;}
+function absorb(o){let n=0;if(o&&typeof o==="object")for(const k in o)if(add(k,o[k]))n++;if(n||!base){log.sort(byTime);base=reduce(log,room);}return n;}
+function health(){const ok=streamOk()||Date.now()-polledAt<6000,was=live;live=ok;
+  if(ok){downSince=0;if(lost){lost=false;warn("");}}
+  else{if(!downSince)downSince=Date.now();if(loaded&&!lost&&Date.now()-downSince>6000){lost=true;warn("Lost the connection to the room. Reconnecting…");}}
+  if(was!==live||!ok)diag();}
+// Live connection: the database pushes the whole room once, then each new record as it lands.
+function connect(){
+  clearTimeout(retryTimer);if(es){es.close();es=null;}lastConnect=Date.now();
+  let mine;try{mine=es=new EventSource(evUrl());}catch(e){return;}
+  const beat=()=>{if(mine!==es)return false;const first=!streamOk();streamAt=Date.now();backoff=3000;health();if(first)diag();return true;};
+  const data=e=>{if(!beat())return;let m=null;try{m=JSON.parse(e.data);}catch(x){return;}if(!m||typeof m.path!=="string")return;const now=Date.now();
+    if(m.path==="/")absorb(m.data);
+    else{const p=m.path.split("/");if(p.length!==2){connect();return;}const o={};o[p[1]]=m.data;if(absorb(o)&&loaded&&m.data&&typeof m.data.ts==="number")sample(m.data.ts,now);}
+    loaded=true;render();};
+  es.addEventListener("put",data);es.addEventListener("patch",data);es.addEventListener("keep-alive",beat);
+  const refused=()=>{if(mine!==es)return;streamAt=0;es.close();warn(RULES_HELP);retryTimer=setTimeout(connect,15000);health();};
+  es.addEventListener("cancel",refused);es.addEventListener("auth_revoked",refused);
+  es.onerror=()=>{if(mine!==es)return;streamAt=0;health();if(es.readyState===2){retryTimer=setTimeout(connect,backoff);backoff=Math.min(backoff*2,40000);}};
+}
+// Backup: whenever the live connection is quiet, ask the database for anything new every second and a half.
+function pollFrom(){const cut=Date.now()-8000;let k="";for(const m of keyMarks)if(m.t<cut)k=m.k;return k;}
+async function poll(){
+  health();
+  if(!room||pollBusy||document.hidden||Date.now()<grace||streamOk())return;
+  pollBusy=true;
+  try{const from=pollFrom();let r=await fetch(evUrl()+(from?"?orderBy=%22%24key%22&startAt=%22"+encodeURIComponent(from)+"%22":""));
+    if(!r.ok&&from)r=await fetch(evUrl());
+    if(r.status===401||r.status===403)warn(RULES_HELP);
+    else if(r.status===404)warn("That database wasn't found. Check the database link.");
+    else if(r.ok){const n=absorb(await r.json());polledAt=Date.now();health();if(n||!loaded){loaded=true;render();}}
+  }catch(e){}
+  pollBusy=false;
+  if(!streamOk()&&Date.now()-lastConnect>60000&&(!es||es.readyState!==0))connect();
+}
 async function send(d){
-  d.u=uid;d.v=1;d.e=10;d.x=rid(6);const json=JSON.stringify(d),notes=[];
-  // Preferred combination first, then the other wording of the same message, then the remaining routes.
-  const plan=[[encPref,txPref],[!encPref,"post"],[!encPref,"get"]].concat(["post","stream","get","beacon","img"].filter(k=>k!==txPref).map(k=>[encPref,k]));
-  for(const step of plan){const enc=step[0],k=step[1],r=await TX[k](enc?wrap(json):json,d.x);notes.push((enc?"wrapped ":"")+k+" "+r);
-    if(r==="ok"){if(txPref!==k){txPref=k;store("tv-tx",k);}if(encPref!==enc){encPref=enc;store("tv-enc",enc?"1":"0");}diag();if(++sends%10===0)checkQuota();return;}
-    if(r==="429"){const er=new Error("busy");er.detail=notes.join(", ");throw er;}}
-  // Nothing worked: gather facts that show where the block is.
-  try{const r=await fetch(RELAY+room,{method:"POST",body:"hello "+d.x});notes.push("plain hello "+(r.ok?"accepted":"error "+r.status));}catch(e){notes.push("plain hello failed");}
-  try{const r=await fetch(RELAY+room+"/json?poll=1&since=10m");const t=await r.text();notes.push("relay kept: "+(t.indexOf(d.x)>=0?"yes":"no")+" ("+(t?t.trim().split("\n").length:0)+" stored)");}catch(e){notes.push("relay kept: unknown");}
-  for(const pr of [["other site","https://api.github.com/zen"],["relay health",RELAY+"v1/health"]]){try{const r=await fetch(pr[1]);notes.push(pr[0]+" "+r.status);}catch(e){notes.push(pr[0]+" failed");}}
-  const ua=navigator.userAgent||"",bv=ua.match(/Version\/([\d.]+)/);notes.push((bv?"Safari "+bv[1]:"browser unknown")+", listening "+(live?"ok":"down"));
-  const er=new Error("fail");er.detail=notes.join(", ");throw er;
+  d.u=uid;d.v=1;d.e=10;d.x=rid(6);d.ts={".sv":"timestamp"};const body=JSON.stringify(d);let note="";
+  for(let i=0;i<3;i++){
+    if(i)await new Promise(r=>setTimeout(r,400*i));
+    let r;try{r=await fetch(evUrl(),i===1?{method:"POST",body:body,headers:{"Content-Type":"application/json"}}:{method:"POST",body:body});}
+    catch(e){note="no answer from the database ("+why(e)+")";continue;}
+    if(r.ok){if(!streamOk())setTimeout(poll,120);return;}
+    if(r.status===401||r.status===403)throw new Error("denied");
+    note="the database answered with error "+r.status;
+  }
+  const er=new Error("fail");er.detail=note;throw er;
 }
 async function act(key,d){
   if(pending[key])return false;pending[key]=true;render();
@@ -1104,9 +1239,9 @@ async function act(key,d){
     await send(d);
     warn("");setTimeout(()=>{delete pending[key];
       const m=key.match(/^ans:(\d+):(\d+)$/);const B=m&&base&&base.ans[m[1]+":"+m[2]];
-      if(m&&!(B&&B.a[uid])){warn("Your answer was sent, but this phone isn't hearing back from the room. Reconnecting…");connect();}
+      if(m&&!(B&&B.a[uid])){warn("Your answer was sent, but this phone isn't hearing back from the room. Reconnecting…");streamAt=0;connect();}
       render();},6000);return true;}
-  catch(e){delete pending[key];if(e.message==="busy")checkQuota();warn(e.message==="busy"?"The free relay has cut this network off for sending too much today. Switch this phone between Wi-Fi and cellular, then tap again.":"That didn't send. Tried: "+(e.detail||"unknown")+".");render();return false;}
+  catch(e){delete pending[key];warn(e.message==="denied"?RULES_HELP:"That didn't send: "+(e.detail||"unknown reason")+". Tap again.");render();return false;}
 }
 async function joinRoom(name){
   const okJoin=await act("join",{ty:"join",name:name,ver:VER});if(!okJoin)return;
@@ -1126,15 +1261,54 @@ function readyUI(st,bReady,bGo,R,readyText){
   $(bGo).hidden=!(me&&mine&&(solo||needed(st).some(u=>!R[u])));$(bGo).disabled=!!pending["go:"+k];
   if(bGo==="b-go-lobby")$(bGo).textContent=solo?"Play solo":"Start without the others";
 }
+// ----- TV view: the same room drawn for a big screen. It only watches; phones do the answering. -----
+function qrSvg(text){try{const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount();let p="";
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+="M"+(c+4)+" "+(r+4)+"h1v1h-1z";
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+8)+" "+(n+8)+'" shape-rendering="crispEdges" role="img" aria-label="QR code that opens this room"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';}catch(e){return"";}}
+function tvBoard(ol,st,upto){ol.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");li.append(el("span","rank",String(i+1)),el("span","who",p.name),el("span","pts",String(p.score)));ol.append(li);});}
+let qrFor="",wake=null;
+async function keepAwake(){try{if(tvMode&&room&&navigator.wakeLock&&!document.hidden)wake=await navigator.wakeLock.request("screen");}catch(e){}}
+function renderTV(st,ids){
+  const L=st.phase==="lobby",Qp=st.phase==="q",Rv=st.phase==="reveal",F=st.phase==="final",t=nowS();
+  show("tv-lobby",L);show("tv-q",Qp);show("tv-reveal",Rv);show("tv-final",F);
+  const site=location.href.split("#")[0].replace(/^https?:\/\//,"").replace(/\/$/,""),code=room.toUpperCase(),typed=host===dbHost(DEFAULT_DB)||host===dbHost(SUGGEST_DB);
+  $("tv-phase").textContent=L?"Lobby":F?"Final scores":"Question "+(st.i+1)+" of "+st.order.length;
+  $("tv-foot-join").textContent=L?"":typed?"Join in at "+site+" with code "+code:"Join in with the invite link from the host";
+  if(L){const url=linkFor(false);if(qrFor!==url){qrFor=url;$("tv-qr").innerHTML=qrSvg(url);}
+    show("tv-typed",typed);$("tv-site").textContent=site;$("tv-code").textContent=code;
+    const Rd=st.ready[stageKey(st)]||{},hst=hostOf(st),ul=$("tv-lobby-list");ul.replaceChildren();
+    ids.forEach(u=>ul.append(el("li",(Rd[u]||u===hst)?"done":"",st.players[u].name+(u===hst?" · host":Rd[u]?" ✓":""))));
+    $("tv-count").textContent=ids.length?ids.length+(ids.length===1?" player in":" players in"):"Nobody has joined yet";
+    $("tv-lobby-note").textContent=ids.length?st.players[hst].name+" starts the game from their phone.":"The first person to join is the host.";}
+  if(Qp){const Q=POOL[st.order[st.i]]||{q:"",c:""},B=bucket(st,st.i),lead=t<st.T,rem=st.T+st.win-t;
+    $("tv-cat").textContent=Q.c;const tx=$("tv-text");tx.textContent=lead?"Get ready…":Q.q;tx.style.fontSize="calc(var(--u)*"+(lead||Q.q.length<=70?5.6:Q.q.length<=100?4.9:4.3)+")";
+    $("tv-secs").textContent=String(lead?Math.ceil(st.T-t):Math.max(0,Math.ceil(rem)));
+    $("tv-bar").style.transform="scaleX("+(lead?1:Math.max(0,Math.min(1,rem/st.win)))+")";
+    const ul=$("tv-status");ul.replaceChildren();ids.forEach(u=>ul.append(el("li",B.a[u]?"done":"",st.players[u].name+(B.a[u]?" ✓":""))));}
+  if(Rv){const Q=POOL[st.order[st.i]]||{q:"",a:""},B=bucket(st,st.i);
+    $("tv-r-text").textContent=Q.q;$("tv-r-answer").textContent=Q.a;
+    const ul=$("tv-r-rows");ul.replaceChildren();
+    ids.map(u=>({u:u,a:B.a[u],s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s?"right":"wrong");
+      li.append(el("span","who",st.players[r.u].name),el("span","what",r.a?r.a.t:"No answer"),el("span","pts",r.s?"+"+r.s:"0"));ul.append(li);});
+    tvBoard($("tv-r-board"),st,st.i);
+    const last=st.i>=st.order.length-1,stalled=!Object.keys(B.a).length,left=Math.max(0,Math.ceil(st.rev+PAUSE_S-LEAD_S-t));
+    $("tv-r-next").textContent=!st.auto?"Waiting for everyone to tap ready.":stalled?"Nobody answered, so the game is paused. Tap Continue on a phone.":(last?"Final scores in ":"Next question in ")+left+"…";}
+  if(F){const s=standings(st,st.order.length-1),top=s[0],tie=s.filter(p=>top&&p.score===top.score);
+    $("tv-winner").textContent=!top?"No players":tie.length>1?"Tie: "+tie.map(p=>p.name).join(" & "):top.name+" wins";tvBoard($("tv-f-board"),st,st.order.length-1);}
+}
 function render(){
-  show("s-home",!room);show("s-connect",!!room&&!loaded);
+  const needDb=!host||editDb,tv=tvMode&&!!room;
+  document.body.classList.toggle("tv",tv);
+  show("s-db",!room&&needDb);show("s-home",!room&&!needDb);show("s-connect",!!room&&!loaded);
+  if(!room&&!needDb)$("db-now").textContent="Database: "+host.split(".")[0];
   const st=loaded?view():null;
-  ["s-join","s-lobby","s-q","s-reveal","s-final"].forEach(id=>{if(!st)show(id,false);});
+  ["s-join","s-lobby","s-q","s-reveal","s-final"].forEach(id=>{if(!st||tv)show(id,false);});show("s-tv",!!st&&tv);
   if(!st){$("phase").textContent=room?"Connecting":"Welcome";return;}
   const me=!!st.players[uid],ids=Object.keys(st.players).sort((a,b)=>st.players[a].at-st.players[b].at);
   if(me&&st.players[uid].ver!==VER&&!rejoined&&!pending.join){rejoined=true;joinRoom(st.players[uid].name);}
   const behind=ids.filter(u=>u!==uid&&st.players[u].ver<VER).map(u=>st.players[u].name),ahead=ids.some(u=>st.players[u].ver>VER);
-  if(ahead)warn("This page is out of date. Refresh to get the latest questions.");else if(behind.length)warn(behind.join(", ")+(behind.length>1?" need":" needs")+" to refresh the page to stay in sync.");
+  if(ahead)warn("This page is out of date. Refresh to get the latest version.");else if(behind.length)warn(behind.join(", ")+(behind.length>1?" need":" needs")+" to refresh the page to stay in sync.");
+  if(tv){renderTV(st,ids);return;}
   show("s-join",!me&&st.phase!=="final");$("b-join").disabled=!!pending.join||ids.length>=MAX_PLAYERS;
   show("s-lobby",st.phase==="lobby");show("s-q",st.phase==="q");show("s-reveal",st.phase==="reveal");show("s-final",st.phase==="final");
   $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":"Q"+(st.i+1)+" / "+st.order.length;
@@ -1144,7 +1318,7 @@ function render(){
     ids.forEach(u=>{const li=el("li",(R[u]||u===hst)?"done":"",label(st,u)+(u===hst?" · host":R[u]?" ✓ ready":""));
       if(me&&u!==uid&&(amHost||(u===hst&&hostGone))){const b=el("button","kick","✕");b.type="button";b.setAttribute("aria-label","Remove "+st.players[u].name);b.disabled=!!pending["kick:"+u];b.onclick=()=>act("kick:"+u,{ty:"kick",t:u});li.append(b);}
       ul.append(li);});
-    $("lobby-empty").hidden=ids.length>0;if($("link").value!==location.href)$("link").value=location.href;
+    $("lobby-empty").hidden=ids.length>0;const url=linkFor(false);if($("link").value!==url)$("link").value=url;$("lobby-code").textContent="Room code "+room.toUpperCase();
     document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
     const k=stageKey(st),mine=!!R[uid],nReady=ids.filter(u=>R[u]||u===hst).length;
     $("b-ready-lobby").hidden=!me||amHost;$("b-ready-lobby").disabled=mine||!!pending["ready:"+k];
@@ -1191,7 +1365,22 @@ function render(){
 }
 
 // ---------- Actions ----------
-$("b-create").onclick=()=>{room="trv"+rid(18);location.hash="r="+room;start();};
+function setHash(){location.hash=linkFor(tvMode).split("#")[1];}
+// Checks a database address by writing a timestamp to it. If Firebase replies that the database lives at another address, that one is tried too.
+async function tryDb(h){let s=await clockCheck(h);const other=dbHost((dbSaid.match(/https?:\/\/[a-z0-9.-]+/i)||[""])[0]);
+  if(s!==200&&other&&other!==h){h=other;s=await clockCheck(h);}
+  if(s===200){host=h;store("tv-db",h);editDb=false;$("db-msg").textContent="";render();return true;}
+  $("db").value="https://"+h;
+  $("db-msg").textContent=(s===401||s===403?RULES_HELP:s===404?"Firebase says there is no database at that address.":s?"The database answered with error "+s+".":"Couldn't reach that database. Check the link and your signal.")+(dbSaid?" Firebase said: “"+dbSaid+"”":"");return false;}
+$("b-db").onclick=async()=>{const h=dbHost($("db").value),msg=$("db-msg");
+  if(!h){msg.textContent="That doesn't look like a Firebase database link. It ends in firebaseio.com or firebasedatabase.app.";return;}
+  $("b-db").disabled=true;msg.textContent="Checking…";await tryDb(h);$("b-db").disabled=false;};
+$("b-db-change").onclick=()=>{editDb=true;$("db").value=host?"https://"+host:"";render();};
+$("b-create").onclick=()=>{room=rid(5);setHash();start();};
+function openCode(tv){const c=$("code").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,"");if(c.length<4)return;room=c;tvMode=tv;setHash();start();}
+$("b-code").onclick=()=>openCode(false);$("b-code-tv").onclick=()=>openCode(true);$("code").addEventListener("keydown",e=>{if(e.key==="Enter")openCode(false);});
+$("b-tv").onclick=()=>{tvMode=true;setHash();keepAwake();render();};
+$("b-tv-exit").onclick=()=>{tvMode=false;setHash();render();};
 function join(){const n=$("name").value.trim().slice(0,16);if(!n)return;myName=n;store("tv-name",n);joinRoom(n);}
 $("b-join").onclick=join;$("name").addEventListener("keydown",e=>{if(e.key==="Enter")join();});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>act("cfg",{ty:"cfg",win:Number(b.dataset.win)}).then(()=>{delete pending.cfg;}));
@@ -1200,17 +1389,19 @@ function ready(ty){const st=view();if(!st||st.phase==="q")return;const k=stageKe
 ["b-go-lobby","b-go-next","b-go-again"].forEach(id=>$(id).onclick=()=>ready("go"));
 function lockIn(){const st=view();const t=$("answer").value.trim();if(!st||st.phase!=="q"||!t||!st.players[uid]||nowS()<st.T)return;act("ans:"+st.round+":"+st.i,{ty:"ans",r:st.round,i:st.i,t:t.slice(0,60)});}
 $("b-lock").onclick=lockIn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")lockIn();});
-$("b-share").onclick=async()=>{const url=location.href;
+$("b-share").onclick=async()=>{const url=linkFor(false);
   try{if(navigator.share){await navigator.share({title:"Sports trivia night",text:"Join our sports trivia game!",url:url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
   try{await navigator.clipboard.writeText("Join our sports trivia game! "+url);$("b-share").textContent="Invite copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
 $("link").onclick=()=>$("link").select();
 
-function start(){if(!room){render();return;}render();connect();checkQuota();
+function start(){render();
+  if(!host&&dbHost(SUGGEST_DB)){$("db-msg").textContent="Checking the database…";tryDb(dbHost(SUGGEST_DB));return;}
+  if(!room)return;grace=Date.now()+4000;connect();clockCheck();keepAwake();
   setTimeout(()=>{if(!loaded)$("connect-msg").textContent="Still connecting. Check your signal; this page keeps trying.";},10000);}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return;}
-  if(room&&loaded&&(!es||es.readyState===2||Date.now()-hiddenAt>15000))connect();render();});
-window.addEventListener("hashchange",()=>{const r=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";if(r!==room)location.reload();});
-setInterval(()=>{if(loaded&&base&&(base.phase==="q"||base.phase==="reveal"))render();},250);diag();
+  if(room&&loaded&&(!es||es.readyState===2||Date.now()-hiddenAt>15000)){streamAt=0;connect();clockCheck();}keepAwake();render();});
+window.addEventListener("hashchange",()=>{const h=readHash();if(h.room!==room||h.tv!==tvMode||(h.d&&h.d!==host))location.reload();});
+setInterval(()=>{if(loaded&&base&&(base.phase==="q"||base.phase==="reveal"))render();},250);setInterval(poll,1500);diag();
 start();
 </script>
 </body>
