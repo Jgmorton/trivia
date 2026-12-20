@@ -1040,7 +1040,7 @@ function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;i
 let rejoined=false;
 let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null,backoff=3000,retryTimer=null,hiddenAt=0,live=false;
 let quota="",sends=0;
-function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+(room?(live?" · connected to the room":" · not connected"):"")+quota;}
+function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+".1"+(room?(live?" · connected to the room":" · not connected"):"")+quota;}
 async function checkQuota(){try{const r=await fetch(RELAY+"v1/account");if(!r.ok)return;const j=await r.json(),s=j&&j.stats,l=j&&j.limits;
   if(s&&typeof s.messages_remaining==="number"){quota=" · "+s.messages_remaining+(l&&l.messages?" of "+l.messages:"")+" sends left today on this network";diag();}}catch(e){}}
 
@@ -1065,18 +1065,25 @@ function connect(){
 }
 async function send(d){
   d.u=uid;d.v=1;d.e=10;const t0=Date.now();
-  const res=await fetch(RELAY+room,{method:"POST",body:JSON.stringify(d)});
-  if(!res.ok)throw new Error(res.status===429?"busy":"fail");
+  let res;try{res=await fetch(RELAY+room,{method:"POST",body:JSON.stringify(d)});}catch(x){const er=new Error("fail");er.detail="no reply from the relay";throw er;}
+  if(!res.ok){const er=new Error(res.status===429?"busy":"fail");er.detail="relay error "+res.status;throw er;}
   try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}
   if(++sends%10===0)checkQuota();
 }
 async function act(key,d){
   if(pending[key])return;pending[key]=true;render();
-  try{await send(d);warn("");setTimeout(()=>{delete pending[key];
+  try{
+    try{await send(d);}
+    catch(e1){if(e1.message==="busy")throw e1;await new Promise(r=>setTimeout(r,1200));
+      try{await send(d);}
+      catch(e2){if(e2.message==="busy")throw e2;await new Promise(r=>setTimeout(r,2000));
+        if(d.ty==="join"&&typeof d.seen==="string"&&d.seen.length>1000)d.seen=d.seen.slice(-1000);
+        await send(d);}}
+    warn("");setTimeout(()=>{delete pending[key];
       const m=key.match(/^ans:(\d+):(\d+)$/);const B=m&&base&&base.ans[m[1]+":"+m[2]];
       if(m&&!(B&&B.a[uid])){warn("Your answer was sent, but this phone isn't hearing back from the room. Reconnecting…");connect();}
       render();},6000);}
-  catch(e){delete pending[key];if(e.message==="busy")checkQuota();warn(e.message==="busy"?"The free relay has cut this network off for sending too much today. Switch this phone between Wi-Fi and cellular, then tap again.":"That didn't send. Check your signal and tap again.");render();}
+  catch(e){delete pending[key];if(e.message==="busy")checkQuota();warn(e.message==="busy"?"The free relay has cut this network off for sending too much today. Switch this phone between Wi-Fi and cellular, then tap again.":"That didn't send after three tries ("+(e.detail||"unknown error")+"). Check your signal and tap again.");render();}
 }
 function view(){if(!base)return null;const v=Object.assign({},base,{ans:Object.assign({},base.ans)});tick(v,nowS(),room);return v;}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
