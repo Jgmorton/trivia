@@ -1037,7 +1037,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=12;
+const VER=13;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
@@ -1078,15 +1078,21 @@ const TX={
   get:async(body,x)=>{let res;try{res=await fetch(RELAY+room+"/publish?message="+encodeURIComponent(body));}catch(e){return(await waitEcho(x,1500))?"ok":"failed ("+why(e)+")";}
     if(res.status===429)return"429";return res.ok?"ok":"error "+res.status;},
   beacon:async(body,x)=>{let q=false;try{q=!!(navigator.sendBeacon&&navigator.sendBeacon(RELAY+room,body));}catch(e){}if(!q)return"refused";return(await waitEcho(x,3000))?"ok":"nothing came back";},
+  stream:async(body,x)=>{try{const e=new EventSource(RELAY+room+"/publish?message="+encodeURIComponent(body));const done=()=>{try{e.close();}catch(z){}};e.onerror=done;e.onopen=done;setTimeout(done,4000);}catch(e){return"failed";}
+    return(await waitEcho(x,3500))?"ok":"nothing came back";},
   img:async(body,x)=>{try{const im=new Image();im.src=RELAY+room+"/publish?message="+encodeURIComponent(body);}catch(e){return"failed";}return(await waitEcho(x,3000))?"ok":"nothing came back";}
 };
 async function send(d){
   d.u=uid;d.v=1;d.e=10;d.x=rid(6);const body=JSON.stringify(d),notes=[];
-  for(const k of [txPref].concat(["post","get","beacon","img"].filter(k=>k!==txPref))){
+  for(const k of [txPref].concat(["post","stream","get","beacon","img"].filter(k=>k!==txPref))){
     const r=await TX[k](body,d.x);notes.push(k+" "+r);
     if(r==="ok"){if(txPref!==k){txPref=k;store("tv-tx",k);diag();}if(++sends%10===0)checkQuota();return;}
     if(r==="429"){const er=new Error("busy");er.detail=notes.join(", ");throw er;}}
-  const er=new Error("fail");er.detail=notes.join(", ")+", stream "+(live?"connected":"down");throw er;
+  // Nothing worked: gather a few facts that tell us where the block is.
+  for(const pr of [["other site","https://api.github.com/zen"],["relay health",RELAY+"v1/health"]]){try{const r=await fetch(pr[1]);notes.push(pr[0]+" "+r.status);}catch(e){notes.push(pr[0]+" failed");}}
+  const ua=navigator.userAgent||"",os=ua.match(/OS (\d+[_\d]*)/),bv=ua.match(/Version\/([\d.]+)/),app=/CriOS|FxiOS|EdgiOS|GSA|FBAN|Instagram|Claude/.exec(ua);
+  notes.push((os?"iOS "+os[1].replace(/_/g,"."):"not iOS")+(bv?" Safari "+bv[1]:"")+(app?" in "+app[0]:""));
+  const er=new Error("fail");er.detail=notes.join(", ")+", listening "+(live?"ok":"down");throw er;
 }
 async function act(key,d){
   if(pending[key])return false;pending[key]=true;render();
