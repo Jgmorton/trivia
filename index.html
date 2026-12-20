@@ -999,7 +999,9 @@ function advance(st,t,seed){
 }
 function reduce(log,seed){
   const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],used:[],ans:{},ready:{},n:0,maxE:0,auto:false,lobbyAt:0,rev:null};
+  const xs={};
   for(const e of log){const d=e.d,t=e.time;if(!d||typeof d.u!=="string")continue;
+    if(d.x!=null){const kx=d.u+"|"+d.x;if(xs[kx])continue;xs[kx]=1;}
     tick(st,t,seed);if(d.e>st.maxE)st.maxE=d.e;if(!st.lobbyAt)st.lobbyAt=t;
     if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++,ver:d.ver||0,since:st.players[d.u]?st.players[d.u].since:{r:st.round,i:st.i},
         seen:typeof d.seen==="string"?(d.seen.slice(0,4000).match(/.{5}/g)||[]):Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,800):(st.players[d.u]?st.players[d.u].seen:[])};}
@@ -1035,13 +1037,13 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 let room=(location.hash.match(/r=([A-Za-z0-9_-]{8,64})/)||[])[1]||"";
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=11;
+const VER=12;
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
 let log=[],seen=new Set(),lastId="",base=null,loaded=false,es=null,offs=[],pending={},lastQ="",loadTimer=null,backoff=3000,retryTimer=null,hiddenAt=0,live=false;
 let quota="",sends=0;
-function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+(room?(live?" · connected to the room":" · not connected"):"")+quota;}
+function diag(){const d=$("diag");if(d)d.textContent="Version "+VER+(room?(live?" · connected to the room":" · not connected"):"")+(txPref!=="post"?" · sending via "+txPref:"")+quota;}
 async function checkQuota(){try{const r=await fetch(RELAY+"v1/account");if(!r.ok)return;const j=await r.json(),s=j&&j.stats,l=j&&j.limits;
   if(s&&typeof s.messages_remaining==="number"){quota=" · "+s.messages_remaining+(l&&l.messages?" of "+l.messages:"")+" sends left today on this network";diag();}}catch(e){}}
 
@@ -1051,6 +1053,7 @@ function nowS(){const o=offs.length?Math.max.apply(null,offs):0;return(Date.now(
 function ingest(m){
   if(!m||m.event!=="message"||seen.has(m.id))return;seen.add(m.id);lastId=m.id;
   let d=null;try{d=JSON.parse(m.message);}catch(e){}
+  if(d&&d.x)echoes.add(d.x);
   if(d&&d.v===1){log.push({time:m.time,d:d});base=reduce(log,room);}
 }
 function connect(){
@@ -1064,26 +1067,36 @@ function connect(){
     if(es.readyState===2){retryTimer=setTimeout(connect,backoff);backoff=Math.min(backoff*2,40000);}
     if(loaded)warn("Lost the connection to the room. Reconnecting…");};
 }
+// Four ways to get a message to the relay. The page uses whichever one works on this phone and remembers it.
+// Success is confirmed by the relay's reply where the browser lets us read it, otherwise by the message coming back on the stream.
+let txPref=store("tv-tx")||"post";const echoes=new Set();
+function waitEcho(x,ms){return new Promise(res=>{const t0=Date.now();(function chk(){if(echoes.has(x))return res(true);if(Date.now()-t0>=ms)return res(false);setTimeout(chk,150);})();});}
+function why(e){return String(e&&e.message||e).slice(0,40);}
+const TX={
+  post:async(body,x)=>{const t0=Date.now();let res;try{res=await fetch(RELAY+room,{method:"POST",body:body});}catch(e){return(await waitEcho(x,1500))?"ok":"failed ("+why(e)+")";}
+    if(res.status===429)return"429";if(!res.ok)return"error "+res.status;try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}return"ok";},
+  get:async(body,x)=>{let res;try{res=await fetch(RELAY+room+"/publish?message="+encodeURIComponent(body));}catch(e){return(await waitEcho(x,1500))?"ok":"failed ("+why(e)+")";}
+    if(res.status===429)return"429";return res.ok?"ok":"error "+res.status;},
+  beacon:async(body,x)=>{let q=false;try{q=!!(navigator.sendBeacon&&navigator.sendBeacon(RELAY+room,body));}catch(e){}if(!q)return"refused";return(await waitEcho(x,3000))?"ok":"nothing came back";},
+  img:async(body,x)=>{try{const im=new Image();im.src=RELAY+room+"/publish?message="+encodeURIComponent(body);}catch(e){return"failed";}return(await waitEcho(x,3000))?"ok":"nothing came back";}
+};
 async function send(d){
-  d.u=uid;d.v=1;d.e=10;const t0=Date.now();
-  let res;try{res=await fetch(RELAY+room,{method:"POST",body:JSON.stringify(d)});}catch(x){const er=new Error("fail");er.detail="no reply from the relay";throw er;}
-  if(!res.ok){const er=new Error(res.status===429?"busy":"fail");er.detail="relay error "+res.status;throw er;}
-  try{const m=await res.json();sample(m.time,(t0+Date.now())/2);}catch(e){}
-  if(++sends%10===0)checkQuota();
+  d.u=uid;d.v=1;d.e=10;d.x=rid(6);const body=JSON.stringify(d),notes=[];
+  for(const k of [txPref].concat(["post","get","beacon","img"].filter(k=>k!==txPref))){
+    const r=await TX[k](body,d.x);notes.push(k+" "+r);
+    if(r==="ok"){if(txPref!==k){txPref=k;store("tv-tx",k);diag();}if(++sends%10===0)checkQuota();return;}
+    if(r==="429"){const er=new Error("busy");er.detail=notes.join(", ");throw er;}}
+  const er=new Error("fail");er.detail=notes.join(", ")+", stream "+(live?"connected":"down");throw er;
 }
 async function act(key,d){
   if(pending[key])return false;pending[key]=true;render();
   try{
-    try{await send(d);}
-    catch(e1){if(e1.message==="busy")throw e1;await new Promise(r=>setTimeout(r,1200));
-      try{await send(d);}
-      catch(e2){if(e2.message==="busy")throw e2;await new Promise(r=>setTimeout(r,2000));
-        await send(d);}}
+    await send(d);
     warn("");setTimeout(()=>{delete pending[key];
       const m=key.match(/^ans:(\d+):(\d+)$/);const B=m&&base&&base.ans[m[1]+":"+m[2]];
       if(m&&!(B&&B.a[uid])){warn("Your answer was sent, but this phone isn't hearing back from the room. Reconnecting…");connect();}
       render();},6000);return true;}
-  catch(e){delete pending[key];if(e.message==="busy")checkQuota();warn(e.message==="busy"?"The free relay has cut this network off for sending too much today. Switch this phone between Wi-Fi and cellular, then tap again.":"That didn't send after three tries ("+(e.detail||"unknown error")+"). Check your signal and tap again.");render();return false;}
+  catch(e){delete pending[key];if(e.message==="busy")checkQuota();warn(e.message==="busy"?"The free relay has cut this network off for sending too much today. Switch this phone between Wi-Fi and cellular, then tap again.":"That didn't send. Tried: "+(e.detail||"unknown")+".");render();return false;}
 }
 async function joinRoom(name){
   const okJoin=await act("join",{ty:"join",name:name,ver:VER});if(!okJoin)return;
