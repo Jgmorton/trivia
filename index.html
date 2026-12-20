@@ -111,7 +111,7 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
 .tv-foot{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);color:var(--muted);font-size:calc(var(--u)*1.7)}
 .tv-foot button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*1.2);font-size:calc(var(--u)*1.5);margin-left:auto}
 #tv-q{position:relative}
-#tv-status{padding-right:calc(var(--u)*13)}
+#tv-status,#tv-q .tv-clock{padding-right:calc(var(--u)*13)}
 #tv-qr-small{position:absolute;right:0;bottom:0;width:calc(var(--u)*11);height:calc(var(--u)*11);padding:calc(var(--u)*.3);border-radius:calc(var(--u)*.6)}
 #tv-rotate{display:none}
 @media (orientation:portrait){body.tv #tv-rotate{display:block}}
@@ -1837,7 +1837,7 @@ function renderTV(st,ids){
   show("tv-lobby",L);show("tv-q",Qp);show("tv-reveal",Rv);show("tv-final",F);
   const site=location.href.split("#")[0].replace(/^https?:\/\//,"").replace(/\/$/,""),code=room.toUpperCase(),typed=host===dbHost(DEFAULT_DB)||host===dbHost(SUGGEST_DB)||ALSO_TRY.includes(host);
   $("tv-phase").textContent=L?"Lobby":F?"Final scores":"Question "+(st.i+1)+" of "+st.order.length;
-  $("tv-foot-join").textContent=L?"":typed?"Join in at "+site+" with code "+code:"Join in with the invite link from the host";
+  $("tv-foot-join").textContent=L?"":typed?"Join in at "+site+" with code "+code:"Scan the code to join in";
   if(L||Qp){const url=linkFor(false);if(qrFor!==url){qrFor=url;$("tv-qr").innerHTML=$("tv-qr-small").innerHTML=qrSvg(url);}}
   if(L){
     show("tv-typed",typed);$("tv-site").textContent=site;$("tv-code").textContent=code;
