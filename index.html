@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sports trivia night</title>
-<meta property="og:title" content="Join our sports trivia game">
+<title>Trivia night</title>
+<meta property="og:title" content="Join our trivia game">
 <meta property="og:description" content="Tap to join the room, pick a name and play. No sign-in needed.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,12 +115,92 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
 #tv-qr-small{position:absolute;right:0;bottom:0;width:calc(var(--u)*11);height:calc(var(--u)*11);padding:calc(var(--u)*.3);border-radius:calc(var(--u)*.6)}
 #tv-rotate{display:none}
 @media (orientation:portrait){body.tv #tv-rotate{display:block}}
+/* The new games */
+:root{--sea:#dfe6ea;--land:#fbfaf6;--coast:#8d97a8}
+@media (prefers-color-scheme:dark){:root{--sea:#0b1322;--land:#2b3a58;--coast:#61749a}}
+body.tv{--sea:#0b1322;--land:#2b3a58;--coast:#61749a}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.games button{padding:12px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:16px;text-align:left}
+.games button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.games button:disabled{cursor:default}
+.clues,.tv-clues,.tv-lanes{list-style:none;margin:0;padding:0}
+.clues li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);color:var(--muted);font-size:16px;align-items:baseline}
+.clues li.now{color:var(--ink);font-weight:600;font-size:19px;line-height:1.25}
+.clues .pts{font-family:var(--display);font-weight:700;font-size:20px}
+.clues .now .pts{color:var(--accent)}
+.map-wrap{position:relative}
+.map{display:block;width:100%;height:300px;border-radius:8px;border:1px solid var(--line);background:var(--sea)}
+#q-map{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#r-map{height:230px}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;padding:0}
+.bets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bets button{padding:12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:15px;text-align:left}
+.bets b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;color:var(--ink)}
+.bets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bets button[aria-pressed=true] b{color:var(--bg)}
+.chips li.out{border-color:var(--bad);color:var(--bad)}
+.chips li.lane{display:flex;gap:8px;align-items:center}
+#locked.bad,.bad{border-left:5px solid var(--bad);padding:8px 12px;margin:0}
+.hint{margin:0;color:var(--muted);font-size:15px}
+.hint.on{color:var(--ink);font-size:17px}
+.dots{display:inline-flex;gap:.28em;align-items:center}
+.dots i{width:.62em;height:.62em;border-radius:50%;border:.12em solid var(--line)}
+.dots i.done{background:var(--good);border-color:var(--good)}
+.dots i.given{border-color:var(--good)}
+.dots i.now{border-color:var(--accent)}
+.dots b{color:var(--line);font-weight:400;line-height:1}
+.dots b.now{color:var(--accent)}
+.dots b.done{color:var(--good)}
+.qmeta{gap:10px}
+.qmeta span,.qmeta h2{white-space:nowrap}
+#s-q .qmeta{font-size:18px}
+#q-cat{overflow:hidden;text-overflow:ellipsis}
+#tv-lobby{grid-template-columns:auto minmax(calc(var(--u)*34),1fr);gap:calc(var(--u)*3)}
+#tv-lobby .qr{width:calc(var(--u)*25);height:calc(var(--u)*25)}
+#tv-lobby .tv-big{font-size:calc(var(--u)*4.6)}
+#tv-lobby .tv-code{font-size:calc(var(--u)*6)}
+#tv-lobby .tv-join{gap:calc(var(--u)*2.4)}
+#tv-typed{max-width:calc(var(--u)*26)}
+.tv-rows .what{white-space:normal;line-height:1.15;font-size:calc(var(--u)*1.7)}
+body.tv.lanes .tv-clock .num{font-size:calc(var(--u)*5)}
+body.crowd #tv-how{display:none}
+body.crowd .tv-players{gap:calc(var(--u)*.7)}
+body.crowd .tv-players li{font-size:calc(var(--u)*1.9);padding:calc(var(--u)*.3) calc(var(--u)*1.2)}
+body.crowd .tv-rows li{padding:calc(var(--u)*.35) 0}
+body.crowd .tv-rows .who{font-size:calc(var(--u)*1.9);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.crowd .tv-rows .what{font-size:calc(var(--u)*1.5);white-space:nowrap}
+body.crowd .tv-rows .pts{font-size:calc(var(--u)*2.6)}
+body.crowd .tv-board li{padding:calc(var(--u)*.4) 0;font-size:calc(var(--u)*2.2)}
+body.crowd .tv-board .pts{font-size:calc(var(--u)*2.5)}
+body.crowd .tv-map{height:calc(var(--u)*17)}
+body.crowd .tv-side,body.crowd .tv-main{gap:calc(var(--u)*1)}
+body.crowd #tv-r-text{font-size:calc(var(--u)*1.9)}
+body.crowd #tv-r-answer{font-size:calc(var(--u)*4.2)!important}
+body.crowd #tv-r-more{font-size:calc(var(--u)*1.6)}
+body.crowd .tv-lanes li{padding:calc(var(--u)*.2) 0;font-size:calc(var(--u)*2.5)}
+body.crowd .tv-lanes .dots{font-size:calc(var(--u)*3.2)}
+.tv-pick{font-family:var(--display);font-weight:700;font-size:calc(var(--u)*5);line-height:1;color:var(--accent)}
+#tv-how{font-size:calc(var(--u)*1.55)}
+.tv-clues li{display:grid;grid-template-columns:calc(var(--u)*7) 1fr;gap:calc(var(--u)*1.5);align-items:baseline;padding:calc(var(--u)*.7) 0;color:var(--muted);font-size:calc(var(--u)*2.7)}
+.tv-clues li.now{color:var(--ink);font-weight:600;font-size:calc(var(--u)*4);line-height:1.15}
+.tv-clues .pts{font-family:var(--display);font-weight:700}
+.tv-clues .now .pts{color:var(--accent)}
+.tv-lanes li{display:grid;grid-template-columns:calc(var(--u)*24) auto 1fr;gap:calc(var(--u)*3);align-items:center;padding:calc(var(--u)*.55) 0;border-top:1px solid var(--line);font-size:calc(var(--u)*3)}
+.tv-lanes .who{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-lanes .dots{font-size:calc(var(--u)*4.2);line-height:1}
+.tv-lanes .note{color:var(--muted);font-size:calc(var(--u)*2.4)}
+.tv-lanes .done .note{color:var(--good);font-weight:600}
+.tv-lanes{padding-right:calc(var(--u)*13)}
+.tv-players li.out{border-color:var(--bad);color:var(--bad)}
+.tv-map{display:block;width:100%;height:calc(var(--u)*25);border-radius:calc(var(--u)*.8)}
+#tv-r-more{font-size:calc(var(--u)*1.8)}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>Sports trivia night</h1>
+  <h1>Trivia night</h1>
   <div id="phase">Welcome</div>
 </header>
 <div id="warn" hidden></div>
@@ -168,11 +248,19 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
   <p class="muted" id="lobby-empty">Nobody has joined yet.</p>
   <div class="stack">
     <button class="btn ghost" id="b-share">Share the invite link</button>
-    <input type="text" id="link" readonly aria-label="Invite link">
-    <div class="qr-phone" id="lobby-qr"></div>
-    <p class="muted" style="text-align:center">Scan with a phone camera to join</p>
   </div>
-  <div>
+  <div class="stack">
+    <h3 id="games-label">Pick a game</h3>
+    <div class="games" id="games" role="group" aria-labelledby="games-label">
+      <button type="button" data-mode="trivia" aria-pressed="true">Trivia</button>
+      <button type="button" data-mode="clue" aria-pressed="false">Clue drop</button>
+      <button type="button" data-mode="pin" aria-pressed="false">Closest to the pin</button>
+      <button type="button" data-mode="stump" aria-pressed="false">Stumpers</button>
+      <button type="button" data-mode="race" aria-pressed="false">The race</button>
+    </div>
+    <p class="muted" id="game-how"></p>
+  </div>
+  <div id="win-row">
     <p class="muted" id="win-label">Seconds to answer each question</p>
     <div class="seg" role="group" aria-labelledby="win-label">
       <button type="button" data-win="20" aria-pressed="false">20</button>
@@ -183,17 +271,51 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
   <button class="btn" id="b-ready-lobby">I'm ready</button>
   <button class="btn" id="b-go-lobby" hidden>Start the game</button>
   <p class="muted" id="lobby-note"></p>
-  <p class="muted">20 questions: two from each of ten categories. 100 points for a right answer, plus up to 50 for speed. Small typos still count.</p>
+  <div class="stack">
+    <input type="text" id="link" readonly aria-label="Invite link">
+    <div class="qr-phone" id="lobby-qr"></div>
+    <p class="muted" style="text-align:center">Scan with a phone camera to join</p>
+  </div>
+  <p class="muted">Small typos still count, and last names are enough.</p>
   <p class="muted">Playing on a TV? Open the invite link on the laptop or tablet that's on the TV and choose “This is the TV screen”.</p>
 </section>
 
 <section class="card" id="s-q" hidden>
   <div class="qmeta"><span id="q-count">Question 1 of 20</span><span id="q-cat"></span></div>
   <p class="qtext" id="q-text"></p>
-  <div class="clock"><div class="bar"><i id="q-bar"></i></div><div class="num" id="q-secs">30</div></div>
+  <ol class="clues" id="q-clues" hidden></ol>
+  <div class="clock" id="q-clock"><div class="bar"><i id="q-bar"></i></div><div class="num" id="q-secs">30</div></div>
   <div class="row" id="answer-row">
     <input type="text" id="answer" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="Type your answer" aria-label="Your answer">
     <button class="btn" id="b-lock">Lock in</button>
+  </div>
+  <p class="muted" id="q-note" hidden></p>
+  <div class="stack" id="map-box" hidden>
+    <div class="map-wrap"><canvas class="map" id="q-map" role="img" aria-label="Blank world map. Tap to drop your pin."></canvas>
+      <div class="zoom"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">−</button></div></div>
+    <button class="btn" id="b-pin">Lock in this spot</button>
+  </div>
+  <div class="stack" id="bet-box" hidden>
+    <p class="muted" id="bet-bank"></p>
+    <div class="bets" id="bets"><button type="button" data-f="0.1"><b>100</b>Not my thing</button><button type="button" data-f="0.25"><b>250</b>Maybe</button><button type="button" data-f="0.5"><b>500</b>Pretty sure</button><button type="button" data-f="1"><b>1,000</b>All in</button></div>
+  </div>
+  <div class="stack" id="parts-box" hidden>
+    <input type="text" id="part0" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="Answer" aria-label="Answer 1">
+    <input type="text" id="part1" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="And another" aria-label="Answer 2">
+    <input type="text" id="part2" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="And another" aria-label="Answer 3">
+    <input type="text" id="part3" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="And another" aria-label="Answer 4">
+    <button class="btn" id="b-parts">Lock in</button>
+  </div>
+  <div class="stack" id="race-box" hidden>
+    <ul class="chips" id="race-have"></ul>
+    <h3 id="race-step"></h3>
+    <p class="qtext" id="race-q"></p>
+    <div class="row" id="step-row">
+      <input type="text" id="step" maxlength="60" autocomplete="off" autocapitalize="words" autocorrect="off" placeholder="Type your answer" aria-label="Your answer">
+      <button class="btn" id="b-step">Go</button>
+    </div>
+    <p id="race-msg" class="bad" hidden></p>
+    <p class="hint" id="race-hint"></p>
   </div>
   <p id="locked" hidden></p>
   <p class="muted" id="watching" hidden>You're watching this one. Join above to play.</p>
@@ -204,8 +326,10 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
   <div class="qmeta"><span id="r-count"></span><span>Answer</span></div>
   <p class="muted" id="r-text"></p>
   <p class="answer-big" id="r-answer"></p>
+  <p class="muted" id="r-more" hidden></p>
+  <canvas class="map" id="r-map" role="img" aria-label="Map of everyone's pins" hidden></canvas>
   <ul class="rows" id="r-rows"></ul>
-  <h3>Standings</h3>
+  <h3 id="r-standings">Standings</h3>
   <ul class="rows board" id="r-board"></ul>
   <p class="muted" id="r-next" hidden></p>
   <ul class="chips" id="r-ready"></ul>
@@ -222,7 +346,7 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
   <button class="btn ghost" id="b-go-again" hidden>Start without the others</button>
 </section>
 <section id="s-tv" hidden>
-  <div class="tv-top"><span>Sports trivia night</span><span id="tv-phase"></span></div>
+  <div class="tv-top"><span>Trivia night</span><span id="tv-phase"></span></div>
   <p class="tv-sub" id="tv-rotate">Turn this device sideways to fill the TV.</p>
   <div class="tv-pane" id="tv-lobby">
     <div class="tv-join">
@@ -234,6 +358,8 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
       </div>
     </div>
     <div class="tv-side">
+      <p class="tv-pick" id="tv-game"></p>
+      <p class="tv-sub" id="tv-how"></p>
       <p class="tv-kicker" id="tv-count"></p>
       <ul class="tv-players" id="tv-lobby-list"></ul>
       <p class="tv-sub" id="tv-lobby-note"></p>
@@ -242,7 +368,9 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
   <div id="tv-q">
     <p class="tv-kicker" id="tv-cat"></p>
     <p class="tv-question" id="tv-text"></p>
-    <div class="tv-clock"><div class="bar"><i id="tv-bar"></i></div><div class="num" id="tv-secs"></div></div>
+    <ol class="tv-clues" id="tv-clues" hidden></ol>
+    <ol class="tv-lanes" id="tv-lanes" hidden></ol>
+    <div class="tv-clock" id="tv-clock"><div class="bar"><i id="tv-bar"></i></div><div class="num" id="tv-secs"></div></div>
     <ul class="tv-players" id="tv-status"></ul>
     <div class="qr" id="tv-qr-small"></div>
   </div>
@@ -250,6 +378,8 @@ body.tv #warn{position:fixed;top:calc(var(--u)*1.5);left:calc(var(--u)*4);right:
     <div class="tv-main">
       <p class="tv-sub" id="tv-r-text"></p>
       <p class="tv-answer" id="tv-r-answer"></p>
+      <p class="tv-sub" id="tv-r-more" hidden></p>
+      <canvas class="tv-map" id="tv-map" role="img" aria-label="Map of everyone's pins" hidden></canvas>
       <ul class="tv-rows" id="tv-r-rows"></ul>
     </div>
     <div class="tv-side">
@@ -474,7 +604,7 @@ const POOL=[
 {g:1,c:"Everything Else",q:"Accounting fraud brought down this Houston energy company in 2001.",a:"Enron",al:[]},
 {g:1,c:"Everything Else",q:"Elizabeth Holmes founded this blood-testing company.",a:"Theranos",al:[]}
 ];
-const N_QUESTIONS=20, MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3, PAUSE_S=10, HOST_WAIT_S=120;
+const MAX_PLAYERS=8, GRACE_S=2, LEAD_S=3, PAUSE_S=10, HOST_WAIT_S=120;
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim().replace(/^(the|a|an) /,"");}
 // Edit distance where swapping two neighbouring letters counts as one slip.
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;
@@ -495,48 +625,200 @@ function isRight(text,Q){const g=norm(text);if(!g)return false;const gs=g.replac
   if(words.length===1&&aw.length>=2&&aw.length<=3&&last.length>=4&&!NOT_SURNAMES.has(last)&&(Q.g?!!Q.p:Q.c!=="Sports on Screen")&&closeTo(gs,last))return true;
   return false;}
 
+// ---------- Closest to the pin: ranked lists. {n} is the spot asked for; lo..hi is the range it is drawn from. ----------
+const T=s=>s.split("|").map(x=>{const y=x.split("=");return{g:1,p:0,a:y[0],al:y.slice(1)};});
+const P=s=>T(s).map(o=>(o.p=1,o));
+const ST=s=>T(s);
+const PINS=[
+{c:"Presidents",q:"Name the {o} U.S. president.",lo:5,hi:42,L:P("George Washington|John Adams|Thomas Jefferson|James Madison|James Monroe|John Quincy Adams=jqa=quincy adams|Andrew Jackson|Martin Van Buren=van buren|William Henry Harrison|John Tyler|James K. Polk=polk=james polk|Zachary Taylor|Millard Fillmore|Franklin Pierce|James Buchanan|Abraham Lincoln=abe lincoln|Andrew Johnson|Ulysses S. Grant=grant=ulysses grant|Rutherford B. Hayes=hayes=rutherford hayes|James A. Garfield=garfield=james garfield|Chester A. Arthur=arthur=chester arthur|Grover Cleveland|Benjamin Harrison|Grover Cleveland|William McKinley|Theodore Roosevelt=teddy roosevelt|William Howard Taft=taft|Woodrow Wilson|Warren G. Harding=harding=warren harding|Calvin Coolidge|Herbert Hoover|Franklin D. Roosevelt=fdr=roosevelt=franklin roosevelt|Harry S. Truman=truman=harry truman|Dwight D. Eisenhower=eisenhower=ike=dwight eisenhower|John F. Kennedy=jfk=kennedy=john kennedy|Lyndon B. Johnson=lbj=johnson=lyndon johnson|Richard Nixon|Gerald Ford|Jimmy Carter|Ronald Reagan|George H. W. Bush=bush=george bush=hw bush=bush sr=hw|Bill Clinton|George W. Bush=bush=george bush=w bush=bush jr=dubya|Barack Obama|Donald Trump|Joe Biden|Donald Trump")},
+{c:"Biggest states",q:"Name the {o} largest U.S. state by area.",lo:5,hi:42,L:ST("Alaska|Texas|California|Montana|New Mexico|Arizona|Nevada|Colorado|Oregon|Wyoming|Michigan|Minnesota|Utah|Idaho|Kansas|Nebraska|South Dakota|Washington|North Dakota|Oklahoma|Missouri|Florida|Wisconsin|Georgia|Illinois|Iowa|New York|North Carolina|Arkansas|Alabama|Louisiana|Mississippi|Pennsylvania|Ohio|Virginia|Tennessee|Kentucky|Indiana|Maine|South Carolina|West Virginia|Maryland|Hawaii|Massachusetts|Vermont|New Hampshire|New Jersey|Connecticut|Delaware|Rhode Island"),src:"Total area, water included"},
+{c:"State populations",q:"Name the {o} most populous U.S. state.",lo:5,hi:42,L:ST("California|Texas|Florida|New York|Pennsylvania|Illinois|Ohio|Georgia|North Carolina|Michigan|New Jersey|Virginia|Washington|Arizona|Massachusetts|Tennessee|Indiana|Maryland|Missouri|Wisconsin|Colorado|Minnesota|South Carolina|Alabama|Louisiana|Kentucky|Oregon|Oklahoma|Connecticut|Utah|Iowa|Nevada|Arkansas|Mississippi|Kansas|New Mexico|Nebraska|Idaho|West Virginia|Hawaii|New Hampshire|Maine|Rhode Island|Montana|Delaware|South Dakota|North Dakota|Alaska|Vermont|Wyoming"),src:"2020 census"},
+{c:"Joining the Union",q:"Name the {o} state to join the Union.",lo:4,hi:48,L:ST("Delaware|Pennsylvania|New Jersey|Georgia|Connecticut|Massachusetts|Maryland|South Carolina|New Hampshire|Virginia|New York|North Carolina|Rhode Island|Vermont|Kentucky|Tennessee|Ohio|Louisiana|Indiana|Mississippi|Illinois|Alabama|Maine|Missouri|Arkansas|Michigan|Florida|Texas|Iowa|Wisconsin|California|Minnesota|Oregon|Kansas|West Virginia|Nevada|Nebraska|Colorado|North Dakota|South Dakota|Montana|Washington|Idaho|Wyoming|Utah|Oklahoma|New Mexico|Arizona|Alaska|Hawaii")},
+{c:"Big American cities",q:"Name the {o} most populous U.S. city.",lo:5,hi:28,L:ST("New York City=new york=nyc|Los Angeles=la|Chicago|Houston|Phoenix|Philadelphia=philly|San Antonio|San Diego|Dallas|San Jose|Austin|Jacksonville|Fort Worth|Columbus|Indianapolis=indy|Charlotte|San Francisco=sf|Seattle|Denver|Washington, D.C.=washington=dc|Nashville|Oklahoma City=okc|El Paso|Boston|Portland|Las Vegas=vegas|Detroit|Memphis|Louisville|Baltimore"),src:"2020 census, city limits only"},
+{c:"Biggest countries",q:"Name the {o} largest country in the world by area.",lo:6,hi:30,L:ST("Russia|Canada|China|United States=usa=us=america|Brazil|Australia|India|Argentina|Kazakhstan|Algeria|DR Congo=congo=drc=democratic republic of the congo|Saudi Arabia|Mexico|Indonesia|Sudan|Libya|Iran|Mongolia|Peru|Chad|Niger|Angola|Mali|South Africa|Colombia|Ethiopia|Bolivia|Mauritania|Egypt|Tanzania|Nigeria|Venezuela|Pakistan|Namibia|Mozambique|Turkey=turkiye|Chile|Zambia|Myanmar=burma|Afghanistan")},
+{c:"Most people",q:"Name the {o} most populous country in the world.",lo:5,hi:30,L:ST("India|China|United States=usa=us=america|Indonesia|Pakistan|Nigeria|Brazil|Bangladesh|Russia|Ethiopia|Mexico|Japan|Egypt|Philippines|DR Congo=congo=drc=democratic republic of the congo|Vietnam=viet nam|Iran|Turkey=turkiye|Germany|Tanzania|Thailand|United Kingdom=uk=england=great britain|France|South Africa|Italy|Kenya|Myanmar=burma|Colombia|Sudan|Uganda|South Korea=korea|Algeria|Iraq|Spain|Argentina|Afghanistan|Yemen|Canada|Angola|Ukraine"),src:"UN estimates for 2026"},
+{c:"Periodic table",q:"Name the element with atomic number {n}.",lo:3,hi:30,L:ST("Hydrogen|Helium|Lithium|Beryllium|Boron|Carbon|Nitrogen|Oxygen|Fluorine|Neon|Sodium|Magnesium|Aluminum=aluminium|Silicon|Phosphorus|Sulfur=sulphur|Chlorine|Argon|Potassium|Calcium|Scandium|Titanium|Vanadium|Chromium|Manganese|Iron|Cobalt|Nickel|Copper|Zinc|Gallium|Germanium|Arsenic|Selenium|Bromine|Krypton")},
+{c:"Pixar",q:"Name the {o} Pixar movie ever released.",lo:3,hi:28,L:ST("Toy Story|A Bug's Life=bugs life|Toy Story 2|Monsters, Inc.=monsters inc=monsters incorporated|Finding Nemo=nemo|The Incredibles=incredibles|Cars|Ratatouille|WALL-E=wall e=walle|Up|Toy Story 3|Cars 2|Brave|Monsters University|Inside Out|The Good Dinosaur=good dinosaur|Finding Dory|Cars 3|Coco|Incredibles 2=the incredibles 2|Toy Story 4|Onward|Soul|Luca|Turning Red|Lightyear=light year|Elemental|Inside Out 2|Elio")},
+{c:"James Bond",q:"Name the {o} official James Bond movie.",lo:3,hi:24,L:ST("Dr. No=dr no=doctor no|From Russia with Love|Goldfinger|Thunderball|You Only Live Twice|On Her Majesty's Secret Service=her majestys secret service|Diamonds Are Forever|Live and Let Die|The Man with the Golden Gun=golden gun|The Spy Who Loved Me|Moonraker|For Your Eyes Only|Octopussy|A View to a Kill|The Living Daylights|Licence to Kill=license to kill|GoldenEye|Tomorrow Never Dies|The World Is Not Enough|Die Another Day|Casino Royale|Quantum of Solace|Skyfall|Spectre|No Time to Die")},
+{c:"Marvel",q:"Name the {o} movie in the Marvel Cinematic Universe.",lo:3,hi:34,L:ST("Iron Man|The Incredible Hulk=hulk|Iron Man 2|Thor|Captain America: The First Avenger=captain america=first avenger=the first avenger|The Avengers=avengers|Iron Man 3|Thor: The Dark World=dark world=thor 2|Captain America: The Winter Soldier=winter soldier=captain america 2|Guardians of the Galaxy=guardians|Avengers: Age of Ultron=age of ultron=ultron=avengers 2|Ant-Man=ant man=antman|Captain America: Civil War=civil war=captain america 3|Doctor Strange=dr strange|Guardians of the Galaxy Vol. 2=guardians of the galaxy 2=guardians 2|Spider-Man: Homecoming=homecoming=spiderman homecoming=spiderman=spider man|Thor: Ragnarok=ragnarok=thor 3|Black Panther|Avengers: Infinity War=infinity war=avengers 3|Ant-Man and the Wasp=ant man 2=antman and the wasp=ant man and the wasp|Captain Marvel|Avengers: Endgame=endgame=avengers 4|Spider-Man: Far From Home=far from home=spiderman far from home|Black Widow|Shang-Chi and the Legend of the Ten Rings=shang chi=shangchi|Eternals|Spider-Man: No Way Home=no way home=spiderman no way home|Doctor Strange in the Multiverse of Madness=multiverse of madness=doctor strange 2=dr strange 2|Thor: Love and Thunder=love and thunder=thor 4|Black Panther: Wakanda Forever=wakanda forever=black panther 2|Ant-Man and the Wasp: Quantumania=quantumania=ant man 3|Guardians of the Galaxy Vol. 3=guardians of the galaxy 3=guardians 3|The Marvels=marvels|Deadpool & Wolverine=deadpool and wolverine=deadpool=deadpool 3|Captain America: Brave New World=brave new world=captain america 4|Thunderbolts*=thunderbolts|The Fantastic Four: First Steps=fantastic four=fantastic 4=first steps")},
+{c:"Best Picture",q:"Name the movie from {y} that won Best Picture.",base:1979,unit:"year",lo:6,hi:44,L:ST("Ordinary People|Chariots of Fire|Gandhi|Terms of Endearment|Amadeus|Out of Africa|Platoon|The Last Emperor=last emperor|Rain Man|Driving Miss Daisy|Dances with Wolves|The Silence of the Lambs=silence of the lambs|Unforgiven|Schindler's List=schindlers list|Forrest Gump|Braveheart|The English Patient=english patient|Titanic|Shakespeare in Love|American Beauty|Gladiator|A Beautiful Mind=beautiful mind|Chicago|The Lord of the Rings: The Return of the King=return of the king=lord of the rings=lotr=lord of the rings return of the king|Million Dollar Baby|Crash|The Departed=departed|No Country for Old Men=no country|Slumdog Millionaire=slumdog|The Hurt Locker=hurt locker|The King's Speech=kings speech|The Artist=artist|Argo|12 Years a Slave=twelve years a slave|Birdman|Spotlight|Moonlight|The Shape of Water=shape of water|Green Book|Parasite|Nomadland|CODA|Everything Everywhere All at Once=everything everywhere|Oppenheimer|Anora")},
+{c:"Summer Olympics",q:"Name the {o} city to host a Summer Olympics, counting repeats.",lo:4,hi:30,L:ST("Athens|Paris|St. Louis=saint louis|London|Stockholm|Antwerp|Paris|Amsterdam|Los Angeles=la|Berlin|London|Helsinki|Melbourne|Rome|Tokyo|Mexico City|Munich|Montreal|Moscow|Los Angeles=la|Seoul|Barcelona|Atlanta|Sydney|Athens|Beijing|London|Rio de Janeiro=rio|Tokyo|Paris"),yr:[1896,1900,1904,1908,1912,1920,1924,1928,1932,1936,1948,1952,1956,1960,1964,1968,1972,1976,1980,1984,1988,1992,1996,2000,2004,2008,2012,2016,2020,2024],qy:"Name the city that hosted the {yr} Summer Olympics.",src:"Off by one means one Games away"},
+{c:"Super Bowls",q:"Name the team that won Super Bowl {n}.",lo:3,hi:58,L:ST(("Green Bay Packers=packers=green bay|Green Bay Packers=packers=green bay|New York Jets=jets|Kansas City Chiefs=chiefs=kansas city|Baltimore Colts=colts|Dallas Cowboys=cowboys=dallas|Miami Dolphins=dolphins=miami|Miami Dolphins=dolphins=miami|#S|#S|Oakland Raiders=raiders=oakland|#D|#S|#S|Oakland Raiders=raiders=oakland|#F|#W|Los Angeles Raiders=raiders=la raiders|#F|Chicago Bears=bears=chicago|#G|#W|#F|#F|#G|#W|#D|#D|#F|#D|#P|#B|#B|St. Louis Rams=rams=st louis|#R|#N|#T|#N|#N|#S|Indianapolis Colts=colts=indianapolis|#G|#S|New Orleans Saints=saints=new orleans|#P|#G|#R|#H|#N|#B|#N|#E|#N|#K|#T|Los Angeles Rams=rams=la rams|#K|#K|#E|#H").replace(/#(\w)/g,(m,k)=>({S:"Pittsburgh Steelers=steelers=pittsburgh",D:"Dallas Cowboys=cowboys=dallas",F:"San Francisco 49ers=49ers=niners=san francisco",W:"Washington=redskins=commanders=washington redskins=washington commanders",G:"New York Giants=giants",P:"Green Bay Packers=packers=green bay",B:"Denver Broncos=broncos=denver",R:"Baltimore Ravens=ravens=baltimore",N:"New England Patriots=patriots=pats=new england",T:"Tampa Bay Buccaneers=buccaneers=bucs=tampa bay=tampa",H:"Seattle Seahawks=seahawks=seattle",E:"Philadelphia Eagles=eagles=philadelphia",K:"Kansas City Chiefs=chiefs=kansas city"})[k]))},
+{c:"Box office",q:"Name the {o} highest-grossing movie of all time worldwide.",lo:4,hi:32,L:ST("Avatar|Avengers: Endgame=endgame|Avatar: The Way of Water=way of water=the way of water=avatar 2|Titanic|Star Wars: The Force Awakens=force awakens=the force awakens|Avengers: Infinity War=infinity war|Ne Zha 2=nezha 2|Spider-Man: No Way Home=no way home=spiderman no way home|Zootopia 2|Inside Out 2|Spider-Man: Brand New Day=brand new day=spiderman brand new day|Jurassic World|The Lion King=lion king|The Avengers=avengers|Furious 7=fast and furious 7=fast 7=furious seven|Avatar: Fire and Ash=fire and ash=avatar 3|Top Gun: Maverick=maverick=top gun 2=top gun|Frozen II=frozen 2|Barbie|Avengers: Age of Ultron=age of ultron|The Super Mario Bros. Movie=super mario bros=mario=super mario=mario movie|Deadpool & Wolverine=deadpool and wolverine=deadpool|Black Panther|Star Wars: The Last Jedi=last jedi=the last jedi|Harry Potter and the Deathly Hallows Part 2=deathly hallows part 2=deathly hallows=harry potter=harry potter and the deathly hallows|Jurassic World: Fallen Kingdom=fallen kingdom|Frozen|Beauty and the Beast|Incredibles 2=the incredibles 2|Iron Man 3|The Fate of the Furious=fate of the furious=furious 8=fast and furious 8|Minions|Captain America: Civil War=civil war|Aquaman|The Odyssey=odyssey|Spider-Man: Far From Home=far from home=spiderman far from home|Captain Marvel|The Lord of the Rings: The Return of the King=return of the king=lord of the rings|Transformers: Dark of the Moon=dark of the moon=transformers|Skyfall"),src:"The Numbers, not adjusted for inflation; the newest releases may be missing"},
+{c:"NBA scorers",q:"Name the player who's {o} in career NBA points.",lo:4,hi:30,L:P("LeBron James=lebron|Kareem Abdul-Jabbar=kareem=abdul jabbar=jabbar|Karl Malone|Kobe Bryant=kobe|Kevin Durant=kd|Michael Jordan=mj|Dirk Nowitzki=dirk|Wilt Chamberlain=wilt|James Harden|Shaquille O'Neal=shaq=oneal|Carmelo Anthony=melo=carmelo|Moses Malone|Elvin Hayes|Russell Westbrook|Stephen Curry=steph curry=steph|DeMar DeRozan|Hakeem Olajuwon=hakeem|Oscar Robertson|Dominique Wilkins|Tim Duncan|Paul Pierce|John Havlicek|Kevin Garnett=kg|Vince Carter|Alex English|Reggie Miller|Jerry West|Patrick Ewing|Ray Allen|Allen Iverson=ai|Charles Barkley|Robert Parish|Adrian Dantley|Dwyane Wade=dwayne wade=d wade|Elgin Baylor|Chris Paul=cp3|Damian Lillard|Giannis Antetokounmpo=giannis|Clyde Drexler|Gary Payton"),src:"Regular season, through December 24, 2026"},
+{c:"NFL passers",q:"Name the quarterback who's {o} in career passing yards.",lo:4,hi:30,L:P("Tom Brady|Drew Brees|Peyton Manning|Brett Favre|Aaron Rodgers|Matthew Stafford|Ben Roethlisberger=big ben=roethlisburger|Philip Rivers|Matt Ryan|Dan Marino|Eli Manning|John Elway|Warren Moon|Kirk Cousins|Joe Flacco|Fran Tarkenton|Russell Wilson|Carson Palmer|Vinny Testaverde|Drew Bledsoe|Jared Goff|Dan Fouts|Derek Carr|Kerry Collins|Andy Dalton|Joe Montana|Johnny Unitas|Dak Prescott|Patrick Mahomes|Dave Krieg|Boomer Esiason|Donovan McNabb|Matt Hasselbeck|Alex Smith|Jim Kelly|Jay Cutler|Ryan Fitzpatrick|Ryan Tannehill|Jim Everett|Jim Hart"),src:"Regular season, late December 2026"},
+{c:"Fast food",q:"Name the {o} biggest fast-food chain in America by sales.",lo:3,hi:34,L:ST("McDonald's=mcdonalds|Starbucks|Chick-fil-A=chick fil a=chickfila=chic fil a|Taco Bell|Dunkin'=dunkin donuts=dunkin|Wendy's=wendys|Chipotle|Burger King=bk|Domino's=dominos|Subway|Panda Express|Panera=panera bread|Popeyes=popeye's|Raising Cane's=canes=raising canes=cane's|Wingstop=wing stop|Sonic=sonic drive in|Pizza Hut|Dairy Queen=dq|KFC=kentucky fried chicken|Whataburger|Arby's=arbys|Jersey Mike's=jersey mikes|Jack in the Box|Culver's=culvers|Papa Johns=papa john's|Little Caesars=little caesar's|Zaxbys=zaxby's|Jimmy John's=jimmy johns|In-N-Out=in n out=in and out=in n out burger|Five Guys|Dutch Bros|Hardee's=hardees|Bojangles|Shake Shack|Tropical Smoothie Cafe=tropical smoothie|Crumbl|Carl's Jr.=carls jr|QDOBA|Firehouse Subs=firehouse|7 Brew"),src:"QSR 50, 2026 edition, U.S. sales"},
+{c:"Dog breeds",q:"Name the {o} most popular dog breed in America.",lo:3,hi:30,L:ST("French Bulldog=frenchie|Labrador Retriever=lab=labrador|Golden Retriever=golden|German Shepherd=german shepherd dog|Dachshund=wiener dog=daschund|Poodle|Beagle|Rottweiler=rottie|German Shorthaired Pointer=gsp=pointer|Bulldog=english bulldog|Cane Corso|Cavalier King Charles Spaniel=cavalier=king charles spaniel=king charles|Yorkshire Terrier=yorkie|Australian Shepherd=aussie|Doberman Pinscher=doberman|Pembroke Welsh Corgi=corgi=welsh corgi|Miniature Schnauzer=schnauzer=mini schnauzer|Boxer|Pomeranian|Bernese Mountain Dog=bernese|Shih Tzu|Great Dane|Boston Terrier|Chihuahua|Havanese|Border Collie|English Springer Spaniel=springer spaniel|Miniature American Shepherd|Shetland Sheepdog=sheltie|Siberian Husky=husky|Brittany=brittany spaniel|Belgian Malinois=malinois|Cocker Spaniel|Basset Hound|English Cocker Spaniel|Vizsla|Maltese|Pug|Collie|Mastiff"),src:"American Kennel Club registrations, 2025. Mixes aren't ranked"},
+{c:"National parks",q:"Name the {o} most-visited U.S. national park.",lo:2,hi:31,L:ST("Great Smoky Mountains=smoky mountains=great smoky=smokies=smokey mountains=great smokey mountains|Zion|Yellowstone|Grand Canyon|Yosemite|Rocky Mountain=rocky mountains=rockies|Acadia|Grand Teton=grand tetons=tetons|Olympic|Glacier|Cuyahoga Valley=cuyahoga|Joshua Tree|Indiana Dunes|Hot Springs|Gateway Arch=st louis arch|Bryce Canyon=bryce|New River Gorge|Hawaii Volcanoes=volcanoes=hawaiian volcanoes|Shenandoah|Mount Rainier=mt rainier=rainier|Arches|Capitol Reef|Sequoia|Death Valley|Redwood=redwoods|Badlands|Haleakala|Saguaro|Canyonlands|Kings Canyon|Everglades|Glacier Bay|Theodore Roosevelt|Mammoth Cave|White Sands|Crater Lake|Wind Cave|Big Bend|Denali|Lassen Volcanic=lassen"),src:"National Park Service, 2025"}
+];
+// ---------- Clue drop: five clues, hardest first. Cities carry a location; people carry p:1. ----------
+const city=(a,al,ll,k)=>({g:1,city:1,a:a,al:al,la:ll[0],lo:ll[1],k:k,q:"city "+a}),person=(a,al,k)=>({g:1,p:1,a:a,al:al,k:k,q:"person "+a});
+const CLUES=[
+city("New Orleans",[],[29.95,-90.08],["It was founded by the French in 1718 and later ruled by Spain.","Much of the city sits below sea level.","It's known for burying its dead above ground.","It's considered the birthplace of jazz.","Bourbon Street and Mardi Gras."]),
+city("Las Vegas",[],[36.17,-115.14],["It wasn't incorporated until 1911.","Its airport was renamed for a longtime U.S. senator in 2021.","The Hoover Dam is a short drive away.","It has a giant glowing Sphere.","Casinos on the Strip."]),
+city("Detroit",[],[42.33,-83.05],["It started as a French fort in 1701.","Canada is directly south of it, across the river.","In 2013 it became the largest U.S. city ever to file for bankruptcy.","Motown Records was founded here.","The Motor City."]),
+city("San Francisco",[],[37.77,-122.42],["It used to be called Yerba Buena.","Levi Strauss set up shop here during the Gold Rush.","An earthquake and fire destroyed most of it in 1906.","Cable cars still climb its hills.","The Golden Gate Bridge."]),
+city("Seattle",[],[47.61,-122.33],["Most of its downtown burned down in 1889, and it was rebuilt a story higher.","Boeing was founded here.","It was the center of the grunge scene.","The first Starbucks opened here.","The Space Needle."]),
+city("Nashville",[],[36.17,-86.78],["It has a full-size replica of the Parthenon.","Vanderbilt University is here.","It gave the world hot chicken.","The Grand Ole Opry.","Music City."]),
+city("Philadelphia",[],[39.95,-75.16],["It was the nation's capital for most of the 1790s.","America's first zoo opened here.","Rocky ran up the steps of its art museum.","It's famous for a steak sandwich.","The Liberty Bell."]),
+city("Honolulu",[],[21.31,-157.86],["It has the only royal palace on U.S. soil.","A U.S. president was born here in 1961.","An extinct volcano called Diamond Head overlooks it.","Waikiki Beach.","Pearl Harbor is next door."]),
+city("Cairo",[],[30.05,31.24],["Its Arabic name means \"the victorious.\"","Its university, Al-Azhar, is more than 1,000 years old.","Protesters filled its Tahrir Square in 2011.","The Nile runs through it.","The pyramids of Giza are on its edge."]),
+city("Istanbul",[],[41.01,28.95],["Its covered Grand Bazaar has thousands of shops.","It was the capital of three different empires.","It's the biggest city in its country, but not the capital.","Hagia Sophia has been a church, a mosque and a museum here.","It was once called Constantinople."]),
+city("Rio de Janeiro",[],[-22.91,-43.18],["It was its country's capital until 1960.","Its name refers to a month.","A cable car climbs its Sugarloaf Mountain.","Copacabana and Ipanema are its famous beaches.","The giant statue of Christ the Redeemer."]),
+city("Sydney",[],[-33.87,151.21],["It began in 1788 as a prison colony.","People often mistake it for its country's capital.","Bondi Beach is here.","It hosted the 2000 Summer Olympics.","The Opera House on the harbor."]),
+city("Amsterdam",[],[52.37,4.89],["Many of its old buildings stand on wooden piles driven into mud.","One of the world's first stock exchanges opened here in the 1600s.","The Van Gogh Museum is here.","Anne Frank hid here.","Canals, bikes and a red-light district."]),
+city("Dubai",[],[25.2,55.27],["It was a small pearl-diving and fishing town a century ago.","You can ski indoors here at a shopping mall.","It has a man-made island shaped like a palm tree.","It's the biggest city in the United Arab Emirates.","The world's tallest building, the Burj Khalifa."]),
+city("Reykjavik",["reykjavík"],[64.14,-21.9],["It's the northernmost capital of any independent country.","Most of its buildings are heated with hot water from underground.","Reagan and Gorbachev held a summit here in 1986.","Tourists stop at the Blue Lagoon on the way in.","The capital of Iceland."]),
+city("Mumbai",["bombay"],[19.07,72.88],["It was built by joining seven islands together.","Its Gateway of India arch overlooks the Arabian Sea.","Slumdog Millionaire is set here.","It's the home of Bollywood.","It used to be called Bombay."]),
+person("Dolly Parton",["dolly"],["She was the fourth of 12 children in a one-room cabin.","Her charity has given away hundreds of millions of children's books.","She wrote \"I Will Always Love You.\"","She has her own theme park in Tennessee.","\"9 to 5\" and \"Jolene.\""]),
+person("Arnold Schwarzenegger",["arnold","schwarzeneggar","arnold schwarzeneggar"],["He earned a business degree from the University of Wisconsin-Superior.","He got rich in real estate before he was famous.","He married into the Kennedy family.","He was elected governor in 2003.","The Terminator."]),
+person("Oprah Winfrey",["oprah"],["She was named after a woman in the Bible, but people kept mispronouncing it.","She was born poor in rural Mississippi in 1954.","She was nominated for an Oscar for The Color Purple.","Being picked for her book club could make a bestseller.","Her talk show ran for 25 years in Chicago."]),
+person("Steve Jobs",[],["He dropped out of Reed College but kept sitting in on a calligraphy class.","He once worked the night shift at Atari.","He bought the company that became Pixar.","He was pushed out of his own company in 1985.","The iPhone and a black turtleneck."]),
+person("Benjamin Franklin",["ben franklin"],["At 17 he ran away from Boston.","He started one of America's first lending libraries.","He's credited with inventing bifocals.","He was America's man in Paris during the Revolution.","A kite, a key and the $100 bill."]),
+person("Theodore Roosevelt",["teddy roosevelt","teddy","tr"],["He was shot in the chest and gave his speech anyway.","He won the Nobel Peace Prize.","He led the Rough Riders.","He's the youngest person ever to become president.","A stuffed bear is named after him."]),
+person("Amelia Earhart",["earheart","amelia earheart"],["She was a nurse's aide in Toronto during World War I.","She was the aviation editor at Cosmopolitan.","She was born in Atchison, Kansas.","She flew solo across the Atlantic in 1932.","She vanished over the Pacific in 1937."]),
+person("Walt Disney",[],["He drove an ambulance in France just after World War I.","He's won more Oscars than anyone else.","He spent part of his childhood in Marceline, Missouri.","He was the original voice of a famous mouse.","Two theme parks and a movie studio carry his name."]),
+person("Muhammad Ali",["ali","cassius clay","mohammed ali","muhammed ali"],["He was born in Louisville, Kentucky.","He took up his sport at 12 after his bike was stolen.","He won gold at the 1960 Olympics.","He was stripped of his title for refusing the draft.","\"Float like a butterfly, sting like a bee.\""]),
+person("Marie Curie",["madame curie"],["Her notebooks are still too radioactive to handle safely.","She was born in Warsaw.","Her daughter also won a Nobel Prize.","She won Nobel Prizes in two different sciences.","She discovered radium."]),
+person("Elvis Presley",["elvis"],["He had a twin brother who was stillborn.","He drove a truck for an electric company.","He was stationed in Germany with the Army.","His manager was called \"the Colonel.\"","Graceland."]),
+person("Tom Hanks",[],["He's a distant relative of Abraham Lincoln.","He collects typewriters.","His break came on a sitcom where he dressed as a woman to get a cheap apartment.","He won Best Actor two years in a row.","Forrest Gump."]),
+person("Dwayne Johnson",["the rock","rock","dwayne the rock johnson"],["He was on a national championship college football team at Miami.","He named his production company after the $7 he had left when he was cut from football.","His father and grandfather were in the same business he got famous in.","He voices Maui in Moana.","Can you smell what he's cooking?"]),
+person("Queen Elizabeth II",["queen elizabeth","elizabeth","elizabeth ii","the queen","queen"],["She trained as a mechanic during World War II.","She celebrated two birthdays every year.","She owned more than 30 corgis.","She was in her job for 70 years.","King Charles's mother."]),
+person("Albert Einstein",[],["He was offered the presidency of Israel and turned it down.","He worked as a patent clerk.","He gave up his German citizenship as a teenager.","His Nobel Prize wasn't for his most famous theory.","E = mc²."]),
+person("Martha Stewart",["martha"],["She worked as a model to help pay for college.","She was a stockbroker on Wall Street.","She started a catering business in Connecticut.","She spent five months in federal prison.","A magazine called Living and a friendship with Snoop Dogg."])
+];
+// ---------- Stumpers: bet on the category, then work it out. Each part of the answer is checked on its own. ----------
+const S1=(a,...al)=>({g:1,a:a,al:al}),SP=(a,...al)=>({g:1,p:1,a:a,al:al});
+const STUMPS=[
+{c:"Soft drinks",q:"Three of America's best-known sodas were each invented by a Southern pharmacist between 1885 and 1893. Name all three.",A:[S1("Coca-Cola","coke","coca cola"),S1("Pepsi","pepsi cola"),S1("Dr Pepper","dr. pepper","doctor pepper")],x:"Dr Pepper came from Waco in 1885, Coca-Cola from Atlanta in 1886 and Pepsi from New Bern, North Carolina, in 1893."},
+{c:"Snow White",q:"Five of the seven dwarfs have names that end in Y. Name the other two.",A:[S1("Doc"),S1("Bashful")],x:"The other five are Happy, Sleepy, Sneezy, Grumpy and Dopey."},
+{c:"The Olympics",q:"Three American cities have hosted the Summer Olympics. Name all three.",A:[S1("Los Angeles","la"),S1("Atlanta"),S1("St. Louis","saint louis","st louis")],x:"St. Louis hosted in 1904, Los Angeles in 1932 and 1984, and Atlanta in 1996."},
+{c:"Presidential graves",q:"Only two presidents are buried at Arlington National Cemetery. Name both.",A:[SP("John F. Kennedy","jfk","kennedy","john kennedy"),SP("William Howard Taft","taft","william taft")],x:"Taft, the 27th president, was buried there in 1930. Most presidents are buried in their home states."},
+{c:"State capitals",q:"Four state capitals are named after presidents. Name all four cities.",A:[S1("Jackson","jackson mississippi"),S1("Lincoln","lincoln nebraska"),S1("Madison","madison wisconsin"),S1("Jefferson City","jefferson","jefferson city missouri")],x:"Jackson, Mississippi; Lincoln, Nebraska; Madison, Wisconsin; and Jefferson City, Missouri."},
+{c:"World maps",q:"Only two countries are surrounded entirely by countries that are themselves landlocked. One is in Europe and one is in Asia. Name both.",A:[S1("Liechtenstein","lichtenstein","leichtenstein"),S1("Uzbekistan","uzbekhistan")],x:"Liechtenstein sits between Switzerland and Austria. All five of Uzbekistan's neighbors are landlocked too."},
+{c:"State borders",q:"Two U.S. states each touch eight other states, the most of any. Name both.",A:[S1("Tennessee","tenn"),S1("Missouri")],x:"They also border each other."},
+{c:"Your keyboard",q:"Only one U.S. state can be typed using a single row of letters on a standard keyboard. Name it.",A:[S1("Alaska")],x:"It only uses the middle row: A, S, D, F, G, H, J, K, L."},
+{c:"Oscar sweeps",q:"Three movies share the record of 11 Oscars. Name all three.",A:[S1("Ben-Hur","ben hur","benhur"),S1("Titanic"),S1("The Lord of the Rings: The Return of the King","return of the king","the return of the king","lord of the rings","lotr","lord of the rings return of the king")],x:"Ben-Hur did it for 1959, Titanic for 1997 and The Return of the King for 2003."},
+{c:"Loose change",q:"Two real women have been on dollar coins the U.S. made for everyday use. Name both.",A:[SP("Susan B. Anthony","anthony","susan anthony"),S1("Sacagawea","sacajawea","sakakawea")],x:"The Susan B. Anthony dollar came out in 1979 and the Sacagawea dollar in 2000."},
+{c:"The Ivy League",q:"Seven of the eight Ivy League schools are older than the United States. Name the one that isn't.",A:[S1("Cornell","cornell university")],x:"Cornell was founded in 1865. Harvard goes back to 1636."},
+{c:"The alphabet",q:"Only two letters of the alphabet don't start the name of any country in the United Nations. Name both.",A:[S1("W"),S1("X")],x:"O has Oman, Q has Qatar and Y has Yemen. Western Sahara isn't a UN member."},
+{c:"Monopoly",q:"In American Monopoly, two color groups have only two streets each. Name all four streets.",A:[S1("Boardwalk","board walk"),S1("Park Place"),S1("Baltic Avenue","baltic","baltic ave"),S1("Mediterranean Avenue","mediterranean","mediterranean ave","mediteranean","mediterranian")],x:"They're the most expensive pair and the cheapest pair on the board."},
+{c:"Mount Rushmore",q:"Three of the four faces on Mount Rushmore are also on U.S. paper money. Name the one who isn't.",A:[SP("Theodore Roosevelt","teddy roosevelt","roosevelt","teddy")],x:"Washington is on the $1, Jefferson is on the $2 and Lincoln is on the $5."}
+];
+// ---------- The race: five puzzles, then a final that uses all five answers. h is the hint. ----------
+const N1=(q,a,h,...al)=>({g:1,q:q,a:a,h:h,al:al});
+const RACES=[
+{q:"race one",s:[N1("In Monopoly, it replaces four houses.","Hotel","You'd stay in one on vacation.","a hotel"),N1("He lives in a trash can on Sesame Street. The people who win Best Picture take home one of these too.","Oscar","He's a Grouch.","oscar the grouch","an oscar"),N1("It takes two to do this dance from Buenos Aires.","Tango","Al Pacino does it in Scent of a Woman.","the tango"),N1("Amazon's smart speaker shares its name with a nymph from Greek myth who could only repeat what others said.","Echo","Shout into a canyon.","amazon echo"),N1("It's the capital of Peru.","Lima","It's also a kind of bean.")],f:N1("Read your five answers the way a pilot would. What word do they spell?","Hotel","Pilots spell with a word for each letter: Alpha, Bravo, Charlie…","a hotel")},
+{q:"race two",s:[N1("He's credited with The Odyssey, and his name is slang for a ball hit out of the park.","Homer","The Iliad is his too."),N1("It's the San Francisco Bay Area's train system, for short.","BART","Four letters. The first two stand for Bay Area.","bay area rapid transit"),N1("Apple named a 1983 computer this. It's also half the name of the most famous painting in the Louvre.","Lisa","The other half is Mona."),N1("Rod Stewart sang about one with the last name May. British papers called Margaret Thatcher this.","Maggie","It's short for Margaret."),N1("It's the nickname of the 16th president.","Abe","Honest!","honest abe")],f:N1("Someone is missing from this family. Who?","Marge","They live in Springfield.","marge simpson")},
+{q:"race three",s:[N1("How many candles are in the title of a 1984 John Hughes movie?","16","Molly Ringwald's birthday.","sixteen"),N1("How many U.S. states border exactly one other state?","1","It's in the far Northeast.","one"),N1("Which numbered amendment started Prohibition?","18","The 21st ended it.","eighteen","18th","eighteenth"),N1("What's the highest number around the edge of a dartboard?","20","It's at the very top.","twenty"),N1("How many years of marriage make a silver anniversary?","25","Gold is twice as many.","twenty five")],f:N1("Your five numbers, in order, spell a word. What is it?","Party","A is 1, B is 2…","a party")},
+{q:"race four",s:[N1("Cheers was set here. In 1773 its harbor was full of tea.","Boston","It's in Massachusetts."),N1("Engineers reversed this city's river in 1900.","Chicago","They dye it green once a year."),N1("The geographic center of the lower 48 states is in this state.","Kansas","Dorothy isn't there anymore."),N1("Turkey's capital, Ankara, is on this continent.","Asia","It's the biggest one."),N1("This continent has the world's smallest country and part of its largest.","Europe","The smallest one is inside Rome.")],f:N1("It's 11:59 on New Year's Eve. Which of your five answers should you play?","Europe","All five are bands. One had a hit about a countdown.")}
+];
+const MAP_LAND="qX2eq13C6E0CR4FCD00EJSP86AI0E7E2LA08EEk12Q3H8EQ3E24BCH2H7J6J4X19HBR75777H529B2B7T9JX1F70BA3EF6L3Ji1n1MN6BMJ80EDJ0F59P0B7D947F0F4N6BE7S5GHMBQ7I0k1AO33M5O4a19EF6954EE35EL4557K8Q8BI067Q256G25CLCBOT0955X1.XX7es2k1B69O529A4Y3R4BG55B8D79G369A44988J8A656F6U2M555w10IBG7SHI0P9BFX18GBZ13N6F2MB2HH7H08557G547N439H228B9H4D8V6F0J80AB8d16J5X109AJC838GF996B9J729G707FDD70-4.WX7gn270HBd19V4NCD4CB73P2H4CBG3Q42DKBC6GH4DD3E3ABC559CDFB57j1AT228F06BJ3F7Z2H97b15JDD227L705x1NF3BLF4HGF6j13b17D5PJ968Kp1H5BP8P0H97NBDNDDB9F49G7A8M737HD0NI54JD9H8E8F25BJ7DJ3DEPF9P2H3TF9H6RH4R9F97NFLNDFDJB9E3O7OBK9c1Da13K6SCQUIAC9C84I388M2Y1EMGAESGC4OGC4AAc1GU476IC948A8OG6M3A4l18b17FVA5B776J3t1TD9N58GP54EGK54R9B890h17P2VD3BPBFDVDRN7DI0M907J3B2J5D4F0JBL4D7V0B8k14J4DAZ10f18P567H24BH3B6V7h187BF0H8h10R0R3P5NBDBVFD9BHJ5NFB5NDd1X1b1JF5BBRBD709O7c105X1I04A74C6A0D9K7RFM3K86665DDGA2MO5G4KB6BQDGD99D2E95LE77DHDBF9T2H3NFj179RHFLHFBLRVb1Rd1X1FLFDx1TN7J8H00GJ936RPJ06779B0HBDF3Z1F5BBH9HBF3H90F7BG5OL8HUd14L3T607N9DT53BH6F33BFB3CFD72B7BCC2BI8K847G3MD006G6E59C9K44D4B7FAHDFAA4N4EGA478AI3AN877DGB7h19TDTLL536O84CL036A408C4IOHCR2JDBFb1F979FDBP5B8B5BL8FA5c176F7FK9C068Y1Ka1HG4M55L75H4d1FDB09D538B785B7PNBD0Bg1JARER0FMD07ID09L6H0JAD7K2c1TAHF3ND99F28BK6C3ABG7PFI43J94B5879F6DF774LT3DB99J935A93CJRFE00RJ267B37BB759J23HHH90X1L9H92VDD4F99659D00BF642HE0CBB8D0F33n1JF4FDP3JD769LCF37F5DE5MAEH2J538D0BA2BP7N9BFJ22B993BLF9F0D9FCJON0BAFED47Y1NOZ165CT8Z13N8F0FB20b19H93NFf1NBA5BJ5E99BJEEH2775NIAF2BRDHJF34e1AC36H49AL8H06C7A9B900M9AFK35LIF6B5P44UD2H0B74D7F2NFT7NFP0NANC4892JEH6X17A72CN60GFK0CHC9A58DIDGT2J5R4B0NEFGb14DP29578PCPGFCLE0EPS5SBc10GBIHI5IB0DMJID53C4UEa1775QAC2O562K7a1DO553KDS5g1546MF39MBA3BDLZ1HFJ3E79B35A972KBD95E-17QFQ3I5HB69CE568ROF02E73980BFKDG3K9MDQDBB3FM7H6LFH926AB73G5HJDB63A0J94570G543JN24G9BB9P7BB6NBHJHT978DD45LJRVJBJJPFDD3HL9J0DPF6F9BR4J3HAZ15RHT5H4H0b1J0HP0JP7997LNDNCHK9M5K43Ja17MBEDEBK9M7U9QJM0EJQ7G9k1Di16C703K7EAS5M9EGAJ06A78A4P043BH8BBHf1HL4JEDCVS08C5a1AAG90P9H4PEBEGCNB5AL3FE7OJ40GBE97N5b1375L6P037d12B5T295V8h1474H5B6P2Z18BM5M98J4T9VJB3H8N2B8VE9CJ8H2FCHa1943ALK5CL7LA86B25HF7N26J92B9E3GX1EP09IB6DOF2D6B79AN674DAD3QAMA6CB3F4H7L932BA3836BE0G6o13K8EKEAGIIC6AEC7T4RANMNG5e1767CFKNA50DJTJHJTF6BD7R4PP5ND5JD9V5BB29BFf13JBL5L9B79F2DPDh1DH9X19D9HHR0PHb1BZ13PNJ0B7H3JABG2G9E5M7O94645C6G3C5GDE5ENIDM9A7GFQRKLALW1287G4K5EDMHOHCF4FK265ERW1BKRY1HOP48E6Y108337BFp19BJCLK7KHI7I9D8B4HAJQR0DEN2HOd1Qn1ONB33J8L89E5OR4HAH0j12L8X1IBCDGBCNAT6Z1KV2CEJI5MDIPOH6H40CFC7CL7BJ979G28587GNMFM0Y1GU5Y1GO0Q6C3k1CSII77L2TABJ37b1FPFRBB5DHRDZ1HRHNBJj1n1Z1Z1l1RNHb1X1x1_1JV77L709BFJ75NBFFb1D99X19H4JGJ65299H0D697J6L8B398LQN693H7D6R3L477F400J4j1642FBD3FJNBJPF77d1Db1Lb1h193LDDFHD903PCH6P4B6X14E0N2D9Z1805FDHNBp1JNH9FAB463VBV5PBHLFJJFLTh1x1t1f1VVJRBJ2F707R279p16F5T4D3JDV0L5NFF2NGB03AB05B564C9KHMG82M5ELULa1BSLW1VQFM9O089C5O0QFY13a13E4A9KFILY1DS56Pi1FGDM3U2M3Y188Ee14O6OEG4AGCCG4C2U7G7AFS9QEE2ENi10CFE9KK4A6R79A0I9C9IRQX1a1PKJOBOAF82JCFS45E6680QKB86J49AA20I94GW10E6W1HS82B837J85IF008D62FR054NBb15LE9K0ANQHCD2x13j17H5BDT3PBJBZ1BFBH8T60240B859V6L3M0z17F5d1FTDTAb1Il1g1L836JA98JCN80AH83C927Y124HK3CB058H4FSB008F23CG4F03EF978H4FC3S3C6649i18T3959AHW19AH4G6CGCM4UEc12E3O5KDE8I4IBG70BI9D2O2KAEEE6KGQ54Y1S8C2MGY1W1KGa1AAc1AMAECOEQU8C0EBA4S6CCG4IQQC6UCQCMY1Ie1O437KJK7Q6K3A64BQ3C0MAAAQAK2IEUAs14E8M0C4c10I980Y1AA6I9A8SBS4MAM6K7078D66K649FFB92HGB4HNTLF4FC9A209G24DC3W1FI3M4c19A9S56B6L89G9S3M5Y1DULE0G8CC6C9S6GAASEG086M3a1D0B87K3E7M0E54BA7K4s19SDM3I9K4KCA088O026I7G47BE986C9M423S4C4CC8CGm1Mk1EG3M9E6E5GGE7ARDP890PJD7b17H6HERAT2BP72N7NA5CV4R5OEb1386FA5C6CN8H48E4BK0FCA8DG6AV54MMGM287E4m10B664a14L2D8AAO5I2I5I088Y1Ii1As13A4CDA5K26BC9C4A7S5Q7g16E5I3SAMCAIBSRGF2LCr1a1L4FCJ298N8C6S40ACEM4VMU036Y1C56B3V5R397h1BJ3ND36HB6JEH83U6C39FN3D4JDH0X1HJ66E38RAH2QEK836H4T5T886J4W13A4J0P2V5DJDBP74J7HL53AFT3N7FD0993JHD85CH05EHS9BDR6R7BBL9NH28MET33694V6D7D4HBF24F75A907DAF0H808B53JSVJ349F7QBIDA54N50FCN56DC7F5H8AN0J9A909D08DE9DDE487AHCAEA086g1HAAVAd17F4DMA326D3LEDE7EF67I4C0K6EB2JGH8Z1I32TIL6H336JAHEE0NI3GNAFLDA3G4436J075X1939CDBB6LC9W1H89CT89QJC5W1089B747i1HY1HGD6B7DB6BEF0D8B3HP29KB2HH5990DB7BDF03A646GA29ODQH2F826BAH346F4FGR0J8f1Y1F4PMHM3E96VCN493JJP73030TH99H5T8F8H3P8X1H9D6J2LB9TD97h1BFB85D5RTDH6JGDPDBD7NN3JD7DB9H295J2j13D9L59BB5J6JUHAL0J9V4H38G5e1D02CD02OA8CM34AY1BW1445686BMD826E8O406M6I7W20k19a14M784K5M2C6Ae12O4GEBDI5MR8BC2A94A6N026D2H8V6H3HAE4F808Q6E0I6A3CBA4g10763GBKO04De15M6B228G6Q6EA0KCAQ4W1Ca10J0F6U2B8MK8KQC86K6U2G774ACS0ABA24GS3D45CB6C6DE3KJ82G562IK5GC652CB0BBD578CAS2A4GEO6594DBB0HM509N55FPF2B99C9A979C2O9A45HK3G8C0KCI3GBC04DG5E536F2B25AE9m2EEAS8g14EHE5O4EC26K4GC20FDO32C9W10UC84CCAW16OH69E7Q8485KAKJ5F49A5C2CO4C6g1226i15E5c134408E066I086c1724JAR0H87CT7F594h17J754L7x1BB2L7A6F835F36EF0X185EAQFG48BG48IA56U4AESAg1OACU22QVAJ2J2P5F4H05BT92BJFEFLBBFZ1B97F2DBJ37DN36BL7724F5D27B02f1G7C2Y1L6FVFC09DZ1BJ9X10O3774B9H4D7B29NZ1r13LD6D77H2L5H22GJKC378A6LCRW13AB69G3O83N6DG7529BDL0n1TF7T7J254F376TA9A4AK7982AEAd1H946GI0I8J0GGE62BAER7RLH94I82962A963Ee12g10K4b10r15F608E2H828I0M562f1408UA836AK2c1372K4p138AM6M0KBJCI69AI4I5G4CBU208O67446H727P9J3DCc1Oe1EB08AQ88IIC06a14A4Z134GG624I8s16f12KCK77CL3AAM2D2S8AF68B8A4I3S4d1028U6CCG20688E3E488K23HGKE35D804EM0C4K938NAI0a16A5CD6AQAE876K6K7K0LDBF25w1W1A3992BG48AE4D4E6W159D3HIIK4S9A267G3EBf17l12W1729K324Q3O5O634c1925X1087e133DE6M0O3I2M5i2LSFG0SD84QDM78J837FTHH7X17b15V4F4f26R8t16RA44h12O735UFI5D5U5SH9F95GH2JO982K989i19OA5A94N0RIECQ3I9c2DC6G278LE0AM6E8U6UGG5Q0Y1H0AGG9IJ40AGM5EVA24O7g12W15W1N05l15PB07O7IFK3k18AI06e1696I3W18a1Ck18C9G6F4E6i1AS0R35D89T9S0O0C326K8Q4i15g1EY14CBB707K5C20CO2IAD4LKY1AU5a10S3Y17Y1Ds1DO5UFO9KACGP0JC5Ad18B36EC4546ML27CA8Q4SCECIQECA3g20c15E57PFHJBA7K76F3FB76L3T69Y1FHF0FNBVPL389X1BF4C6H3H6b1389k1BW10U5G448i1CC6CGQE0CFE8EK4s16W1N3RK9m10r163A48E2FQZ2EP0P7X109448FCCKKG32X1OH8MGQ4S84ADGM0GLLLA77DU7y13I7K5M4L0HAT2n1CBCE4Q0K7S4B6L336g18a10M9W1547Q9O3a12A5FBP73B495BEEG0297D99G538I2A878JEGKFCN2JCb14J6988AF65A88m14c20m14S062e14I5n1D37a1BVA04I4S2I8F4REN284g13Z1AP2G6I5UA22L286K3Y2CC0O6q12E2a26O4p1328S3c14y13J9Y1405s2Ea17C738f1Ey10M2U542V2665CK8Y2IG0I4a29E7R7n17w1025o12K5h1Jo10G8q12Q3I2Q3S5W198BI4CFC3BBd1ACD82O777TDh1BN5x1F37T5b1Fd15NBL3LFN7M2W1Co10O6U4A4K3e1Cj134AG2W1344A9U7Q228MDB9E50DF969G0L6EA08E4H6M4U0M4k10W15k10K5L309q1Bo13a1063S076M5IADE84C0O4G3W1903Q4C9K8S3k1D67J7G3A7Z17S3C959F0l1E27K9MFC6A7P5C3OLM7Y19G6ECEIGC47SDQ5O0C4a16K5w1DI4H286M4M9W12D83CK8d1338I6Y10Q4HCO3U7w10a27g1505x12R7C3O2-1283H9H5A8N22BP07983O2M6MCM6c13i17I737Z1355M3M7O3H9S6Q5KDF0U7q12o16Y12-13O0q1BG7AFBJ43g196LC9800KW1AY12c10E5o10k15UAK76Fe17CDc12I8HMJ2E80AU0q17U766C3g13c12E3Y19i2Be1H600_4.cZ2wFI0C5F9N0D864.xl2-D3BL4E0.nd2-6AIK3K746e12W195JCIGBM5Y1V4B646L4AE94J2FEj1AFK92LHDLTLB5DDF0BDHB2H9S3g1Q078RCBG6C5G8BV25CS82CEA50IEGS4O787G5MD804FAAID4D994588Bf1A86G825DA8K424I3SFE2O9Y16K3y1Z1GLGHE549O9O2I5CHAZ18b13RDf19DLLNVNDJTDPNVB59E790FBJ4L3N6n19b15N2HFDBR2R7F75HX1HFBP2H59P9DD3Fb107A5DL074X1749H7JD35L0b1JDBTLFH96DBC5797b16L5F2N9LJBLLDJBRDJNPb1P0AE4MG0AIG2ID5B65N7DLFBL2B9DDTTPJRFBVDV8J7V8DAT3NO2SAC5I2LB77N6N558HM9ID6D994JMD2HJPDD7FRFX19Z19p17L0X164HA55J755N697BN9X13j1ED5096J3H69G537I078I48D5HJ37CF0H9U9TFDF2H5JD70FN2HBF3PT0H69QJU5AB9L65PHRDHDBD5PJBHE09A9NBBP6ND0I7KP33X16FBn1D7L3ND5Z1AB848E06B2AE6AAB4h1L59L86C88A3E6O2V49794JLB0D8G6V2DMI766M3I68AJ5J9B8N6A42A96T6DEG22CC76DE74GBD9EJCCAE3D808G0962G7J740W186F05IU3I7985EBDH0DA46G3F6EA7G95L676F30D9826SI5Ca144EA3DT8C805N642K7CM6B44AOA4CPC2A8A588G4U648B3ID46AF4BBL29QCe1AC6OBO2M9E2KG24IAC2G8A06GK6K2IEK5M668MDY22GA84K9SCM6Q6A0CAY13MAQ5K2Y14A982C88As15U2g15I5Y132d1Q9GNCFCF4PCH6FAd1KJKHAJW18ERk1DC3GJE5IJUBUNk1HEFW1FGh1O2A823C9C24BG2EKMIEIC6K3A90DFRK843S5CEA2KEE6G5GE8Y182A96AA850M24I4IGCIAMB23C4I5S76CA9G4CNUBCBKCEf1OF0B73BPD59IPJBH3DQ3BD4BIH254J09B9C3AD46DJ84IBAVE3ANE4BA99998D4BK8EB6669CLGDGb1UC47ED279B3R6J8L2D8L8N0RCJCNOj1a1V6B8NHVDD3TAN2HAF4BAd16D8Z1CVIBAZ16VCJKh1INS7GG8B8AC2GB49G0E7CPMTW1Z1OBG62TED46AD7960C8ADGB09GN85E28N4FIB2JM3ANU3CDK2GN6FC97X1G6B5L698d1SNELC74DA54NGF6D856H28A98N2FABEV2JCB4AA9OR3DJD94BOD6HEFARK584I5GBCPG7E57F5BAPA5ALGK3A2693E6I56Z1W1RE780E943GB63ADE2CB6DMDURGD25AR4JCb12760K9Ah1e14G58B2B85MIBFI84K0F2J00BJ87GPI9c1HG3A8I4IDS3K78Ga14i14W12OG0N40C6298A4B4DO9A5KSBc13A26B2PB299G0C83I68HI623ABAB0DI93F476C0BAD7LABKb10L23K77H3RC2E962MQ836PBDLBEC60A996MB3DGJ40CMB9G24LB5BB7FCJ8CGHAMUECB43B9B2C5E48794H7B7B93D29E883GBA44V99F96EIROHCN45MI7RCJGJ6LI9M79Ib1B3B6D008DI5DD8J447SD69N7d1ELED6x1IC658G3D6TBR0N628D7r16n1598N64AP9L4A6Z12782AX1BP2AAX1HC597G07HB7H3N69FP9H0FDB2N558O886F5J6GG6A3Aa1CE3K2J646R0f1D7BL907H7H2G959J3b1L59W1925RFBFV7z1R7Fd1FX1975A7D099T9N3J9P7H02APLD59839B5B4B728G4UKc1C85U3D6ACKAK6G8A308EAMAAY1IEAGFBZ1BD0984AF93JD0NIB5JAZ1B77X10I6DK6CHO74AGNJ6BR7T3VKTAMEM9A2A7E6P4l14A6L47578H836E296G05AKEG23CEEG4U9C2I6CCE5S2IC9IHCI228D4B5D0h1J36D5N8P0P7p16F648N8G0E6n14TAe1AE6M4K376G6G2O6S0DHE5W10i13EAG536V0FEH8A2E74BC5M0G5G206P4N5J6ACF2h10T6HGr1IZ1AN2G48IS3m14I4SE8Eg1O77g14a1C0BA34AF4W1AC5e12W1AUC05Y19N7C5SAK575O5c16e1797C5G095U3M4A3M2O0e17M7i23O7m24K3G9O5C5G0e13W15g1Fw1BO0U936L2C4D488G066S228K9BBe18C8G0e1AC086I4M38449r1Fb15LBF3TFS50CW1846W102BOIo1A69MA46O6J666Y1DMLMDQ5A49868UA2FC3HB65U2G66Ae10i17QBw17U9W15o1594O0g19QF77R0H5DBC5w15o10w14a18IBM3CB86SJD5D2m1RHC4AI5X1Y16CI0a1624OA74L777N3J279L0J6GCY14q18I3AHA5M569C0U2UDk15i16S3S5Q6D424SFK5C634N6F5NII3G474S3A9M2BBU8HV89I0CDd10IB38O24AHK8AO2m1O3A9479J336IA76Q477C694P3H873p1AJC38C8E006D3F66IG6I366J4QCQ4ABK025K9C93HO9GF82A7J3D497K3b1HG2O7K445U3B9J0K9CB5FEBCAAKCAC0e1JAH37L26Nc1NSC8EG88G08A4Q0B4A8N85G48G3U2O7g10A3H7I567U325P9M349P9R0ED800DUH9FH5FBJ7Z1BHED2F8D0QDGFL095T6H8h102BO539p1RR0TAj1E55l14J0G522m17Y1HU3W13E3BFX1RT9X1296D3A9D269B7N3V6X12j1AB46D64m1B57I6i1F2B77P7P2D3G7P5978BP8A755P7C9H7HD3BLR7J0T3769G93HCIU0Y1x1BFE2o1AK0W1BY17Y1HMHa2HQD7BC8E3W12q17GF9JAN0N5DSP05ODC96JG0G90AECC96B6CBAKK9G08989Q4CB4HOU8e1EUGKI4A2M7KLOZ1GLC28SK0CG42AHG84D488P3IG0AA4J89E4AS8I0i1BI0S904a1Ai1H59A2A3ABE097IDS5G087Q409DF4Fd15W138B5FC07L94H9E3M8M0C56HK02H68c1ECAGB7AIC8I0AA48EA4C9F7I22D82CD95G32BI98BN9A3M4HHK289G53BL7O377E3C90DT0J4UBB5M5B5E359I764K73787HJG8I2C5DDKCA38DG5I607M9D7J3LDB0P9D0FB9FKAM6QEM456W15AHF569KCG0E7CH594FL5I36FD9f1LV0T7l1X1LBn13H596X12N3L2j10H0b15F0J9HRT5b1HHJD9Z16UB7BNJBBNFR5X1HD5JJB3F947VFk1IGMo1QQ4UCa1UOKUES8s1ES2Q3ODB3A75Db1HT8L7S9A7K6C59HHBI337ERQ577UBO087MA27G08B75G3x1JX19D279B6F925NLL905H07AB03E48IGUEM807e18V2X10OID3D7f1J92F7H3B45JR599H45BH85FVF74NLFLABJBC5AJ83C427T736J9BC5HV5R0TDRH07C5BPPVTK4HEPNZ1HH4EAE903GD03AA0D6645EGCNB5T2HP867E5C9594FF3A73BG00J4BZ1BS0C30BHDH6H3I9DBI3HBH0PH9FJ3J9HLVPJ9JJ939R733DAj1EVGNFA4FMn1452N5R9NH9F006BMF67I940EB3FSAC943B968Q0GRMHKF6F9b1938HATAV3847479L39G7FV2H3D9RA7B85I43785862BF989K97992NG707F98F7H6VMFDH2L8X1077T528B34FFHPDX12ABRF59D3699F3F4JCN3FDP7P5j10F5F8f1Mf1QV6LCD8DO3G9ADE0QAQ086S48BA0C69CSI2G860Q6IMCa14U8a1746E93LFHBH09BBC3BF62Fh19A0EBH8F7L3d1HH9FC708E9Q6S7M2M8C5M4G9C0KP46C58B794J9F7T2b15A772L77899F8H8JQX1A3874HI5I7K4C8G4MGi19G7UPOR7MOI6AK83CAY1OKG52BEOU3OGG86CI8I34D79N95BER3DJREJ2DG4882EFM7M46m1G886548H05ACC698LG0G3ID4F6DC3Y16U2GHS9C2QEE4J4W10W14W10L9L0893DA68H88E964CBC589BB9LF0C9K8I2E5W1JGFCH5Z18EG3IJC7.km6pI2DC84NF79A5M28.en6bKIFH5BQ.to2YNK327FBp103E46._b5sc2904AC9.hs6ol2O3G4I9M7U377L0D976h1EN5H628.tl6mh2G56HL5h18D8O0G8.b_5ee2I2AB97L287N5F77BD3A8J60BB69C68K4AD5IG3C226.ji6ua26BB5J3N99058ECS6.bb5ac237L6AGEB.vZ5ib29DB8DB5A880AG4CD.tc5ed2G5BJH05ED8.Zc5qa2A059HA9G.Xt5oh2C3L756.tu5ug234OI85.xd6-a2HB48A6._t6oh2K7H2H664.te5sd2CP0LFA66L66AD8DB0CIA.je5se2I0EF37DG07CD0BND564C767I.tf5we26BA4E32NN69B9298JCAA._c5kc2E349E5OLF4KH0H75REDC2AB0H8I456F5.nd5Yd26B5JB30C7I.n-5-e2I377J0B7P4MC._n6sY2NDN9GGC228K0.fm6iZ2E2DBA0J9V9D0QA6G._u6cX2M3J3N2.jw6YX2P3e1874C42B.vy6wW265L7AG.Wu6eY2Q7L5J8.nY6uND20E7EAA3CQDGLLB.na6mQK375J2.rZ6cQK757F3.fb6wQ67J07CC4.dd6kRJ486A0.rw2ep1O2r1HT574KA.jk1pZ2G3E7MLD5HEf1E46.pf2ZW2I537I46DZ1B27N467F7B64AK838.jh2hW2a1465RLF357F3B6SCF2E2DC.h3mW2R9B0NAL4D5FA64S8GE5EP5OGc18AE768CD3HC4KL7N3D457B6IQ982EH748B5279J906QGSJ9L6OMB686746AI0B628E03AE0Y267FX1F67D9U4C3g12A99BBHFDP7M5TBC5I4I7KFEX1QBMH55CHH4IB8DDBA5A6K0O94D9FBBN569D345S307n1JH2P3P657N007L0J4H39F93F6P5JDF882UM48C8g10SM.r1sh2A57JJCC296.x3wf287L228.f7kc2H34EE7.t7-b22D937A.v7-e2FB65NB46942AUA.t7yd209K3D956B0JAK8.X9ya2U6C3IH95C30HH992758H4R7HB965p1755l1HL5N0A8L5E8F3D4ICJ0A6G376A6Y16j17GA8CE4L2F6D006G296C6D32A96U2U334ICP2E86AS2C6C5.fi2sCb15G80G72U679.ox4nBIACCO6W12E6E5HDLBf1FF9PRP9923E4EEA.in1t72BD63C4A.wn1b60F950G.et4eS7RBGB8DO4KKY1GMMAEF5H9HBf1.yNge2D74DVL68962CGCE2.sKic27AEECI23DL.Wa3eCA0IJQb14F8D8L0H9JB9RBL076BS7m140Ag12K.-3un1C39F95HAD2IAE4.lKmZ13BB7BEW18.vHcZ1AO475F.fJcZ10DD35846.-z4mf10AM237.cb6hA2FBED38C.sd6pB89G2C96Bd12BA.yd6tAd1KLKC3EDE7GD.ya6d9H2RO24MD49.-e6jAAD39876RJIBW1.ag6XDG3AFB0NABE.lt6xG6FF0BC.hs6pHJ276I3.gi3uz2I375N0.gx1Yb3e13A7j14D7P3N594D0V2A2Y24.y-1cb3K3a19V7j13B5T349H295V0E4f10F4e18U2S36C.sq2g_2x1Bp2DP3z2FTBH5A3b1DF479N04997T749N0A7PDL3b12N4T558J8a18SIU4L6C6O6L294A4K5CAU0ICY18k16A4Q3AAO0k13y16u1886W18S2c13E72BVB.ab2qx2k15B75BH3FD6B9BUPY1HS9J7b14C5Z14j10n1688M4Z1A26J3L2P3FC6AQ4G8ACF4A6M07866U2S4.su3ib387i1705R375A975f35T7Z28R6E6S2QAR0I8e26C4Q2.Yw3ca3E7FBG683E8S3U9B75FR0U967L5h13Z12V6f10B4V0PCl14E6Y1844Q6u10.qW4YZ3LHM8S4U7A7K36DJ7l15b33j19X12SCCEO408C8Q6G528K3.Yl5w-2E387E24CI6c1BU5K2-1BLB65b19Z12HA08A4J2J329IDM9T7J8d27R4BBB3f16H8L49AC03GI096S8S4.mt5c-2Q4e1307Y23I5A279h19z14J4L2f18CEC3.ko5Wa2AB5FEP2P7L6L67El1AH8PELJGH4R5Nl10DIN8HC34H7D7KT697DRBM8S5IAG3CDICW10Q5C6K5IHC3K6C2K0CC6G36IFG.WX7uu250B5Z157AA8e1A420N.XX7kv2a12U3W1DB9b27L40M.aY2cv2C975L836.wf6as2D83EG87D.kw5w_2V0C4S2.ki5iv2B5P484K0.qc4sX395j14i12.su3i_2B9f1444.iu3gW3J3P0q18.gz2Yx2J604U3.mt2ap2F278O3.o-1Ya3L4E4G5.eW2-Z3d13F4Y14.qg2-Z3F3H6O2E5.ef2gb3ABb10V8Y14.w-1ms2PFf15927A4CI6G0a1B.cl2ya3Z14O6e1286Y10C9b19.ke2aa3N2DEu13U5Z13.sj2Yb33BF0T9V4R3D2ACS0q14.ki2cb3j12M4Y10.yY2ea3R3R4Q6K0K7.id2ka30Bv10EA.ee2-b3Q5P565N5R4D5X12B4S0c1A.ia2ib3U5S2-1Bb17j10P4J0P2.ol2Wc3V0X14S0a10.ye2ac3F086i1045.yp3qZ3N0f18C6S0Y2795.ko3kb3F5n1224w10.em5my2L5D458U2A5.un5iy2I5SB6DD3X24d16P5F4S2SE.-f5e-2L0AIIB.eg5iy250TCA0O9.ki5ya2A3NH9893EG.mp6Wt2Z12N8M6g15.oi6ef24GW182DD3.gm6oa207F6BCD6M037.yY6y-1R938K48C82.ax5Yv1B38AQEA0.uv5qu1F5F9B0JJD7AEUKG2C8.us5qt1E3J9LHKQ.uj4Wz2PDP2T8G088.g_2oZ3s17d10L4.Ya3Yb3d1346o10.gu2ix2V0AEW12Q927.YX3iw2V002SCS523.iZ3yw2P2B6K8G9.sc3e-277L4G6.oh2kt209Z1054N2LEM8QB.nLYf1K575D2.ZW1gl1I035L0.it4eNUDC8657VELFd1NB0D9FCN3B4FE9GEE3GL2CMBD7AH07E35L760AB3F67GNI70ARRMB6PDFA953GCC26FA0H739E729e1764ECDA65E4G3SAY1.qo4oA2AMM60c1i1862EAK2H6HF97DH737DLD779.av4mEQ33FFFNB973G6W17A.-v4gBPI782AG63G8GA4C9Hd10B6F.sx4cEG0493F892FB42DB40M7A935Q.oy4sFCF3P8JJ0FG0AJE7G.ys4yGK3CD2L7F75DA9KFM.mz4qB804J79874D0F472JHH0N5IDOHN8F2J9F703G99Z1G565I8MBAJ65HDCB736D3FT908Y18AM4AEC8GB5HI8AEC34GC528C35Q44.cw4wB2KCKEW10R5DB7.as4cF87D05C.ux4eCB7H378EEI5.qu4Y8D6A6A5.iu4-G855B76.qu4kF5B3C8A.qw4iFEF09LIHB4Q.kx4YHD08I6B.c_5_5359E5KHKB2FCVI06QHSJW1T6B.yz5j584C70H79B36FD9F0BFX1HX1078F3VG38Q2A3S44G2H85Q6GIC23S.cm5f3A3e1JS9O7KFM3MLA3GH0PQ9QDE3GF0HT07BAJMLG94J876FQ03FC9I39769UB9389F7D2BAt16R6FGHA3EB2Ra1D6V676F4B9F496AJH329L5H2G9CF37THH8j1374h1e1N594B754AMFEC2JAA4HK7G44F60AD8REL4PAX14JA3AJ0D6DIHTD39G465AHEH6C4I5KEG5C60CH5N3R0DA3IR6D08A2CM6EAI4Y1HK0CP7F2LCR8C2H628JI0UU6EI2C836SEY1Dk1NW15.yy5nC823BD47G.wt5l2E399R04A.Yy5h3D098C2.cy5tBA34BJ2.w-5dB606BB2.-Y6j8B7F67GHE3KE7ENEB.if2eP36AE29.gTmu2H9T5F6c12.WW1-u2M7N3D4.mTcu237H596O6.gHgr237N5CA.WJcs28799T226A0A8.YOot2E5J7F9L328E6KE.yLWt2K53DJ0F79428.sJsr2OE6BPBN0T9H0E8K2C66A38GA85D96B.dBou202OAE207.se1aa3h10i2663.WReY3I0AFS0I5F7O5M0Q7V5D7h19F0CAb2574C2ICJ4RE96.aQga3Q0U96EM4C599O0O6C3o17e10EBn1DF9b13X17h1236d10h10l18W12C4h20T8O4d14a12M58296G378U3.WLyZ362Q3E9DDO8M759G5g10O5B3a1BD3t15TD39N39NH0TJ7B27F3l1CH8X16F824Q086q14Y1094X13J0f15L0D458m2832k12F6E6Z17N35EH7J20985N7d10L6H8L446D6S5FA84L2H7JE3A62Y10O504I0c1247V0L7W1225M74AM8I5OJQBLSCCG0.YEeY3M7C9f18JC56G3.ga1qY3A3X12P3K4.iu6rp1QCM09L8BVVFLD57B2BA309D2N5VB9F5LJT47H5TPP5T29AF076F3P26AB57AI2986AE098q1e1I4g1Om1S8CAOE6686KKI4BA5.co6pw149V9CE08.ou6th1O5I9CN92GN5NO749625QIJ6RSDO5QIM77B7PB75N56H0JB6DBLJLHNTH78B3B6KS4CBEJ696H67EO8864MAIFSE076F0BI850ELA29Z1e148LMA5.fy6ts19529B348F4C4.lj4ga1JE06GB.fi4ea15B942C64.Ye2rPF2EI69.Yf4o2EFE0UD6U0C830AC8e18C6GMKK4EA0ME8340G87C8883EOEEAK2HEE6BEB3LG449E567O93DL7H237GHP9B47973EHR3AD37A7IVBBCFMHEDJ9F2DA2B95BL3N6JF9d1Z1406T900F9549DJp1N325S55F8D7BA93DC5BF9D4LB0KJ4H5H6B59g1742I9GNA44984KDC3I8SCG.-z1pFGPAf12TARDN965EB52N675N9B5D2D7TDVJt1Bb1Hh1Hx1Fd1JFP5RDH0D8J6D89I783O287I787K0EASEA2AEI6K2I9G0C9I3a1GS4KG2C8G348Q468GA692CEI4D8E0CAG586685MI4G5GGE.-i5el158AC2B.up5at1S7C0MGBPAJK4F9Z1BJ0PFFPVAREJ3H9D89099Y1NL0BDB5784CDK4A84GC5Aa154IAE6S9I2AC4UTOH.Wa5Wg1G24779E34HBBDT5LD229HB4A7I5B2BH44C560EA88CBKB02BJD48BK24SC68I0.-d5wg1C04JF99FB8D2F7DLF5760G56D5ME6C8467I24AE4.om5sp1823D2LED8L5TB59PF37H4L5JDL3JCFJ95DJD3GAAB49B0BH6FR722A96HLR2L3A6H23ADFEB35L7JRJ0BE5GC836D0D4N3B7X1BL3B4755HH8L5F24GE0KEg1UK3W14e1869E3GA5ASU0I68I4FF2DE568W1AGE8CKC8I8CAK0ED6AG5CGA4GA32DG04EH56E.gW5gX1H93D734EKI.pW3YNE3MB6BD3F4FB76H2DCB04AE2.mJul1FH7F8J9DP4FCB0f1I90BACG67A6M9W12E4.YCap16F7D275V59J47FB2BA0C6E722GBE0AE3SGEB.ec2qX1B9N532Y1E.yv3w1IJ3F93PY1.-x3f2D6BI4A62GV.wn4vABFL6823CEAE9.gm4dAABF979FEB25CK364.oa4Z2CX1I59F27R89QR6IKC2.Ww4t5793J83HH946E4O46.gv4p6F34A3CE62F.id4q4905E8689.ed4v399H02QI38B.ef5RK3KHD5B4.if5X2S3S7J5d1A.mZ50K727F3HA49J424.oW5o2705AGC0H.cW5Z2P574AC.oz4f2C0H5L326.cy4b2E5b190C.aa5XA966GGE2F.m-4p9FDF2D56EA3G6.sx4dAO337R5.uZ5r1927CI0.qu3o6E2O3IFEL2DKFE7OHSd1ID3C80INC5EF4B89G589BBMAC96BFB0FAFQ76VED9D47C8M7IP9L4D5B2Z15T95BAB9JA3HNK9Cd1QFCHMNIDG96BI08FQ9IJMBGJAFk1BGZ1I5K96JOL8d1c1DM2AG2KD.mv4vAT7J7B4F7L6J093564AE6E2a1FI6C9OE63.Ws4vBCBA3CFHBD4NIL278A4.wp4jAE045C26DR95899l1BB42IC8G5ABI4JA38E2.ay4e1JNT7L276p13H2J3N2BB9J4JGH6DG3IMI5E8O0A8A50FF6B5DHX1LF5KHAH874D7HQL0BT7DFD4564KD8HE6E0IH4D9598R5H2R5H6JL0B5DC8e10E9OH5763QCA8M0M8K88677UEW1ACC7CIK389Y13I7G4M5I6SSA9.cc4n7C9Q3GNc27CK8089G0MBI3AF0BI7W12GB3L8Fb1AJ8N5P4P0b16VCN6N2D7N4PAZ142CN8T0A2CE2E88W1988.s_4Y160AC2AK60JH937GBADJ8J2574NAL92FI0M782E9GAOGE7F470FFF.cY5p3A7G067CH3DX1G74F035T6F5D89D0CCEo12.o-4z3GD0BN7L87IK4.ke5b70J5990DC622CAA.ce5Z89FD22M.cj5hAB7P006COC8I2AD9F.a_3q25H9826.aW4w105H636.wW4UP64AID.uY4m12B757E.qY4F45B958.gk4z8H5T24Ak1247.k_4D2DC9J07I.iW5p4D506E4.-Y5b22B75L8.oz3X4B82889.ou3-2RC0AOH.Ww4l12BC2DB5CBD0G.in4x4995E4E64.sv4rD56KC29.ix4lAB958C6.-w4hAHDD0ME.yp3kE7C6K6e1880D7D4H.lJwo2S6BBG779I045S9978DNFB23BN9L3N7PBl17D9N5_16h1G95n103A85I2GED508H656b12N554k16c12N8O8h16f19N4I456K3C2N4E2B6E6G9M2L6I2P484I0g1H47792BA98C84C54KE0GB8CO2SD9CG0E9GAC3E23AM2.tv2oMD8Z15L4F377PGA8Q7W13IAJE4GF6F248G4S9G3A8O0W1B808FI2DBa19EDFHB8X12J9D376H5FPB4.uPWm16FB23A.aPgn190BC82.eTsm125Q98JA339D67CD0LGH2I8.WX1cn18DJ0D6C6.wVWo159D206.wY1-i178MC7H.wTki1I9G4W17A209G247x1556X16B0568A.aHWa2F77C86.yBmr12RFVH844DA467A68I8632C.ub2tQJ43EE08B.ti2gK702ACB.Xj2WK720C85.ej6hPA3UJILQHQJ0995NC56Z1GDAX1W1.ms2jz1E64DQ8A7B9H257K595d167792285GCG.WPkh2A597H6.WX7dKHH39GA0BN39499D59848U886.y-6tLCD2JL7D0N63AEGO6.eSef2S5NBN5D43AG0.qSof2F776F4M6C5.-As485BJ92.Zo32IX159J358C89C5C.lb1ke3w15w13i15B5z43j2335M0i14m10g13k10i24QBU5m10W1585d19v15d7799k24i33M5C9Q2MAM2m10855FJBt1H83a16m1AUAU447S0e1582a1CW14g23o15g19h1Bf19h15A5B5h15V0J5W15b1Bn13v14TB09U3435FA049R5F9N3N785JLFB67UAs1907R6N5IBc17S4A50D75_16b13R9V4B5S767E7K2W1569IB6F79D3H6D0H7V7P4I7W1487BBI48AG0IHC559b1005b15X168AP909E7S0c157Fh13R9X14V8H8N7V8QDp1Bn18Q777X10W13s1862Q2S0g1DW190LB30Bd2GD8DEn2FA3u1AA34HA5-1HE367G0NB4B48M24R6DJ5J03GBHR0P8DGD6t1Ej1455g13C30Bd1BX22C57Bb19K2M5o14A5h1B67E8Q0Y16W13i17s1077R545X1345N325t1J77X19h2Bb17P0F5L247H3H4d1C697389f1FFD59LHD5B9N9R88DVD7659H2F9F3B48CKEZ12G7JH07J3_17O7RDZ126BC2IHPDX14M9I22HB9B33BD9J085HBb10W177H8DL7C0FR3DFBZ14O78H95R4C9J0F6d1826K844R9R658CGVBB7d129796I6R058H47AB25CM8F0H52AV80AKEPBFATO5Eg1824P7N354IEa16EB5AH2JIAHT9LH980C7ID8c1EVBH6J04GD2s1IA8j1JT53AAAE8K2b12J84Ak1EU5S0A6X13P4R5H7F36CIE-17GCB297N3P4P0ECU4S7I2E8J36GS074N3GME27682X12D3Z12L8p16LAE6s13G3Y1BY13P82AL6U0H4R0L4J054E8W14T2L5D24838LEGLL929V5R4B4CMIAV70AK2C628D6B3H6G678D3F66EJCZ13M22AG4P696V8X1EE4B8P2h1An18x12R4L7F4P7N0H4T5L0G7z12n1C34m1Ah10R686V9TAC6m12Q3G6I2m13M34AH6X17L3P4V7R4N6I6b13h16V848C6U4U2c16c1234a26u12M8CACGO4F2p17p1478OAc16k1CO2I3G598A4-13EA7CG6c14O3Y19c17Q702f18v1EM4q26g10W14U3GB0FM62IA0g2Hs10l1ED8c10m13y1BU3q1BM3825AGAF8d18K2W33U3I4b44v13F4E4U3U6w14c10c17c1Au17Q9C8N294a16k1042k20W10Y12y20._X2kt2S76995z1BN8K094R2H428M2J428E2c15.v_1-s2B05C62K3.va2Wx2LBT684.pv2sW3Z12G2Q3.Zu1qc3j2AN824Y12e15Q9.xVqu22BZ19F4r1572E808S3Q2M6.hNgc3H0N6C4.XMwZ3J7f1228e14M0.vNkX3707GE22D.fNY_253HI2AC3.nMe-249G357h10B22A.xv1Wi277H6O6.sFub2FF87D53H939IF0DKC28883492AE6G3.gDmb26D07F5J47E.cEqa2G505D3H408.yIua2H428G7.ye1-h1AAK3O4K8PF2Bh1JL678.hc3-SQ5M2C7C0E9IFM3g1N62Y1Ng1D3BS5IBE559H3J7J0P4_176AE83EV2LE7I74J3f1CB8J0Z16D8E27AZ10RLN359J706H3O63ECAW1CO4M6.dd3-QD5BE46C3.gs1zE960C62.qg4WP4F95BH5Hd1NX1E3C2KOG06i16C4.xr2pa2J3H296F5J0d18H3A6a1607G0JA5ECA6FB0KHG4KB86d1C7EW1A76P3F826A4B8G3KCE7E263CB7FE36BSLg1LK5M379L0R7J6p14.zp2_a277D4L0B882Y13.dy2ds1F0B66C2S4GK54NF7EFD9.bz2lz13Z1907C6C975DL2AC76E456A66AA3.j-2_y1766A3C62AH09.Xz2bY2c1BC9J298J0.dz2vy1F3DK08E4.bx2zY2G5C9FBH088N508N8G6.nz2pW207A97D72BI.bt2ra2W15I279C5AHN8B038H45DDAD24A.fv2pZ2G37BD4L3BA86.dy2nt1B5AP5BB2BGBA48G28A.fx2Xu1F358ACI9.dz2bW235J0B96CG4.xz2z-1H36EI5.vu2pa285G20BN4B6.xb5sZ2C36DF5E02EK4Fb1L3B4C2H69C0E.ta5mY24DB3I775GJh1U44H6.X_4g_1K7m19Y1Z1QB85CL87D5j1AH6ACP5H684PAD38ANC937AP03CG328P5DAI4.ff4gY3I737t13H4D5T2f1304c16K0Q6Q2.Zg4qX3W1057j15U757L5p15H0X183Em28.lm4sW335T7I7H5C5B7X137BF3L88EL379F367L9F89B63F9L0FCB7J0J2L598D0MAU2OAi2Oi14S5O4F284Q3.jd4Y_2I045B7O4C3878476I4W1549FNB5h17R2N3L4R7h15H7X17p15R2V8A4q1Ag10UAn15F2F5V396I8N279F229R594J7V8f1254I6g12e18d15d1026k26t10D224G6o13Z1488O2W13GBQ2I3Y1B95M3IBk2368Z16E6B8P6c1GK2G33DG9.bl4uw2e14CCI0S5W1957N9A3G645E8O4JEQ0a1BGBKVC5OAHANc1C456c1764k1DG96HKNEB0B79OHY1B26g1FE345G0850FB0D677P6F707V6C93DQCI56Hh19N0b1695N248p1478B2X1Jb13P9f15t15h23JE5EP2r12d16NG3AO4k24k23e12J6Z2Aj15l10F0p12X1CI8-18K252Q0B4r27L2I8j125CUAD8E8a1AS6i2CK52H.tr4qy2M427O8O0U5a2N27h19Z3NJFX17BN77Z15D2H9T7N4PKr1AN2IGG82AE4B6ICC6C8J8JGo14Y10Y14I0U9e15.zs2ud3i10C3a20J7X27g10Y28I3G4G5Y1023K975U2e13A7d1BX3DR0B5j13D5f29G3c3Ac10T9z2JZ17VDF3b16GBf27I3S265P537h13f16T2L3m158557t25v14W17e17O239T0R2z13n12S7g12O0I5S3Q5J9x13k17F7D9Z13r105JP7n13R0j18E7V385U2Y15a1069G3K4CBD9n1Bn15D068D4R0V8CBZ20DA3Fb13d16F6B9R273b105E3Ff142Ei1A-14B4T8D8O6K2Y17MDY15g12W1E88VFF3T0F3J208B8c1AD24C9BH7X13CAf19R228SE-16s13Q5W16b22H6c13P8b1Ed14F69AC8e33q1FM9W15c12b12l2OG4-12c14G4o16-14b2056E4u1Ch15X19N3B9P7Z15t15N2S6n13T7n10d10F4E6e18i2422b35_1HF0n16F4Y14e10a12-1Ab13V7R0_23F4U4J2U8q12b10f27B2S6X12R5H4K6S4i10Y16a12Q7E4i15A4r16a2Aq15O9Q3D6q2Bi17T8h2AJ6U2H6K0W13H6M0M3s10j14D4c12Q3c10m1BG5I2t1C94s12s13k1BO3X18Q8W10O5M4a10.jt3eX3i23I5F7b30B444._q3wz20Fl13P6N2V8ICK8O2O0SB.Xz3ky2Y19-16G389P5E7N5RDc10GB35O249F9857769f19P0B4ADJ7L2PGZ1GR6J0B8J4D8EAI0MDY104AC3FCK3D6R3N664C248a10.bg3on2C8KBS587M7O7A94D95g12MFVDb18J23AP206N57BN9FDD5N3DMv15CCQA5G6I4G6CG8ID75.bw3o_26B3FD5K52BD4B5ABH247P3Z12B3P098C2P4k1CD2r15B0j15B4Y1CS7PEC4P4C6K3C7g1DC0H6M2Z14G2b18K4U0K7A056C4.hX4aZ3M3A72984S4Q965I0Y19B747O90BX13R4JCX12V074_15J4B6A4e1564H2Q4R046B4R95AR06Aa22.zo3kb3QDM725W15S03BE5Q3H636M2I507B5S387DDQ2I385E4OBB7X15b19P9B0BA7D47P46999D0d1G03MHR6L0C5B3r14X1604Y12v12H6K2V2B6Y16O264m12b10N4l1704J0T5R446k1444b15T2P87Ac15k1026X13B4T2A4M3P806a10E7c10R494T4A6u14K034X1204Y10c13.zr3aW3K0O7FDM6S0K4Q3G357-1755b13d1435g15g1DJ9U526C2E7I485C4I5Y1554g16G0Q6S3i14e1565S007Q30BT7O3E5V579d13N3l127AJ487B9Z13P433Z13X1243d20748892D7f17T2P6F5J6LOGA78b1KN5j12L3X1A42d18K2F6a14.fu3cY3Q3Q7J5G775j2956N6S2Z14J8847AO0e15.lq3sy2c19M4M3U7PDRLLDD3d14Z13I58BD799l103IDC5a1A2O5DEO4.xv3Yt280c1DOPTDh14X1834N0P20AM0I858G35AI4.ji2kv1A09BE2A8D0IEI709NDb159GQY1I82BBP.hb2kW277J3ADb1f15JMK47O2LD83B9a123DW1E09K4E727PFI5FDK4K65BJ925DDA7CEI4DJ29CC69Jb1L20IJF54CK7E94FLD2JLL338E4CCE4L457H20AF7V5v16V7BC46a1KX10I4CKC04696868378Qe1MOSAE5.fi3uu2c16M0A78K36N2RCOAc19LAA4V0DA26E6e15l1832IAO4O328i16S0M5AFM907E9f1JQ6FBA579UC28G3E2C709G7B86Ac1780V63AW16Q3S7K0G3ABNFS8Q339P5837DIAO443LDK8KD5AG6o19G7BBF0X1BE0C6W10G46559Z1BE39FIII6O4W15Q765L9J0VB60Q6K0B9A3QEA0KB6DX10p1BU4I5S3Q757T0J4R3Y177BH2N5K0C9s15F587Q49JI835K039OC3BE2KB6BT0E5K0A6M79BJ9U6M3I4QFB5F693I747D3T407M9P089B9L0D84B3L97D6J24ADDNEDEM8GCN9X1576N6DAL309N86BK9F7D2PCD3M537G939E4I9B5SHI5A2SBB5G5B989I0CF702J70BCD88H35EDJ03Df1I93X1ATI8FX1EH3UNK3QHE5EDC53D93n1Cd14T6JET0f1CTGK2B8L038B578X1G88R0P278B3ABH5R235d17j14FA2E84M60AY15Q562M042Q264S09ATGk1MA2ACO8FGVSF3DCJ0LGN3d1B902CO2C476P65AB7H468P07GN0VEDBG36BL7f28N0UB05R8P5f16T3X26F3L4FAL0V7L8J2FABCc10Q5Q2R8p14V87IE89AKG4AMEe1Cc16W10Y1365VBH9NH05ED3FCFg1HH5N5.fj2iz1H0Z16L6FAN8C4q1Bg1H.vl2Yw144M7e1465N909F07AB5F456F2D8GG5B.nc3sk25Db1JT39EMG.lZ3Wk2A709FHB0F80CGA.p-2ir2K30TB9H3b13D0DI26KGG2.lZ3Yy2o10i17a1H89D5x14J0n17J4BGP60EG0._a3-X2B0h1C86S0GD.tY3gc29F3C9BF7ACHB54KG278GC9.hm3oW3H3b1808C2S3I7.tY4kW3R2Z1MI0g1H.nx3Wa33BR6L074E6Q3.rZ4ax2VC74T8C8i12G0I72B99.x_3W_283N7T3A6T036J056o14K049.XY4u_2C0Q7H5X10FAG2._p4m-2J5P4UCa1847.hk4cX3V0J8S6O9.xY5kZ275B6A4.hY5kY2RG24K9.tW5cY22J993I75BC4EG9.hr2gh254AAA9._t2ck2H2HCS7.Zn2si2N834Q0.xY3--2L572SA.Xy2uq2d1278C2c17.jX3gl2E7H9NE.ds3s-2F8E2A9.Xv3cx2D2A8A7.xw3gy2T3J4K4m1435.rz2kr2L846C3.z_2el2R884K9.hZ3et257L027X18O4A3.pX3at243b17A6.XZ3Ys292KAC8E3PH.fW3ks2H488M5.ri3qt2C075N4.re3eo2I553V4DGSB.fi3sq2B25CA8A32D.xf3Wo2H65A80EF.p-3u_2F0Q6S0.b_3aX3T234W12Q7.bm3q_2J0FCM2A5.bu3i-2X1554Q6._j4-_2n1044U2.bY4wz2X14A8C4M567.fz3Ws2H008A0.jt3-s209B038.h_3ur2H2A8C7.Z-1BM4K5857LDH5B9459B4DDT0BM68922E4GG6.d-1A5BL248.xW2x1CW1C4457F.mn3qRD38C9K638D.ZX3gU450H90BI.pW3iW176642EFGKF.hx2mQ59L336C4.dX3yU0BD7HECE84.bY3kX1M0TB74.Wp5_E5FCF8X13D8P85M86BQJ3N8N0FIRAP7LEH3D8BK767A089CBSDCF95KLAL6RGD4GIH286B4Z1QNG9AHC98HAB0BAB3F2T39Kh10PBJ5P9R0F5NHP5HRJLT3JDBBb170FR9Z13Z1J9p15F5LBNJN3673DBC937AH466B6FB368A98LBA3NBNFD2RCb18B5JAF2Z1W1384GDMPKG674TDD28C4MHO9D9TX154EG04C0I6CCA5G649K09FH9JX1HNP4DF0HE80BSDA5CL89G68TEF0JAN3LCN8F5R0n15b1FV9L3b10l1PH399DJ9BJ7H4R556R0f15N0HHN7VLN5j14L8BAVC0U87C48E5M442QRs15E3UDO5CHI5UFKFI2C8J634ABA9G646B0B828F440INY1BM4OAI2K5AAS642RA68GA8OAMISGS3W1EM4EAK3O6SAC6CGEOKI545QCEA6AE8HGR2K870CDEAC49C4C36A9E2AC8C79C84C37GG8C5448KE7EGUJMN7P8458EAM5890AGD0C807CD6CG6IGA5EAA8208A508IC6BW1465AA0G76F0FAI2IDC28BS7E7K0I9OC5BA06B630CC8GHHJ297B74F72L5FLP6BQH47G74980SFMJU9AJW1FI4E84GAE8O2I8M7O4C7E8M3CC69IAI8Q0CCAAD6D0L.i_5dW1582E8C47.ik5tKF96CC2.yg5fH8LN44E.YZ5rE65J00C86.eZ5dEG0A6CB57LFJE7G.Wi5ti1I037F097T09646S6.gr5Xp1A2KBK7S6I066E2E70j154DP4P93BE955B75BDD4L336LIBG3CAB26PSBQ2E.-p5bo1584C632D.Wv5tn1CB9BFG",MAP_BORDERS="oVfMDAT2Z17j1c1747Q0s3k20384G3U4A5ME92Dc142FSDM3E24C60EPW1DQZ1M4A70o1B35BH4NM7C8S460W1BQKK2Ae2AEHA0OJK5IB49834HA94FHD6B7H0N6HH73NDHEH80d3X1H96R.mr1kKEE3A4G86K9A4e12A7a13G0CDI66EMSg1Im3GUb2ER.oY4WDG68836U4G908DC0E64G30AM688A36C5K6GBS6M0C6ADC7C88RG983CX1W1BGFC28J6X1M6EK5GGFEB4A8NCHBN8BE4IB35AJKCEMDCC6768CB68C3I82AG8OJS0A5BH4HE5EDI267.Xh2sA6B9BJB9D2DE359D9J30L9DOT69HJD3B9P9B2D73F93FCT2B8N4OR0H6H0BQ709RD3DRFF7JH7CPBPIDm1RKMKFI9Q0UGW158b15R2F5RY1N6F5b10DEB62a1BA7IB6D0EM6SGO84CIQ8.Wv2yn1900AA537.ve2pe10M8C34AQ3AAGG5E8QN890BI8CDQDGFI96FKFJH0J87.vY5wa2FD.fm5Yt20tBI544K5A6O05BK925g1N6FQA80CIY18G94DK969K9-1z155C339A32980Y1BEBC049.nv4ez1oY100EC32D8BM5E5S2K747A2QDQ645Q045U0Y1Ck2V-1REJE48JG06579g1JGf2BL7HLF5DIDA0k1Kg16m1I64BMI8i20EGo1Y1K4W406CI38CGE2EAIUUGBO6IB0v1E50DE7.lv3kW195J8L2X1EFO3KB8NOFSb1UT2L97JF9Z1GHC9IDKLEd1Ud220Jp30v4k168Z37.v7qZ2J3HEDDL4B8E8MK.mc2eVFB38953PA9N529DT0F55d3Ef1m106.ac2oW12F63.uh1cv1DAh1835.ab1ou1L6J7N8C206IG0G84S9C2963CF40CH82C5AF4D0b1GD7H2B7D379T5N9DAH3X14B4B776PCGQA37MGEQKA06IJI38E4GAa14S3m1747s1365G689W14GB0EIIU2M088G3A4O0QND56JW13A74LC984SBW18CDE986QBA2QDA22FHBC7FB834D9HZ10PD5J.ap2sk1H2F69DJ0D5DX1RFV93FF9H5FCH0D65c134V0HGH6BCL8F3F6V878V299R2L9FHN7D0.qX2eq1EAG6Y16W1JEJC9I2.yp1yp1c13E4QJAH796FC7C2IF23949FH0AN2J63BJE70D8D72D97CR3V4HB58V9X10TBR7P0N8VBH0H65F49B5BDB2.oW1-o1C80CA608D4CAS6A9I2.iEmf10X1RDVR6H3BDHH7Je2TKBMF6BO0AUQ6I7Q4K76GI.m1q7JEBG6K78480G46FI642MD22A4OJE0IM5G07POH2R8D2p23D8H95.gy4zB3C64B6.ox4nB7BB4.ix3uC2IIIGS9U985E2O9EHCDI3GE82Q86DM3ARS7O78A43E4K8CA3Q24CK636I487A28B7FABC4A34NBP2F9J85g1SMDE6AE80M9GLEH3RCLE78D5F2H3HD975B8f1592H3D9FNB38b1A90F8H.q_3w7BHD2JB542KB8P859.kc1fAJe19CHC9O4CBS2MC0IECKEE0AF64IC23W1DK.ig1f1x30F370BDL33G6i1AG0CA6UUCE38J84G584ICCE5C4EB86Q8K7KI6HC90JCF6D2Z17HD9FJ9J3l140o4p23H89u1h1.oo1ZDJFTDL7D7D4D039L9L6F7D2H877T0FM2E7ULI37N2L8.su2go1L9L6RB0JC4e1367S8EDA287G8O0G2398B574BA3A4I78V378997B6H0L73692P9B9D3ND927G4W1B33GF6D5HJ2BV55F75DAD5PDD8.-q1ik1NLH57J4H7F0N9DD5l2f1l2h1J4NE483KAGKE7GJ2.mIo_1D675X1955f1BBBC957ADk1T5B9459PBAL37D6L205L0T974H27BNCB52B29O9A00DB2BBH3D809DJLG58NNB4N3B80AD2FD3Cc1Y128E386W1086O5C7.eEwf2A56E5CAAMA4EDMG28CVE6O9C4G9C6CKEQ6Q5863CJ6Y1S6M5CK0I658e1MBGI88AM8M7CA3EA0-19C6D2E89AK2u1NW15Y1J733JC379GHDD2D63AF.ad1XSB4P3X18D3B65Ad1AHK2KH25ELANEHa1NU24G087K0I584c1g1W1E4KQEa122FW10I9ABC0SB392F2h15H97693F8JFR797Rb1d175Aj1AH8N0n13D432Z1523LL0H8BE0EGM84M9.tZ2s6DF0L4JEJ9H0H9F95HAV99499AB59L494LY15KB3DE9I8K3688E06M.oc1i4B45AD6LOB0D9H4D7B0HCHIDSPA9G28JGLC9628HIN67EGAAY1AMU44BQPK2Y106BW106AI66CGAUNK2GGCIIG3QDCS038K07P4VUR2F3H800Z177T3BJA9G5A76BQPGf167p1r1.cUwAP65C6A2IFOJK2IFC9e1L66CAA7G26EA5GA6CI0G66a140q40Ke100m2wE0.em1mMHJH5D75BH05H0FHh1352b15P9H5LL9LV7L0J9596DF2H9T.f2es1G759U567C2A7S026Q745A5E762I3C4A0.f9mk15GCG82FG2ACE74HKK26C58867QUMF43CN2B7X120AP9.g-4el1EIC2U0EC.ae1pX1W10.oKvZ1A6AG40ED2FY19c1004GCE20o4EBIZ10B7D4Ha10IA48IEAOE8QFY19S464CY1K6IE6MCCI8IKK6IE80.-Z1rb1E8CQ56RKb1FJNB7EREDA3GKE2.-p1b236LS3o4GGMW166U68AMCK4a13w1W2W2y1c1w10e2.Wy1WAj12r3c1LGDKFC9GAGEK.sRmy1H3D8d107BJ7B295R539f13PADG48AAM2E628IAA0C5C8CB07C044I4E564M0E9M7.aHWv180FA3866B2CAW15KAc1266808FZ1D0FF52DL0D897J3D2.rGgBA2CAAKO6S0KT8P9FG65F755DPLBF.uZ1ss1N278J0F6b17TFh1693f16F348D8DB0D6BIBDDB32H7752T58GF4FED6HH02X1CFEC6BAE4JA0A8EF36E82F6269C24Q8S3KF0BSD5FUDG6859789.tKwJ4E8EK3U8S5IJC0894BA96BMJ2FAB2D5B8F82AH0NR0B3T656R0x12H9N3N5._KgG44W1026K466a1DG478H3NCL337h10.sh1sa1g17KCAES68CE8h1e1o2K66m19c2Z1UPg2r1Y2782a158JW10.m_1WV6BC2.Wb2iSITRn2v3f1.cc1X3P25FJ5F8357AA82G8EA4.iZ5yq17A78Q68K5C4E9O2AE4GE65c19644EA42CEE0AEQ36E6AA9C0CB2J5H7D0J779V3X10BC2EBA0AF2TKH3FAV3LC4E943CHK7GDI9ID826HCP6B3n1Gz15j17D7PF37O54J37RFb1n1855BX19PFP4N8N8J5H2NCJ0TBJ959d17V5L9R0d18R3NC5ET2NCL0X16d17B7N0d1AH89UT4d1CN0f1EBDD5HF5F8FA59Jb1F96T0J4V3L2B85El1278D5D677H0JBF3F9R7F709H3B9X1059D5L3TK06HBf169GT8FMP8P5B7h1038F04AB4J53BH7NSd1k1X1Uj1M98A08Cn1FPBP957L4L72EC6j18997Cb15B24GDM76N7T8L2VFN9z19T3FBT2J7X1573j17P4957FM5D337W1937b10B98FFBP7GFa19A99HJ7R0D69BB554N4NEL2H9J6L3THB0b1G0FPITGX1098F3H7B096F4NJV99BLB90APH7B4LIF739D99L8BDD3HE54F8982O3IJGNH029Q9.sy1gq17BF79BP436JED4X1C4CH2L857B6N978TA54P4X10d1EL077.sd1aX2783KD868U5MABET42AH6BGF88A9A4AJAL2J77AB2F396H23GDC708GLC8A82BG3OIIA276.uY1sh2OEY1Go2o1AEFCX1CHAKA08H65828B29686746EC69GX1U04Y1O26RER6BCCAF6M4ICO4AAO50A.oQYb2W19K0C97F27d32P2.aQab220.gPqv1W16Ua18ECAG286.eX1gy1G5ELKN858F7T4L.oNyz1DGL675LCL849D7LE84H2R8F8978GBA7E6A9A28JEAG7I.uHgZ204.kS-Z2O76BGb13HJ79BI93N.la3f46LD7673BA6K7CLA3GI0ACK2G62EEk1IOGMO6Q630GHGE262E7GH6FOD6JC72JA5K3G4A8E9K6W1J25Th1G0GJD376H079b17Z1N935NBJ4FPJ0JB9CB57AHORBHG0G58Lc12SK5F0n1A3I4E0a1_1DH0P598LFH5F8DBF8NC55HRN6DF93LL7.em5jB0u2766G3s4.tW3wA77CJ7F97769J.rd3YA5A663C66960GG6.Wj2mV2M8KG488S46I76H02A3UZ1CDADMJKY2Jg14M5G6S2e1A8g1KGG5I676MCI0A7IC3KAMG4E85CDC66G5Q42C78QQ3EFKGG60GAI6k12A5M8W1527I54B3DABG28BCNJFN5F7L6b14F57D6FC0B96D7BCB2BC00BS957L9BB4B5B67D7JJ5FH7BPBDNDLX1R5D7LEB9BHFD5FSF3H6FG30BGT0DF776Z1B74X103DN5.ca1es258KA98V6LAX17N0NBBH0BH7HBj18N7b1256TGN307J0.kx4Wo124KEK8E8A2KI4CC6CBc1766BIY12GEG48KE5CF.i3-72E3k12m1C2CS842GAC7K9C4C220W1CA8QA8G4I0A4a1BGLA5UEC3QHY15EEA4U4I0g1B8ASCA2IP6TC5695PRFFN7J755L957N9D907DBTBF47B939HB5AJE57F4FB79PN597PBJ.m4qETQN72DFI625CN3NG0C80PEJW12GU4EAa2424I506GACY12G0s2y1C42Y2s1o5g3-1DUPUG6j12HGN09EJ9HBv3l1l1NX1FN6T.pe3qD77F298F295TA77.dj3eGC0EC3IG0CCA9IEEM62C7S6C8G0.W9qY20D9FB009C3FD29X17AB3FB74BF48CF6V8L5F9N8.oVfMF0FB92VJDG92j19f153r4d100n3.sEpLA4M3MAC3MHo50MHw15E5Q0m2E.mf1nHINS6692TDP6Da1b17M8GG46k13APUHGD63S7ICOC0.v2yh1GF2D2l18HIJBFl12L539X193JA7TFRBLLF5T37BJ4PDd1R3h1500NP0FBL0D6F0L52BFNF3Hn1PJBHPD7F7h1JJ9Hb12f13B3.zAoY10F0r1b400d3P9JB5B2B4l1_405N.kPor1D509B376FL2D.aNYr134445C84CIA2.yn4e-1Vj17JD529EBE6K0O9GEU0m1Z18D9BN2D4N3R9B239L2D5FH25NFn15JHJ9f1696L0D99LIH4BH9N7PPd1DV3N2v17_1N97L20AX17RAj18BAb2AN7x2AX155AHAFU920CR2LCB2D8Z16F3Z14T4BE28CC586C9GFE9GB8B3B6L0J858L628D62A.e9ss120.jk3YN90DLF007h200NH0SNCD3Fr10JV4B7L.zAaY1W4j2SHf20c1pACB7X1r40V7V29BPKB95JBB92.X6eVC9Y7r40DIB47K789I5E72H7BC7Y16.8qIJ6L0DBRDB37DF4HD3BD35FD5J8DD4DB72DFDL92F3D970PF399940G77B43DB7H2D8FDBE5KD2AEHA0ABKF229J9L6HDBCF99848.Wp4c5L8n10FH0L5HF92FFB2BDNR0D9P834J0D55DF7X10J7Z1U5C46.ok4u5MNAE5CC82LA09K.ip4e5B3.-Ryq1KD6D5FHBN0FBR092BE3A4EKCA3A6.gQYc2OAI4W10m17W1669M3SHC57DC377D0JBDNX1Fp13.-BYx129.kVod1DD6NDPCf10X9.WUiOXA-4f1J.-EiTJW1X1AB3949I3CNS2CE82C7K6I5U2G9SFI86.zCqAM2A96R5DE982AI678J3DBDG9C34BE72D9V2J.wi1wf1JFD0.iUge2W18a19MDG2G3.cZ1cc2B3DDN2J9.ic4iIHDD5DCLB4D95F8937A.az3iP6IA6AGGA2FM30SBG68K3.su2wq1C5H7RJA78269O5AGAFA3KDI3VH92JDD6J3D3BAECDA75PBD69B2FD35B939DV2B759EBG33D4B8739LN3FJ2B6N02I46X1CB0d1KFA73RIZ1I983CDE9GH875b10F84IB45EH0F892DAJ7EFJ8BDH3JD2Pf120q4Y3M83-2j16BY1Rm16o15I6OHCHC45f1K06V65k12673BA7C00AIIOCI6CC83E834EGM2K3m1F586GQAOBY1966S3I2g15M0O3EFG3C907b1Bd1JBBL5P293DNX175CF5H007J9H57D27B7.cw1ia1EIAIK4E5.sPgq13EJE.Yi1y6K70NEFW13m1Vu19EGa1GIDS2.aj3iz1N53D77X17BL6R79T974R0X1A97Tx1C75FL2D8Z19X1739I35D0F69CVH569H92J.km1sf1CZ18759.sh1-a18O0ACU0E4A0Q0AA4.YDow1O346O2G4AHq19.i9ss18EF2J83688HGI626FC8A.ki1me1F6BH2B87B759O4.qh1ya1BSHe1AG.wg1Wd134.-t1kk1CP894FE7I39D8FJFBH4B79EF60AF3DC0SLA3KP7H0HC00NG96D.oi2mi15L9J9769B0790JG7FFCb13P27W156F09d1f1.Wu1on1GJGBK3G0EAa1KA2CD754DB9OHA2.gW3yh1UGA339CPE7CB972PCB4VD79AD54DAB2F3DE4IJA0G909K7CB.ak3wY1257P6H5DV5D8D5F4P498B5PC5AL8B5H275N6VG73NE76RC53FA8MCKIAA36AQ04BSHC5IHK06DIDI03DO0AF66C766OBc10KAAB5F69754Ba1BO8G7a12G42G56H428E0Q828GA48S8GEC665Q746MACBB529C66DDFC2K5872BHB3B6FHAP777VJ0N7DJL69HV7HJ4H04D3N953F2F9FB6773S7A5UD009FL78757K8KM4668M64F6X20P63Q9A39B2DE37B298FH39EFC36DJ07D707B67O99PCR8d1.qNkv1J9R2H6RIB4.aKow1E60G623CK34C.vj3uG4GJ8D7PKD2883A8CUO.vv2qO6N772BB7AB0D.rc2k2F3B4D599H337D47DF5H8LK0GBG6S08CE7IH44O76P3.dHwF2FB5890BL5J7FN.XAsC770LA54D7D654DN209A5BPB0.ll3eM5j2E0.tl3WIVN05.WPqn1838658E46EA65A.qSsp1U2G6I0UDa165AA2.z3i602.v3k6800I72BS3IAG8UCA5O7A2I363W1562Gs20G6A3.m9mx10IAOCCT8T0HC.q7q-125E97FN43EAA43A85CB6.wAqa2S5G2.Yw1iq1B74BE99BD6F056H4D775P0X15.WCg1c230k106g23457L6HM6E3AJ9F709F3H83IF5F2J3L757J907CDBJ49EF00HH3J23L8737A75HF8FH.a2ar1B4.c3y_1CHA46BG505K50BK0860FI589C2.pW2Y5FFTt1B7X16HBJA.vk2oM50.qj1wHM088CDESOHM867E2Q5MDORGD8DIJRZ12P63O6E5.yr1yFB599B2.eCy287s10.pY3w1MHY1H2BM7E088GDOB.cLuy1J8J3V8F23B97R0B6.mg1wh1J074N372.uNYu1FAR293R2B6F5B9B8B03JGD2BKHOF07CB05.YMqr1W1F.z6YDG96DODIAS0GJ42.-TpD57J0B3P0B75C485QHO4i15K2I54l105GZ17559X1T0V5F0NW1BQ3IHCj23t12.eFd7C20M34GC84E9C60AA3G82NG0CGKGA4CK2G0Y1EEISC6II0A8Y13M6I0I6GCK4O3UKQIAC3IBCHe1962S7EKE4C5a1EI3K4CAo1BC6C5.ea1j38F0Z18N.qGs2m10G7Y15C96MAO4Oa1AS9C465.gGx578L7HH.rp2m1900GBK70DD939A0DZ200RK08909D4P70VGFATNx3.k-3-Q38NDF09A5ET48S3AL40G7A6AZ13F70K54EUAE80CA4c15UF09OJEFD.oo3sY138F473V406F2J9PR37.eX3ii1F0T6.cz2ek196G663.wk4cSB3.-j4wR33.zs2zL8J856b1KLBB4F730FA73DEH0D8J4VC5G489Fh1b1FBB396B9H8R9FCH37L5DVLL9T994J0P95FT5HIb16X1835J2J95BJ7N2VFFD57F4B3R4D4TLB5P732B7D47BF493V6JF93TE75D672F5JO33DT355I5AB7BB54FB96N972FJD7H690BB70DH97DD07D693DERQ68D5RKJk20y1D03.xr2xX20v2.oSqDF4J9F90BJHLNHBT7L0B789LPd13Z1JBC77N9F03EFSVQFKACO3W12FEBU2I0CFW1BEJ4.eKw27QDAPS7KDC7Q2M78CAKc1AA.kp3WQ7K66C75S.W3yEHLN2NJ.Xe2vb1GGA8IKAEKMQEACK6KC8a1BMB6J5.te2dPCZ15j1e17M689E0AF37Al183O8EB9l17H5T7FDDH9BBB4DBh14V8J334IM0AQY1BGN8Z1GTIP6N878VKBIJEGm10KEK6Gc2Ea10a1L2FC6DAEQAW1DW170HA3O4E93Z243UFGE03K7G3GPCT3FGP6DED3B8X1258LAHU4A7G6E5MZ17L7FBLB59F0FDF554V2.hk2xR9Ad1073FX1DOJ6T0JC7DF5LP.-t1qn1C2GBC207EL.aw1qm15K46D2PGA04AH67A88PI",MAP_STATES="nk3-b13-18m26e154e30Gt2CP755D4F3D49f3037A92977.jl4ye1622C923C86263A46C6985A9804465C5QG287480W1e600Z7.fg3uc16Dg3729402I22K7.Xh3uh1q10m109935EB626F69C925C93589A74H438B0983.ni3cq1m20030v10n1534BF5D027BB903BF0349505D2F9B690F35534AGEI0878482-2.p_3Wo1k8045C39DAFA50r2X70h20.ju2wr1DE265i13Q.Xv2aq17438H0b2202AQW10k13A6A0.zu2yp158.Xp3iw1D30NH99DA7573NA9A025E507I9674Fp600e2B478AA243G9C3c1DM0G267C.j-2qn144SEFA7C6654IGW1F7D.py2wo197.l-2mn102.jf3uh10AC204A6A0A8A0EC25G860CA28u13e40g10.dY3gg1j1c1l1006B8p12X19.tu3kv1j900w3.fs3ek10L6j13d2F454D433D2B5D077F6B004B936B5B87756H675L69006L2D60k2v300K.tZ3wq10Bm50A70BGB.f-2un19297r40f100c10s1.pu3is15D277F897056P8N075LA_30X300m20c1.bs3Yg165C00N0f1AD35CH0F9L2D9B25.db4ud138k400g10a10c320.ZY4ur10n2.he4ep1e60m200f10v3d10x40v200i20q2n200e10Y30Mu80.vv2mq10P35.Zy2ep154A4342U.bt3Wo19A527Ck13o12W20E957096DQL2D80E55B7B07EBKB4D558D600FB75030099DR0CA3Ap50.jZ3qn10LGA6066E5A8C78B77LC3DJH74DJF8379B59DD0990H9D374F7B608F4FK2AC266386A696EC8A0EC4G683A64.fo3mo128A26A087626G2C6682CB4BCo30.Zk3el15729H32FJ89339.dm3Wj145D943DB4BB725B55729955BB747BB650D37r30.fx4mq1g10q20g100v3k1X1e1VW2l1W2r1.xz2Ym1R05o1.Xo3is10765756HE527.tt3uo174487G06742A9A9I.Xg3ym1E0ADE3856285G627A9.lc3-k1HDF799B7N7f20j12p109209t10.zl3qj130.X_2kl130.Z-2ol1H5.lW3gm146.jW3sm1837536H626B2.he3cq1t13.nj3iu17446902CF624H4D0D6f18B830.zm3uh1q20._l3ub1DI4Ej200A62084228CE54A69644724A54.xg4ot1FC39Z1055H237747CD408DC3A94FB940864568ORA02HEF60CFC0e1.pw2kr154462M886E08A2863A6A.tx2eu13F497H4D57833V23.lw4wv1A582CB2DK5I6A2E7Q6E0A4W1462q20696069HP59537B09C57H0f2t30.re3uj1m20.pk4ek10e6u30.ho4ez10Z10d26H.pk4mq1v30";
 // ---------- Game state, derived from the room's ordered event log ----------
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 function qid(Q){return Q.id||(Q.id=hashStr(Q.q).toString(36).padStart(5,"0").slice(0,5));}
-const CATS=[...new Set(POOL.map(q=>q.c))],PER_CAT=N_QUESTIONS/CATS.length;
-function orderFor(seed,round,used,seen){const r=rng(hashStr(seed+"#"+round));const a=POOL.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  const U=new Set(used||[]),S=seen||new Set();
-  // The same number from every category; within each one prefer clues nobody here has seen.
-  const rank=i=>U.has(i)?2:S.has(qid(POOL[i]))?1:0,pick=(c,n)=>a.filter(i=>POOL[i].c===c).sort((x,y)=>rank(x)-rank(y)).slice(0,n);
-  const out=[].concat(...CATS.map(c=>pick(c,PER_CAT)));
+const GAMES={
+  trivia:{name:"Trivia",n:20,pause:10,noun:"Question",how:"20 questions, two from each of ten categories. 100 points for a right answer, plus up to 50 for speed."},
+  pin:{name:"Closest to the pin",n:18,pause:12,noun:"Hole",how:"18 holes. You get a spot on a ranked list, like the 17th biggest state. A hole in one is worth 125. Every spot you're off costs 5 points."},
+  clue:{name:"Clue drop",n:8,pause:15,noun:"Round",how:"Eight mystery cities and people. Clues get easier and points drop with each one, from 500 to 100. Cities: one tap on the map, and closer scores more. People: type a name, and a wrong guess locks you out until the next clue."},
+  stump:{name:"Stumpers",n:6,pause:20,noun:"Stumper",how:"Six hard ones. You start with 1,000. Bet on the category, then you get two minutes. Partial answers count: get half and you keep your bet."},
+  race:{name:"The race",n:1,pause:90,noun:"Race",how:"Five puzzles, each one unlocking the next, then a final that uses all five answers. A hint shows up after 45 seconds, and the answer after 90. First to solve the final wins."}};
+const PIN_S=40,CLUE_S=15,CLUE_PTS=[500,400,300,200,100],BET_S=25,STUMP_S=120,BANK=1000,MIN_BET=50,HINT_S=45,GIVE_S=90,FREEZE_S=20,RACE_MAX=600,RACE_LAST=60,RACE_FINAL=180,RACE_PTS=[500,400,300,250,200];
+const CATS=[...new Set(POOL.map(q=>q.c))],PER_CAT=GAMES.trivia.n/CATS.length;
+function shuffled(n,r){const a=[];for(let i=0;i<n;i++)a.push(i);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function poolFor(mode){return mode==="clue"?CLUES:mode==="stump"?STUMPS:mode==="race"?RACES:POOL;}
+// Which kind of thing an item is, so each game draws an even mix: categories in trivia, cities and people in Clue drop.
+function groupsFor(mode){return mode==="trivia"?CATS.map(c=>({n:PER_CAT,has:q=>q.c===c})):mode==="clue"?[{n:4,has:q=>!!q.city},{n:4,has:q=>!q.city}]:[{n:GAMES[mode].n,has:()=>true}];}
+// Everyone computes the same order from the room code and round number. Items nobody here has seen come first,
+// and nothing repeats in a room until that kind has run out.
+function orderFor(seed,round,used,seen,mode){mode=mode||"trivia";const r=rng(hashStr(seed+"#"+round+(mode==="trivia"?"":mode)));
+  if(mode==="pin"){const U=new Set(used||[]);return shuffled(PINS.length,r).slice(0,GAMES.pin.n).map(l=>{const p=PINS[l],w=p.hi-p.lo+1,s=Math.floor(r()*w);for(let k=0;k<w;k++){const n=p.lo+(s+k)%w;if(!U.has(l*100+n))return l*100+n;}return l*100+p.lo+s;});}
+  const pool=poolFor(mode),a=shuffled(pool.length,r),U=new Set(used||[]),S=seen||new Set();
+  const rank=i=>U.has(i)?2:S.has(qid(pool[i]))?1:0,parts=groupsFor(mode).map(g=>a.filter(i=>g.has(pool[i])).sort((x,y)=>rank(x)-rank(y)).slice(0,g.n));
+  if(mode==="clue"){const out=[];for(let k=0;k<4;k++)out.push(parts[0][k],parts[1][k]);return out;}
+  const out=[].concat(...parts);
   for(let i=out.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
   return out;}
+function ord(n){const t=n%100,o=n%10;return n+(t>10&&t<14?"th":o===1?"st":o===2?"nd":o===3?"rd":"th");}
+// The current item in a common shape: category, question and answer text, plus the raw record.
+function itemOf(st,i){const id=st.order[i];
+  if(st.mode==="pin"){const p=PINS[Math.floor(id/100)],n=id%100;if(!p)return{c:"",q:"",a:"",raw:null};
+    return{c:p.c,q:p.yr?p.qy.replace("{yr}",p.yr[n-1]):p.q.replace("{o}",ord(n)).replace("{n}",n).replace("{y}",(p.base||0)+n),a:p.L[n-1].a,raw:p,n:n};}
+  const Q=poolFor(st.mode)[id];if(!Q)return{c:"",q:"",a:"",raw:null};
+  if(st.mode==="clue")return{c:Q.city?"Name that city":"Name that person",q:"",a:Q.a,raw:Q};
+  if(st.mode==="stump")return{c:Q.c,q:Q.q,a:Q.A.map(p=>p.a).join(", "),raw:Q};
+  if(st.mode==="race")return{c:"",q:Q.f.q,a:Q.f.a,raw:Q};
+  return{c:Q.c,q:Q.q,a:Q.a,raw:Q};}
+// Closest to the pin: where on the list does this guess sit? Exact names win over near misses; repeats go to the spot nearest the pin.
+function pinRank(list,text,n){const g=norm(text);if(!g)return 0;const near=a=>a.length?a.reduce((b,x)=>Math.abs(x-n)<Math.abs(b-n)?x:b):0;const ex=[],fz=[];
+  list.forEach((e,i)=>{if([e.a].concat(e.al).some(o=>norm(o).replace(/ /g,"")===g.replace(/ /g,"")))ex.push(i+1);else if(isRight(text,e))fz.push(i+1);});return near(ex)||near(fz);}
+function miles(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 7918*Math.asin(Math.min(1,Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y)));}
+function closeness(mi){return mi<=30?1:Math.exp(-(mi-30)/650);}
+// Stumpers: how many parts of the answer did they get, in any order?
+function partsRight(Q,p){const left=Q.A.slice();let n=0;for(const t of p||[]){const k=left.findIndex(x=>isRight(t,x));if(k>=0){left.splice(k,1);n++;}}return n;}
 function stageKey(st){return st.round+":"+(st.phase==="lobby"?"lobby":st.phase==="final"?"final":(st.phase==="reveal"?"r":"q")+st.i);}
-function bucket(st,i){const k=st.round+":"+i;return st.ans[k]||(st.ans[k]={win:st.win,a:{}});}
+function durOf(st){return st.mode==="pin"?PIN_S:st.mode==="clue"?CLUE_S*5:st.mode==="stump"?STUMP_S:st.mode==="race"?RACE_MAX:st.win;}
+function bucket(st,i){const k=st.round+":"+i;return st.ans[k]||(st.ans[k]={win:durOf(st),a:{},m:{},b:{},p:{}});}
+function touched(st,i){const B=bucket(st,i);return st.mode==="race"||[B.a,B.m,B.b].some(o=>Object.keys(o).length);}
 function needed(st){const all=Object.keys(st.players);if(st.phase==="lobby")return all;const a=Object.keys(bucket(st,st.i).a);return a.length?a:all;}
 // Who the room waits for before revealing early: everyone on the first question, then only people still answering.
 function expected(st){const all=Object.keys(st.players);if(st.i<=0)return all;const prev=bucket(st,st.i-1).a;return all.filter(u=>prev[u]||(st.players[u].since&&st.players[u].since.r===st.round&&st.players[u].since.i>=st.i-1));}
 function hostOf(st){let h=null;for(const u in st.players)if(h===null||st.players[u].at<st.players[h].at)h=u;return h;}
+function clueIdx(st,t){return Math.max(0,Math.min(4,Math.floor((t-st.T)/CLUE_S)));}
+// Stumpers: when the question itself appears. Betting closes early once everyone has bet.
+function askAt(st){return(st.betEnd!=null?st.betEnd:st.T+BET_S)+2;}
+// The race: each player's own position, moved along when a puzzle gives itself up.
+function racer(st,u,t){const B=bucket(st,st.i);let p=B.p[u];if(!p)p=B.p[u]={s:0,at:Math.max(st.T,st.players[u]&&st.players[u].jt||0),log:[],fin:null,cold:0};
+  while(p.s<5&&t>=p.at+GIVE_S){p.log.push({given:true,t:p.at+GIVE_S});p.at+=GIVE_S;p.s++;}return p;}
+function raceEnd(st,t){let first=Infinity,atF=Infinity,open=0;for(const u in st.players){const p=racer(st,u,t);if(p.fin!=null)first=Math.min(first,p.fin);else open++;if(p.s>=5)atF=Math.min(atF,p.log[4].t);}
+  if(!open&&first<Infinity)return t;return Math.min(st.T+RACE_MAX,first+RACE_LAST,atF+RACE_FINAL);}
+function endOf(st,t){return st.mode==="race"?raceEnd(st,t):(st.mode==="stump"?askAt(st):st.T)+durOf(st)+GRACE_S;}
+function pauseOf(st){return GAMES[st.mode].pause;}
 // Time moves the game along: a question closes when its clock runs out, and (in games started under the
 // current rules) the next one begins a few seconds after the answer is shown, as long as somebody answered.
 function tick(st,t,seed){for(let n=0;n<80;n++){
-  if(st.phase==="q"&&t>st.T+st.win+GRACE_S){st.phase="reveal";st.rev=st.T+st.win+GRACE_S;continue;}
-  if(st.phase==="reveal"&&st.auto&&typeof st.rev==="number"&&t>=st.rev+PAUSE_S-LEAD_S&&Object.keys(bucket(st,st.i).a).length){advance(st,st.rev+PAUSE_S-LEAD_S,seed);continue;}
+  if(st.phase==="q"){if(st.mode==="stump"&&st.betEnd==null&&t>=st.T+BET_S)st.betEnd=st.T+BET_S;const end=endOf(st,t);if(t>end){st.phase="reveal";st.rev=end;continue;}}
+  if(st.phase==="reveal"&&st.auto&&typeof st.rev==="number"&&t>=st.rev+pauseOf(st)-LEAD_S&&touched(st,st.i)){advance(st,st.rev+pauseOf(st)-LEAD_S,seed);continue;}
   break;}}
 function advance(st,t,seed){
-  if(st.phase==="lobby"){CATS.forEach(c=>{const U0=new Set(st.used),all=POOL.map((q,i)=>i).filter(i=>POOL[i].c===c);if(all.filter(i=>!U0.has(i)).length<PER_CAT){const G=new Set(all);st.used=st.used.filter(i=>!G.has(i));}});const seen=new Set();for(const u in st.players)(st.players[u].seen||[]).forEach(x=>seen.add(x));
-    st.order=orderFor(seed,st.round,st.used,seen);st.used=st.used.concat(st.order);st.phase="q";st.i=0;st.T=t+LEAD_S;bucket(st,0);}
-  else if(st.phase==="reveal"){if(st.i<st.order.length-1){st.phase="q";st.i++;st.T=t+LEAD_S;bucket(st,st.i);}else st.phase="final";}
+  if(st.phase==="lobby"){const m=st.mode;let used=st.used[m]||[];
+    if(m!=="pin"){const pool=poolFor(m);groupsFor(m).forEach(g=>{const U=new Set(used),all=pool.map((q,i)=>i).filter(i=>g.has(pool[i]));if(all.filter(i=>!U.has(i)).length<g.n){const G=new Set(all);used=used.filter(i=>!G.has(i));}});}
+    const seen=new Set();for(const u in st.players)(st.players[u].seen||[]).forEach(x=>seen.add(x));
+    st.order=orderFor(seed,st.round,used,seen,m);st.used=Object.assign({},st.used,{[m]:used.concat(st.order)});st.phase="q";st.i=0;st.T=t+LEAD_S;st.betEnd=null;bucket(st,0);}
+  else if(st.phase==="reveal"){if(st.i<st.order.length-1){st.phase="q";st.i++;st.T=t+LEAD_S;st.betEnd=null;bucket(st,st.i);}else st.phase="final";}
   else if(st.phase==="final"){st.round++;st.phase="lobby";st.i=-1;st.T=0;st.order=[];st.auto=false;st.lobbyAt=t;}
 }
+// One player's move during a question, by game. Returns nothing; closes the question early once everyone is done.
+function play(st,d,t){
+  if(st.phase!=="q"||d.r!==st.round||d.i!==st.i||!st.players[d.u])return;const B=bucket(st,st.i),u=d.u,ids=Object.keys(st.players),Q=itemOf(st,st.i).raw;if(!Q)return;
+  const close=()=>{if(ids.length&&ids.every(x=>B.a[x])){st.phase="reveal";st.rev=t;}};
+  if(d.ty==="bet"){if(st.mode==="stump"&&[.1,.25,.5,1].includes(d.f)&&t<askAt(st)){B.b[u]=d.f;if(st.betEnd==null&&ids.every(x=>B.b[x]))st.betEnd=t;}return;}
+  if(d.ty==="step"){if(st.mode!=="race"||typeof d.t!=="string")return;const p=racer(st,u,t);if(p.fin!=null||d.s!==p.s)return;
+    if(p.s<5){if(isRight(d.t,Q.s[p.s])){p.log.push({t:t});p.s++;p.at=t;}}
+    else if(t>=p.cold){if(isRight(d.t,Q.f)){p.fin=t;if(ids.every(x=>racer(st,x,t).fin!=null)){st.phase="reveal";st.rev=t;}}else p.cold=t+FREEZE_S;}
+    return;}
+  if(B.a[u])return;
+  if(st.mode==="clue"){const k=clueIdx(st,t);
+    if(Q.city){if(typeof d.la!=="number"||typeof d.lo!=="number"||Math.abs(d.la)>90||Math.abs(d.lo)>180)return;B.a[u]={la:d.la,lo:d.lo,k:k,t:""};close();}
+    else if(typeof d.t==="string"&&d.t.trim()){if(B.m[u]&&B.m[u].k===k)return;const w=d.t.trim().slice(0,60);if(isRight(w,Q)){B.a[u]={t:w,k:k};close();}else B.m[u]={t:w,k:k};}
+    return;}
+  if(st.mode==="stump"){if(t<askAt(st)-GRACE_S||!Array.isArray(d.p))return;const p=d.p.filter(x=>typeof x==="string").map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,Q.A.length);if(!p.length)return;B.a[u]={p:p,t:p.join(", ")};close();return;}
+  if(st.mode==="race"||typeof d.t!=="string"||!d.t.trim())return;
+  B.a[u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(B.win,st.T+B.win-t))};
+  if(d.e===9){const ex=expected(st);if(ex.length&&ex.every(x=>B.a[x])){st.phase="reveal";st.rev=t;}}else close();
+}
 function reduce(log,seed){
-  const st={round:0,phase:"lobby",i:-1,T:0,win:30,players:{},order:[],used:[],ans:{},ready:{},n:0,maxE:0,auto:false,lobbyAt:0,rev:null};
+  const st={round:0,phase:"lobby",mode:"trivia",i:-1,T:0,win:30,players:{},order:[],used:{},ans:{},ready:{},n:0,maxE:0,auto:false,lobbyAt:0,rev:null,betEnd:null};
   const xs={};
   for(const e of log){const d=e.d,t=e.time;if(!d||typeof d.u!=="string")continue;
     if(d.x!=null){const kx=d.u+"|"+d.x;if(xs[kx])continue;xs[kx]=1;}
     tick(st,t,seed);if(d.e>st.maxE)st.maxE=d.e;if(!st.lobbyAt)st.lobbyAt=t;
-    if(d.ty==="join"){if(typeof d.name==="string"&&d.name.trim()&&(st.players[d.u]||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:st.players[d.u]?st.players[d.u].at:st.n++,ver:d.ver||0,since:st.players[d.u]?st.players[d.u].since:{r:st.round,i:st.i},
-        seen:typeof d.seen==="string"?(d.seen.slice(0,4000).match(/.{5}/g)||[]):Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,800):(st.players[d.u]?st.players[d.u].seen:[])};}
+    if(d.ty==="join"){const was=st.players[d.u];if(typeof d.name==="string"&&d.name.trim()&&(was||Object.keys(st.players).length<MAX_PLAYERS))st.players[d.u]={name:d.name.trim().slice(0,16),at:was?was.at:st.n++,jt:was?was.jt:t,ver:d.ver||0,since:was?was.since:{r:st.round,i:st.i},
+        seen:typeof d.seen==="string"?(d.seen.slice(0,4000).match(/.{5}/g)||[]):Array.isArray(d.seen)?d.seen.filter(x=>typeof x==="string"&&x.length<=8).slice(0,800):(was?was.seen:[])};}
     else if(d.ty==="seen"){const pl=st.players[d.u];if(pl&&typeof d.s==="string"){const add=d.s.slice(0,4000).match(/.{5}/g)||[];pl.seen=(d.n?(pl.seen||[]):[]).concat(add).slice(-800);}}
-    else if(d.ty==="cfg"){if(st.phase==="lobby"&&[20,30,45].includes(d.win))st.win=d.win;}
-    else if(d.ty==="ans"){if(st.phase==="q"&&d.r===st.round&&d.i===st.i&&st.players[d.u]&&typeof d.t==="string"&&d.t.trim()){const B=bucket(st,st.i);
-        if(!B.a[d.u]){B.a[d.u]={t:d.t.trim().slice(0,60),rem:Math.max(0,Math.min(st.win,st.T+st.win-t))};const ex=d.e===9?expected(st):Object.keys(st.players);if(ex.length&&ex.every(u=>B.a[u])){st.phase="reveal";st.rev=t;}}}}
+    else if(d.ty==="cfg"){if(st.phase==="lobby"){if([20,30,45].includes(d.win))st.win=d.win;if(Object.prototype.hasOwnProperty.call(GAMES,d.mode)&&d.u===hostOf(st))st.mode=d.mode;}}
+    else if(d.ty==="ans"||d.ty==="bet"||d.ty==="step")play(st,d,t);
     else if(d.ty==="ready"||d.ty==="go"){
       if(st.phase==="q"&&d.k===st.round+":r"+st.i){st.phase="reveal";st.rev=t;}
       if(d.k!==stageKey(st)||st.phase==="q"||!st.players[d.u])continue;
@@ -553,8 +835,35 @@ function reduce(log,seed){
   }
   return st;
 }
-function pointsFor(st,i,u){const B=st.ans[st.round+":"+i];const a=B&&B.a[u];if(!a)return 0;const Q=POOL[st.order[i]];if(!Q||!isRight(a.t,Q))return 0;return 100+Math.round(50*a.rem/B.win);}
-function standings(st,upto){return Object.keys(st.players).map(u=>{let s=0;for(let k=0;k<=upto;k++)s+=pointsFor(st,k,u);return{id:u,name:st.players[u].name,at:st.players[u].at,score:s};}).sort((x,y)=>y.score-x.score||x.at-y.at);}
+// What someone's stake was, given what they had at the time. Even a broke player can bet the minimum.
+function stakeOf(bank,f){return Math.max(MIN_BET,Math.round(bank*f/10)*10);}
+function bankAt(st,upto,u){let bank=BANK;for(let k=0;k<=upto;k++)bank=Math.max(0,bank+swing(st,k,u,bank));return bank;}
+function swing(st,i,u,bank){const B=st.ans[st.round+":"+i];if(!B)return 0;const a=B.a[u],f=B.b[u];if(!a&&f==null)return 0;const s=stakeOf(bank,f==null?.1:f),Q=STUMPS[st.order[i]];if(!Q)return 0;
+  const v=a?Math.round(s*(2*partsRight(Q,a.p)/Q.A.length-1)/10)*10:-s;return Math.max(-bank,v);}
+function racePlaces(st,i){const B=st.ans[st.round+":"+i];return B?Object.keys(B.p).filter(u=>st.players[u]&&B.p[u].fin!=null).sort((x,y)=>B.p[x].fin-B.p[y].fin):[];}
+function pointsFor(st,i,u){const B=st.ans[st.round+":"+i];if(!B)return 0;const a=B.a[u],it=itemOf(st,i),Q=it.raw;if(!Q)return 0;
+  if(st.mode==="stump")return swing(st,i,u,bankAt(st,i-1,u));
+  if(st.mode==="race"){const p=B.p[u];if(!p)return 0;const k=racePlaces(st,i).indexOf(u);return(k<0?0:RACE_PTS[k]||150)+50*p.log.filter(x=>!x.given).length;}
+  if(!a)return 0;
+  if(st.mode==="pin"){const r=pinRank(Q.L,a.t,it.n);return!r?0:r===it.n?125:Math.max(0,100-5*Math.abs(r-it.n));}
+  if(st.mode==="clue")return Q.city?Math.round(CLUE_PTS[a.k]*closeness(miles(a.la,a.lo,Q.la,Q.lo))):CLUE_PTS[a.k];
+  return isRight(a.t,Q)?100+Math.round(50*a.rem/B.win):0;}
+function standings(st,upto){return Object.keys(st.players).map(u=>{let s=0;if(st.mode==="stump")s=bankAt(st,upto,u);else for(let k=0;k<=upto;k++)s+=pointsFor(st,k,u);return{id:u,name:st.players[u].name,at:st.players[u].at,score:s};}).sort((x,y)=>y.score-x.score||x.at-y.at);}
+// What to show beside each name once a question is over.
+function clock(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function resultText(st,i,u){const B=bucket(st,i),a=B.a[u],it=itemOf(st,i);
+  if(st.mode==="race"){const p=B.p[u];if(!p)return"Didn't play";return p.fin!=null?"Finished in "+clock(p.fin-st.T):p.s>=5?"Stuck on the final":"Got to puzzle "+(p.s+1);}
+  if(st.mode==="stump"){const f=B.b[u],s=stakeOf(bankAt(st,i-1,u),f==null?.1:f);return(a?a.t:"No answer")+(a||f!=null?" · bet "+s.toLocaleString("en-US"):"");}
+  if(st.mode==="clue"){if(!a)return B.m[u]?"Last guess: "+B.m[u].t:"No answer";return(it.raw.city?Math.round(miles(a.la,a.lo,it.raw.la,it.raw.lo)).toLocaleString("en-US")+" miles off":a.t)+" · clue "+(a.k+1);}
+  if(!a)return"No answer";
+  if(st.mode==="pin"){const r=pinRank(it.raw.L,a.t,it.n);return r?it.raw.L[r-1].a+" · "+(r===it.n?"right on it":it.raw.yr?it.raw.yr[r-1]:it.raw.base?it.raw.base+r:"#"+r):a.t+" · not on the list";}
+  return a.t;}
+// A line of context under the answer.
+function afterword(st,i){const it=itemOf(st,i),Q=it.raw;if(!Q)return"";
+  if(st.mode==="pin"){const o=[];for(let k=Math.max(1,it.n-2);k<=Math.min(Q.L.length,it.n+2);k++)o.push((Q.yr?Q.yr[k-1]:Q.base?Q.base+k:k)+". "+Q.L[k-1].a);return o.join(" · ")+(Q.src?" ("+Q.src+")":"");}
+  if(st.mode==="stump")return Q.x;
+  if(st.mode==="race")return"The five answers: "+Q.s.map(x=>x.a).join(", ");
+  return"";}
 
 // ---------- Runtime ----------
 // QR code generator (qrcode-generator 1.4.4 by Kazuhiko Arase, MIT licence), used for the join code on the TV view.
@@ -578,9 +887,11 @@ const H0=readHash();
 let host=H0.d||dbHost(store("tv-db"))||dbHost(DEFAULT_DB),room=host?H0.room:"",tvMode=H0.tv,editDb=false;
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=20;
-function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");const cur=new Set(POOL.map(qid));return Array.isArray(a)?a.filter(x=>cur.has(x)):[];}catch(e){return[];}}
-function markSeen(Q){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;if(a.length>POOL.length-N_QUESTIONS)a=[];a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
+const VER=21;
+function allItems(){return[].concat(POOL,CLUES,STUMPS,RACES);}
+function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");const cur=new Set(allItems().map(qid));return Array.isArray(a)?a.filter(x=>cur.has(x)):[];}catch(e){return[];}}
+// Remember what this phone has seen. When one game's supply is nearly used up, forget that game's items and start over.
+function markSeen(Q,mode){const id=qid(Q);let a=loadSeen();if(a.includes(id))return;const mine=new Set(poolFor(mode).map(qid));if(a.filter(x=>mine.has(x)).length>mine.size-GAMES[mode].n)a=a.filter(x=>!mine.has(x));a.push(id);store("tv-seen",JSON.stringify(a.slice(-700)));}
 let rejoined=false;
 let log=[],keys=new Set(),base=null,loaded=false,es=null,offs=[],pending={},lastQ="",backoff=3000,retryTimer=null,hiddenAt=0,live=false,lost=false,downSince=0;
 let streamAt=0,polledAt=0,pollBusy=false,grace=0,lastConnect=0,maxKey="",keyMarks=[];
@@ -668,7 +979,7 @@ async function joinRoom(name){
 function view(){if(!base)return null;const v=Object.assign({},base,{ans:Object.assign({},base.ans)});tick(v,nowS(),room);return v;}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function label(st,u){return st.players[u].name+(u===uid?" (you)":"");}
-function fillBoard(ul,st,upto){ul.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");const who=el("span","who");who.append(el("span","rank",(i+1)+"."),document.createTextNode(p.name+(p.id===uid?" (you)":"")));li.append(who,el("span","pts",String(p.score)));ul.append(li);});}
+function fillBoard(ul,st,upto){ul.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");const who=el("span","who");who.append(el("span","rank",(i+1)+"."),document.createTextNode(p.name+(p.id===uid?" (you)":"")));li.append(who,el("span","pts",fmt(p.score)));ul.append(li);});}
 function fillReady(ul,st){const R=st.ready[stageKey(st)]||{};ul.replaceChildren();needed(st).forEach(u=>ul.append(el("li",R[u]?"done":"",label(st,u)+(R[u]?" ✓":" …"))));return R;}
 function readyUI(st,bReady,bGo,R,readyText){
   const me=!!st.players[uid],k=stageKey(st),mine=!!R[uid],busy=!!pending["ready:"+k];
@@ -678,18 +989,74 @@ function readyUI(st,bReady,bGo,R,readyText){
   $(bGo).hidden=!(me&&mine&&(solo||needed(st).some(u=>!R[u])));$(bGo).disabled=!!pending["go:"+k];
   if(bGo==="b-go-lobby")$(bGo).textContent=solo?"Play solo":"Start without the others";
 }
+// ----- Map: a blank world you can drag, pinch and tap. Drawn from public-domain Natural Earth outlines. -----
+const MAPS={};
+const mx=lo=>(lo+180)/360*1000,my=la=>{const s=Math.sin(Math.max(-84,Math.min(84,la))*Math.PI/180);return 500-Math.log((1+s)/(1-s))/(4*Math.PI)*1000;};
+const unx=x=>x/1000*360-180,uny=y=>{const n=Math.PI-2*Math.PI*y/1000;return 180/Math.PI*Math.atan(.5*(Math.exp(n)-Math.exp(-n)));};
+let mapPaths=null;
+function buildPaths(){if(mapPaths)return mapPaths;const A="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",V={};for(let i=0;i<64;i++)V[A[i]]=i;
+  const make=(s,shut)=>{const p=new Path2D();for(const l of s.split(".")){let x=0,y=0,i=0,first=true;const num=()=>{let v=0,sh=0,d;do{d=V[l[i++]];v|=(d&31)<<sh;sh+=5;}while(d&32);return v&1?-(v>>1):v>>1;};
+    while(i<l.length){x+=num();y+=num();const X=mx(x/20),Y=my(y/20);if(first)p.moveTo(X,Y);else p.lineTo(X,Y);first=false;}if(shut)p.closePath();}return p;};
+  return mapPaths={land:make(MAP_LAND,true),borders:make(MAP_BORDERS),states:make(MAP_STATES)};}
+function mapFor(id,onTap){if(MAPS[id])return MAPS[id];const cv=$(id),M=MAPS[id]={cv:cv,x:500,y:420,z:0,pins:[],pick:null,target:null};
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1);if(!r.width)return false;const w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}M.d=d;M.w=r.width;M.h=r.height;return true;};
+  const least=()=>Math.max(M.w/1000,M.h/760);
+  const clamp=()=>{M.z=Math.max(least(),Math.min(120,M.z||least()));const hw=M.w/2/M.z,hh=M.h/2/M.z;M.x=Math.max(hw,Math.min(1000-hw,M.x));M.y=Math.max(60+hh,Math.min(820-hh,M.y));};
+  M.draw=()=>{if(!size())return;clamp();const c=cv.getContext("2d"),P=buildPaths(),cs=getComputedStyle(document.body),g=n=>cs.getPropertyValue(n).trim(),k=M.z*M.d;
+    c.setTransform(1,0,0,1,0,0);c.fillStyle=g("--sea");c.fillRect(0,0,cv.width,cv.height);
+    c.setTransform(k,0,0,k,cv.width/2-M.x*k,cv.height/2-M.y*k);c.lineJoin="round";
+    c.fillStyle=g("--land");c.fill(P.land,"evenodd");c.strokeStyle=g("--coast");c.lineWidth=.8/M.z;c.stroke(P.land);c.lineWidth=1/M.z;c.stroke(P.borders);
+    if(M.z>1.6){c.lineWidth=.6/M.z;c.globalAlpha=.7;c.stroke(P.states);c.globalAlpha=1;}
+    c.setTransform(M.d,0,0,M.d,0,0);const at=p=>[(mx(p.lo)-M.x)*M.z+M.w/2,(my(p.la)-M.y)*M.z+M.h/2],R=M.big?Math.max(7,M.w/110):8;
+    const dot=(p,fill,r)=>{const q=at(p);c.beginPath();c.arc(q[0],q[1],r,0,7);c.fillStyle=fill;c.fill();c.lineWidth=2.5;c.strokeStyle=g("--surface");c.stroke();return q;};
+    if(M.target){const t=at(M.target);c.strokeStyle=g("--muted");c.lineWidth=1.5;c.setLineDash([5,5]);M.pins.forEach(p=>{const q=at(p);c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(t[0],t[1]);c.stroke();});c.setLineDash([]);}
+    M.pins.forEach(p=>dot(p,g(p.me?"--accent":"--ink"),R));
+    if(M.target)dot(M.target,g("--good"),R*1.35);
+    c.font="600 "+(M.big?Math.max(15,M.w/46):13)+"px "+g("--body");c.textBaseline="middle";const used=[];
+    const write=(s,q,col)=>{const w=c.measureText(s).width,H=(M.big?M.w/40:17);let x=q[0]+R+5,y=q[1];if(x+w>M.w-4)x=q[0]-R-5-w;for(let n=0;n<12&&used.some(b=>Math.abs(b[1]-y)<H&&x<b[0]+b[2]&&b[0]<x+w);n++)y+=H;used.push([x,y,w]);c.lineWidth=4;c.strokeStyle=g("--surface");c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y);};
+    if(M.target&&M.target.name)write(M.target.name,at(M.target),g("--good"));M.pins.forEach(p=>{if(p.name)write(p.name,at(p),g("--ink"));});
+    if(M.pick)dot(M.pick,g("--accent"),10);};
+  M.zoom=(f,px,py)=>{if(!size())return;clamp();px=px==null?M.w/2:px;py=py==null?M.h/2:py;const wx=M.x+(px-M.w/2)/M.z,wy=M.y+(py-M.h/2)/M.z;M.z=Math.max(least(),Math.min(120,M.z*f));M.x=wx-(px-M.w/2)/M.z;M.y=wy-(py-M.h/2)/M.z;M.draw();};
+  M.reset=()=>{M.z=0;M.x=500;M.y=420;M.pick=null;M.pins=[];M.target=null;};
+  // Frame every pin and the target.
+  M.fit=()=>{if(!size())return;const a=M.pins.concat(M.target?[M.target]:[]);if(!a.length)return;const X=a.map(p=>mx(p.lo)),Y=a.map(p=>my(p.la)),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);M.x=(x0+x1)/2;M.y=(y0+y1)/2;M.z=Math.min(M.w*.66/Math.max(x1-x0,.1),M.h*.66/Math.max(y1-y0,.1),M.w/38);};
+  if(onTap){const pt={};let moved=0,gap=0;const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+    cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}pt[e.pointerId]=pos(e);const n=Object.keys(pt).length;if(n===1)moved=0;else moved=99;gap=0;});
+    cv.addEventListener("pointermove",e=>{if(!pt[e.pointerId])return;const p=pos(e),o=pt[e.pointerId],ks=Object.keys(pt);
+      if(ks.length===1){moved+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1]);if(moved>8){M.x-=(p[0]-o[0])/M.z;M.y-=(p[1]-o[1])/M.z;M.draw();}pt[e.pointerId]=p;}
+      else{pt[e.pointerId]=p;const a=pt[ks[0]],b=pt[ks[1]],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)M.zoom(g/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=g;}});
+    const up=e=>{if(!pt[e.pointerId])return;const p=pos(e),one=Object.keys(pt).length===1;delete pt[e.pointerId];gap=0;if(e.type==="pointerup"&&one&&moved<=8){M.pick={la:uny(M.y+(p[1]-M.h/2)/M.z),lo:unx(M.x+(p[0]-M.w/2)/M.z)};M.pick.lo=Math.max(-180,Math.min(180,M.pick.lo));M.draw();onTap(M.pick);}};
+    cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+    cv.addEventListener("wheel",e=>{e.preventDefault();const p=pos(e);M.zoom(e.deltaY<0?1.25:.8,p[0],p[1]);},{passive:false});}
+  return M;}
+// The reveal map: everyone's pins and the real spot. Redrawn only when it changes.
+const mapKey={};
+function revealMap(id,st,ids,big){const Q=itemOf(st,st.i).raw,on=st.mode==="clue"&&Q&&!!Q.city;show(id,on);if(!on)return;const cv=$(id),r=cv.getBoundingClientRect(),B=bucket(st,st.i),k=st.round+":"+st.i+":"+Object.keys(B.a).length+":"+Math.round(r.width)+"x"+Math.round(r.height);if(mapKey[id]===k)return;mapKey[id]=k;
+  const M=mapFor(id);M.big=big;M.reset();M.target={la:Q.la,lo:Q.lo,name:Q.a};M.pins=ids.filter(u=>B.a[u]).map(u=>({la:B.a[u].la,lo:B.a[u].lo,name:st.players[u].name,me:u===uid&&!big}));M.fit();M.draw();}
+
 // ----- TV view: the same room drawn for a big screen. It only watches; phones do the answering. -----
 function qrSvg(text){try{const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount();let p="";
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+="M"+(c+4)+" "+(r+4)+"h1v1h-1z";
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+8)+" "+(n+8)+'" shape-rendering="crispEdges" role="img" aria-label="QR code that opens this room"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';}catch(e){return"";}}
-function tvBoard(ol,st,upto){ol.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");li.append(el("span","rank",String(i+1)),el("span","who",p.name),el("span","pts",String(p.score)));ol.append(li);});}
+const fmt=n=>n.toLocaleString("en-US").replace("-","−"),gain=n=>n>0?"+"+fmt(n):fmt(n);
+function tvBoard(ol,st,upto){ol.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");li.append(el("span","rank",String(i+1)),el("span","who",p.name),el("span","pts",fmt(p.score)));ol.append(li);});}
 let qrFor="",wake=null;
 async function keepAwake(){try{if(tvMode&&room&&navigator.wakeLock&&!document.hidden)wake=await navigator.wakeLock.request("screen");}catch(e){}}
+function countLabel(st){return st.mode==="race"?"The race":GAMES[st.mode].noun+" "+(st.i+1)+" of "+st.order.length;}
+// Clock for the current moment: seconds left and the share of the bar that remains.
+function clockOf(st,t){if(t<st.T)return{s:Math.ceil(st.T-t),f:1,lead:true};
+  if(st.mode==="stump"&&t<askAt(st))return st.betEnd!=null?{s:Math.max(0,Math.ceil(askAt(st)-t)),f:1,bet:true}:{s:Math.max(0,Math.ceil(st.T+BET_S-t)),f:Math.max(0,(st.T+BET_S-t)/BET_S),bet:true};
+  if(st.mode==="clue"){const k=clueIdx(st,t),left=st.T+(k+1)*CLUE_S-t;return{s:Math.max(0,Math.ceil(left)),f:Math.max(0,Math.min(1,left/CLUE_S)),k:k,over:left<0};}
+  if(st.mode==="race"){const e=raceEnd(st,t);return{s:Math.max(0,Math.ceil(e-t)),f:Math.max(0,Math.min(1,(e-t)/RACE_LAST)),last:racePlaces(st,st.i).length>0};}
+  const a=(st.mode==="stump"?askAt(st):st.T)+durOf(st)-t;return{s:Math.max(0,Math.ceil(a)),f:Math.max(0,Math.min(1,a/durOf(st))),over:a<0};}
+function fillClues(ul,st,k){const Q=itemOf(st,st.i).raw,key=st.round+":"+st.i+":"+k;if(ul.dataset.k===key)return;ul.dataset.k=key;ul.replaceChildren();for(let n=0;n<=k&&Q;n++){const li=el("li",n===k?"now":"");li.append(el("span","pts",String(CLUE_PTS[n])),el("span","txt",Q.k[n]));ul.append(li);}}
+function dots(p){const w=el("span","dots");for(let n=0;n<5;n++)w.append(el("i",p.log[n]?(p.log[n].given?"given":"done"):n===p.s?"now":""));w.append(el("b",p.fin!=null?"done":p.s>=5?"now":"","★"));return w;}
+function nextText(st,t){const last=st.i>=st.order.length-1,left=Math.max(0,Math.ceil(st.rev+pauseOf(st)-LEAD_S-t));return(last?"Final scores in ":"Next "+GAMES[st.mode].noun.toLowerCase()+" in ")+left+"…";}
 function renderTV(st,ids){
-  const L=st.phase==="lobby",Qp=st.phase==="q",Rv=st.phase==="reveal",F=st.phase==="final",t=nowS();
-  show("tv-lobby",L);show("tv-q",Qp);show("tv-reveal",Rv);show("tv-final",F);
+  const L=st.phase==="lobby",Qp=st.phase==="q",Rv=st.phase==="reveal",F=st.phase==="final",t=nowS(),race=st.mode==="race";
+  document.body.classList.toggle("crowd",ids.length>4);document.body.classList.toggle("lanes",race&&Qp);show("tv-lobby",L);show("tv-q",Qp);show("tv-reveal",Rv);show("tv-final",F);
   const site=location.href.split("#")[0].replace(/^https?:\/\//,"").replace(/\/$/,""),code=room.toUpperCase(),typed=host===dbHost(DEFAULT_DB)||host===dbHost(SUGGEST_DB)||ALSO_TRY.includes(host);
-  $("tv-phase").textContent=L?"Lobby":F?"Final scores":"Question "+(st.i+1)+" of "+st.order.length;
+  $("tv-phase").textContent=L?GAMES[st.mode].name:F?"Final scores":countLabel(st);
   $("tv-foot-join").textContent=L?"":typed?"Join in at "+site+" with code "+code:"Scan the code to join in";
   if(L||Qp){const url=linkFor(false);if(qrFor!==url){qrFor=url;$("tv-qr").innerHTML=$("tv-qr-small").innerHTML=qrSvg(url);}}
   if(L){
@@ -697,23 +1064,27 @@ function renderTV(st,ids){
     const Rd=st.ready[stageKey(st)]||{},hst=hostOf(st),ul=$("tv-lobby-list");ul.replaceChildren();
     ids.forEach(u=>ul.append(el("li",(Rd[u]||u===hst)?"done":"",st.players[u].name+(u===hst?" · host":Rd[u]?" ✓":""))));
     $("tv-count").textContent=ids.length?ids.length+(ids.length===1?" player in":" players in"):"Nobody has joined yet";
-    $("tv-lobby-note").textContent=ids.length?st.players[hst].name+" starts the game from their phone.":"The first person to join is the host.";}
-  if(Qp){const Q=POOL[st.order[st.i]]||{q:"",c:""},B=bucket(st,st.i),lead=t<st.T,rem=st.T+st.win-t;
-    $("tv-cat").textContent=Q.c;const tx=$("tv-text");tx.textContent=lead?"Get ready…":Q.q;tx.style.fontSize="calc(var(--u)*"+(lead||Q.q.length<=70?5.6:Q.q.length<=100?4.9:4.3)+")";
-    $("tv-secs").textContent=String(lead?Math.ceil(st.T-t):Math.max(0,Math.ceil(rem)));
-    $("tv-bar").style.transform="scaleX("+(lead?1:Math.max(0,Math.min(1,rem/st.win)))+")";
-    const ul=$("tv-status");ul.replaceChildren();ids.forEach(u=>ul.append(el("li",B.a[u]?"done":"",st.players[u].name+(B.a[u]?" ✓":""))));}
-  if(Rv){const Q=POOL[st.order[st.i]]||{q:"",a:""},B=bucket(st,st.i);
-    $("tv-r-text").textContent=Q.q;$("tv-r-answer").textContent=Q.a;
+    $("tv-game").textContent=GAMES[st.mode].name;$("tv-how").textContent=GAMES[st.mode].how;
+    $("tv-lobby-note").textContent=ids.length?st.players[hst].name+" picks the game and starts it from their phone.":"The first person to join is the host.";}
+  if(Qp){const Q=itemOf(st,st.i),B=bucket(st,st.i),C=clockOf(st,t),clue=st.mode==="clue"&&!C.lead,lanes=race&&!C.lead;
+    $("tv-cat").textContent=race?"Five puzzles, then the final":Q.c;const tx=$("tv-text"),say=C.lead?"Get ready…":C.bet?(st.betEnd!=null?"Bets are in…":"Place your bets"):race?"":Q.q;
+    show("tv-text",!clue&&!lanes);tx.textContent=say;tx.style.fontSize="calc(var(--u)*"+(say.length<=70?5.6:say.length<=100?4.9:say.length<=140?4.3:3.8)+")";
+    show("tv-clues",clue);if(clue)fillClues($("tv-clues"),st,C.k);
+    show("tv-lanes",lanes);if(lanes){const ol=$("tv-lanes"),done=racePlaces(st,st.i);ol.replaceChildren();ids.map(u=>({u:u,p:racer(st,u,t)})).sort((a,b)=>(a.p.fin==null?1e15:a.p.fin)-(b.p.fin==null?1e15:b.p.fin)||b.p.s-a.p.s||a.p.at-b.p.at).forEach(o=>{const k=done.indexOf(o.u),li=el("li",k>=0?"done":"");li.append(el("span","who",st.players[o.u].name),dots(o.p),el("span","note",k>=0?ord(k+1)+" · "+clock(o.p.fin-st.T):o.p.s>=5?"On the final":""));ol.append(li);});}
+    show("tv-clock",!lanes||C.last);$("tv-secs").textContent=String(C.s);$("tv-bar").style.transform="scaleX("+C.f+")";
+    show("tv-status",!lanes);const ul=$("tv-status");ul.replaceChildren();if(!lanes)ids.forEach(u=>{const inn=C.bet?B.b[u]!=null:!!B.a[u],out=st.mode==="clue"&&!inn&&B.m[u]&&B.m[u].k===C.k;let s=st.players[u].name;if(st.mode==="stump"&&!C.bet&&!C.lead&&B.b[u]!=null)s+=" · "+fmt(stakeOf(bankAt(st,st.i-1,u),B.b[u]));ul.append(el("li",inn?"done":out?"out":"",s+(inn?" ✓":out?" ✗":"")));});}
+  if(Rv){const Q=itemOf(st,st.i),B=bucket(st,st.i);
+    $("tv-r-text").textContent=Q.q;show("tv-r-text",!!Q.q);$("tv-r-answer").textContent=Q.a;$("tv-r-answer").style.fontSize=Q.a.length>44?"calc(var(--u)*4.4)":Q.a.length>24?"calc(var(--u)*5.4)":"";
+    const more=afterword(st,st.i);show("tv-r-more",!!more);$("tv-r-more").textContent=more;revealMap("tv-map",st,ids,true);
     const ul=$("tv-r-rows");ul.replaceChildren();
-    ids.map(u=>({u:u,a:B.a[u],s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s?"right":"wrong");
-      li.append(el("span","who",st.players[r.u].name),el("span","what",r.a?r.a.t:"No answer"),el("span","pts",r.s?"+"+r.s:"0"));ul.append(li);});
+    ids.map(u=>({u:u,s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s>0?"right":r.s<0||st.mode!=="stump"?"wrong":"");
+      li.append(el("span","who",st.players[r.u].name),el("span","what",resultText(st,st.i,r.u)),el("span","pts",gain(r.s)));ul.append(li);});
     tvBoard($("tv-r-board"),st,st.i);
-    const last=st.i>=st.order.length-1,stalled=!Object.keys(B.a).length,left=Math.max(0,Math.ceil(st.rev+PAUSE_S-LEAD_S-t));
-    $("tv-r-next").textContent=!st.auto?"Waiting for everyone to tap ready.":stalled?"Nobody answered, so the game is paused. Tap Continue on a phone.":(last?"Final scores in ":"Next question in ")+left+"…";}
+    $("tv-r-next").textContent=!st.auto?"Waiting for everyone to tap ready.":!touched(st,st.i)?"Nobody answered, so the game is paused. Tap Continue on a phone.":nextText(st,t);}
   if(F){const s=standings(st,st.order.length-1),top=s[0],tie=s.filter(p=>top&&p.score===top.score);
     $("tv-winner").textContent=!top?"No players":tie.length>1?"Tie: "+tie.map(p=>p.name).join(" & "):top.name+" wins";tvBoard($("tv-f-board"),st,st.order.length-1);}
 }
+let guessNo=0,warned="",raceMsg="",raceAt="",needPick=false;
 function render(){
   const needDb=!host||editDb,tv=tvMode&&!!room;
   document.body.classList.toggle("tv",tv);
@@ -722,65 +1093,93 @@ function render(){
   const st=loaded?view():null;
   ["s-join","s-lobby","s-q","s-reveal","s-final"].forEach(id=>{if(!st||tv)show(id,false);});show("s-tv",!!st&&tv);
   if(!st){$("phase").textContent=room?"Connecting":"Welcome";return;}
-  const me=!!st.players[uid],ids=Object.keys(st.players).sort((a,b)=>st.players[a].at-st.players[b].at);
+  const me=!!st.players[uid],ids=Object.keys(st.players).sort((a,b)=>st.players[a].at-st.players[b].at),t=nowS();
   if(me&&st.players[uid].ver!==VER&&!rejoined&&!pending.join){rejoined=true;joinRoom(st.players[uid].name);}
   const behind=ids.filter(u=>u!==uid&&st.players[u].ver<VER).map(u=>st.players[u].name),ahead=ids.some(u=>st.players[u].ver>VER);
   if(ahead)warn("This page is out of date. Refresh to get the latest version.");else if(behind.length)warn(behind.join(", ")+(behind.length>1?" need":" needs")+" to refresh the page to stay in sync.");
   if(tv){renderTV(st,ids);return;}
   show("s-join",!me&&st.phase!=="final");$("b-join").disabled=!!pending.join||ids.length>=MAX_PLAYERS;
   show("s-lobby",st.phase==="lobby");show("s-q",st.phase==="q");show("s-reveal",st.phase==="reveal");show("s-final",st.phase==="final");
-  $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":"Q"+(st.i+1)+" / "+st.order.length;
+  $("phase").textContent=st.phase==="lobby"?"Lobby":st.phase==="final"?"Final":st.mode==="race"?"Race":(st.i+1)+" / "+st.order.length;
   if(st.phase==="lobby"){
     const R=st.ready[stageKey(st)]||{};const ul=$("lobby-list");ul.replaceChildren();
-    const hst=hostOf(st),amHost=hst===uid,hostGone=nowS()-st.lobbyAt>=HOST_WAIT_S;
+    const hst=hostOf(st),amHost=hst===uid,hostGone=t-st.lobbyAt>=HOST_WAIT_S;
     ids.forEach(u=>{const li=el("li",(R[u]||u===hst)?"done":"",label(st,u)+(u===hst?" · host":R[u]?" ✓ ready":""));
       if(me&&u!==uid&&(amHost||(u===hst&&hostGone))){const b=el("button","kick","✕");b.type="button";b.setAttribute("aria-label","Remove "+st.players[u].name);b.disabled=!!pending["kick:"+u];b.onclick=()=>act("kick:"+u,{ty:"kick",t:u});li.append(b);}
       ul.append(li);});
     $("lobby-empty").hidden=ids.length>0;const url=linkFor(false);if($("link").value!==url)$("link").value=url;if(qrFor!=="p"+url){qrFor="p"+url;$("lobby-qr").innerHTML=qrSvg(url);}$("lobby-code").textContent="Room code "+room.toUpperCase();
-    document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
+    document.querySelectorAll("#games button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.mode===st.mode));b.disabled=!amHost||!me;});
+    $("games-label").textContent=amHost&&me?"Pick a game":"The host picks the game";$("game-how").textContent=GAMES[st.mode].how;
+    show("win-row",st.mode==="trivia");document.querySelectorAll(".seg button").forEach(b=>{b.setAttribute("aria-pressed",String(Number(b.dataset.win)===st.win));b.disabled=!me;});
     const k=stageKey(st),mine=!!R[uid],nReady=ids.filter(u=>R[u]||u===hst).length;
     $("b-ready-lobby").hidden=!me||amHost;$("b-ready-lobby").disabled=mine||!!pending["ready:"+k];
     $("b-ready-lobby").textContent=mine?"Ready. Waiting for the host to start…":pending["ready:"+k]?"Sending…":"I'm ready";
     $("b-go-lobby").hidden=!(me&&amHost);$("b-go-lobby").disabled=!!pending["go:"+k];$("b-go-lobby").className="btn";
-    $("b-go-lobby").textContent=ids.length<2?"Start a solo game":"Start the game ("+nReady+" of "+ids.length+" ready)";
+    $("b-go-lobby").textContent="Start "+(ids.length<2?"solo":"("+nReady+" of "+ids.length+" ready)");
     $("lobby-note").textContent=!me?"":amHost?"You're the host. Start when everyone is ready. Anyone who hasn't tapped ready sits this game out and can join once it's under way. Tap ✕ to remove someone.":"Only the host can start the game.";
   }
-  if(st.phase==="q"){
-    const Q=POOL[st.order[st.i]]||{q:"",c:""},key=st.round+":"+st.i,B=bucket(st,st.i),my=B.a[uid],t=nowS(),lead=t<st.T;
-    if(key!==lastQ){lastQ=key;$("answer").value="";}
-    $("q-count").textContent="Question "+(st.i+1)+" of "+st.order.length;$("q-cat").textContent=Q.c;
-    $("q-text").textContent=lead?"Get ready…":Q.q;
-    const rem=st.T+st.win-t,sending=!!pending["ans:"+key];
-    $("q-secs").textContent=String(lead?Math.ceil(st.T-t):Math.max(0,Math.ceil(rem)));
-    $("q-bar").style.transform="scaleX("+(lead?1:Math.max(0,Math.min(1,rem/st.win)))+")";
-    show("answer-row",me&&!my&&!lead&&!sending);show("locked",!!my||sending);show("watching",!me);
-    $("b-lock").disabled=rem<0;
-    if(my)$("locked").textContent="Locked in: "+my.t;else if(sending)$("locked").textContent="Sending your answer…";
-    const ul=$("q-status");ul.replaceChildren();ids.forEach(u=>ul.append(el("li",B.a[u]?"done":"",label(st,u)+(B.a[u]?" ✓":" …"))));
-  }
+  if(st.phase==="q")renderQ(st,ids,me,t);
   if(st.phase==="reveal"){
-    const Q=POOL[st.order[st.i]]||{q:"",a:""},B=bucket(st,st.i);if(me&&Q.q)markSeen(Q);
-    $("r-count").textContent="Question "+(st.i+1)+" of "+st.order.length;$("r-text").textContent=Q.q;$("r-answer").textContent=Q.a;
+    const Q=itemOf(st,st.i),B=bucket(st,st.i);if(me&&st.mode!=="pin"&&Q.raw)markSeen(Q.raw,st.mode);if(document.activeElement&&document.activeElement.blur&&/INPUT/.test(document.activeElement.tagName))document.activeElement.blur();
+    $("r-count").textContent=countLabel(st);$("r-text").textContent=Q.q;show("r-text",!!Q.q);$("r-answer").textContent=Q.a;$("r-answer").style.fontSize=Q.a.length>30?"27px":"";
+    const more=afterword(st,st.i);show("r-more",!!more);$("r-more").textContent=more;revealMap("r-map",st,ids,false);
     const ul=$("r-rows");ul.replaceChildren();
-    ids.map(u=>({u:u,a:B.a[u],s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s?"right":"wrong");
-      li.append(el("span","who",label(st,r.u)),el("span","pts",r.s?"+"+r.s:"0"),el("span","what",r.a?r.a.t:"No answer"));ul.append(li);});
-    fillBoard($("r-board"),st,st.i);
-    if(st.auto){const last=st.i>=st.order.length-1,stalled=!Object.keys(B.a).length,left=Math.max(0,Math.ceil(st.rev+PAUSE_S-LEAD_S-nowS()));
+    ids.map(u=>({u:u,s:pointsFor(st,st.i,u)})).sort((x,y)=>y.s-x.s).forEach(r=>{const li=el("li",r.s>0?"right":r.s<0||st.mode!=="stump"?"wrong":"");
+      li.append(el("span","who",label(st,r.u)),el("span","pts",gain(r.s)),el("span","what",resultText(st,st.i,r.u)));ul.append(li);});
+    show("r-standings",st.mode!=="race");show("r-board",st.mode!=="race");fillBoard($("r-board"),st,st.i);
+    if(st.auto){const stalled=!touched(st,st.i),skip=hostOf(st)===uid&&(st.mode==="race"||st.mode==="stump"||st.mode==="clue");
       show("r-ready",false);show("b-ready-next",false);show("r-next",true);
-      $("r-next").textContent=stalled?"Nobody answered that one, so the game is paused.":(last?"Final scores in ":"Next question in ")+left+"…";
-      $("b-go-next").hidden=!(me&&stalled);$("b-go-next").disabled=!!pending["go:"+stageKey(st)];$("b-go-next").textContent="Continue";
+      $("r-next").textContent=stalled?"Nobody answered that one, so the game is paused.":nextText(st,t);
+      $("b-go-next").hidden=!(me&&(stalled||skip));$("b-go-next").disabled=!!pending["go:"+stageKey(st)];$("b-go-next").textContent=stalled?"Continue":"Move on now";
     }else{show("r-ready",true);show("r-next",false);$("b-go-next").textContent="Go without the others";
       readyUI(st,"b-ready-next","b-go-next",fillReady($("r-ready"),st),st.i>=st.order.length-1?"Ready for final scores":"Ready for the next one");}
   }
   if(st.phase==="final"){
     const s=standings(st,st.order.length-1),top=s[0],tie=s.filter(p=>top&&p.score===top.score);
-    $("f-n").textContent=st.order.length+" questions";
+    $("f-n").textContent=GAMES[st.mode].name;
     $("f-winner").textContent=!top?"No players":tie.length>1?"Tie: "+tie.map(p=>p.name).join(" & "):top.name+" wins";
     fillBoard($("f-board"),st,st.order.length-1);
     show("f-ready",false);show("b-ready-again",false);$("b-go-again").hidden=!me;$("b-go-again").className="btn";
     $("b-go-again").disabled=!!pending["go:"+stageKey(st)];$("b-go-again").textContent="Back to the lobby";
   }
 }
+function renderQ(st,ids,me,t){
+  const Q=itemOf(st,st.i),raw=Q.raw,key=st.round+":"+st.i,B=bucket(st,st.i),my=B.a[uid],C=clockOf(st,t),m=st.mode,race=m==="race",isCity=m==="clue"&&!!(raw&&raw.city),bet=!!C.bet;
+  if(key!==lastQ){lastQ=key;$("answer").value="";[0,1,2,3].forEach(n=>{$("part"+n).value="";});$("step").value="";warned="";raceMsg="";raceAt="";if(MAPS["q-map"]){MAPS["q-map"].reset();}needPick=true;}
+  const sending=!!pending["ans:"+key];
+  $("q-count").textContent=countLabel(st);$("q-cat").textContent=race?"":Q.c;
+  const say=C.lead?"Get ready…":bet?(st.betEnd!=null?"Bets are in…":"How sure are you about this category?"):race||m==="clue"?"":Q.q;
+  show("q-text",!!say);$("q-text").textContent=say;
+  show("q-clock",!race||C.lead||C.last);$("q-secs").textContent=String(C.s);$("q-bar").style.transform="scaleX("+C.f+")";
+  show("q-clues",m==="clue"&&!C.lead);if(m==="clue"&&!C.lead)fillClues($("q-clues"),st,C.k);
+  // Typed answers: trivia, closest to the pin, and naming a person.
+  const missed=m==="clue"&&!isCity&&B.m[uid]&&B.m[uid].k===C.k,typing=!isCity&&(m==="trivia"||m==="pin"||m==="clue"),trying=!!pending["try:"+key+":"+C.k];
+  show("answer-row",me&&typing&&!my&&!C.lead&&!sending&&!missed&&!trying);$("b-lock").disabled=!!C.over&&m!=="clue";
+  show("q-note",!!warned&&typing&&!my&&!C.lead);$("q-note").textContent=warned;
+  // The map
+  const mapOn=me&&isCity&&!my&&!C.lead&&!sending;show("map-box",mapOn);
+  if(mapOn){const M=mapFor("q-map",()=>render());if(needPick){needPick=false;M.reset();M.draw();}$("b-pin").disabled=!M.pick;$("b-pin").textContent=M.pick?"Lock in this spot for "+CLUE_PTS[C.k]:"Tap the map to drop your pin";}
+  // Stumpers: the bet, then one box per part of the answer
+  const bank=m==="stump"?bankAt(st,st.i-1,uid):0,f=B.b[uid];show("bet-box",me&&bet&&st.betEnd==null);
+  if(bet){$("bet-bank").textContent="You have "+fmt(bank)+". The category is "+Q.c+", and there "+(raw.A.length===1?"is one answer":"are "+raw.A.length+" answers")+" to find.";document.querySelectorAll("#bets button").forEach(b=>{const v=Number(b.dataset.f);b.setAttribute("aria-pressed",String(f===v));b.disabled=!!pending["bet:"+key];b.firstChild.textContent=fmt(stakeOf(bank,v));});}
+  show("parts-box",me&&m==="stump"&&!bet&&!C.lead&&!my&&!sending);
+  if(m==="stump")[0,1,2,3].forEach(n=>show("part"+n,!!raw&&n<raw.A.length));$("b-parts").disabled=!!C.over;
+  // The race
+  show("race-box",race&&me&&!C.lead);if(race&&me&&!C.lead)renderRace(st,raw,t);
+  const line=my?(isCity?"Pinned on clue "+(my.k+1)+" for up to "+CLUE_PTS[my.k]+".":"Locked in: "+my.t+(m==="clue"?" for "+CLUE_PTS[my.k]:"")):missed?"It's not "+B.m[uid].t+(C.k<4?". You can guess again on the next clue.":"."):sending||trying?"Sending…":"";
+  show("locked",!!line);$("locked").textContent=line;$("locked").className=missed&&!my?"bad":"";show("watching",!me);
+  const ul=$("q-status");ul.replaceChildren();ids.forEach(u=>{if(race){if(C.lead)return;const p=racer(st,u,t),li=el("li",p.fin!=null?"done lane":"lane");li.append(el("span","",label(st,u)),dots(p));ul.append(li);return;}
+    const inn=bet?B.b[u]!=null:!!B.a[u],out=m==="clue"&&!inn&&B.m[u]&&B.m[u].k===C.k;ul.append(el("li",inn?"done":out?"out":"",label(st,u)+(inn?" ✓":out?" ✗":" …")));});
+}
+function renderRace(st,raw,t){const p=racer(st,uid,t),fin=p.fin!=null,at=p.s+(fin?"f":"");
+  if(raceAt!==at){if(raceAt!=="")$("step").value="";raceAt=at;const L=p.log[p.s-1];raceMsg=L&&L.given?"Time's up on that one. It was "+raw.s[p.s-1].a+".":"";}
+  const ul=$("race-have");ul.replaceChildren();raw.s.slice(0,p.s).forEach((x,n)=>ul.append(el("li",p.log[n].given?"":"done",x.a)));show("race-have",p.s>0);
+  const X=p.s<5?raw.s[p.s]:raw.f,cold=Math.ceil(p.cold-t);
+  $("race-step").textContent=fin?"Done":p.s<5?"Puzzle "+(p.s+1)+" of 5":"The final";$("race-q").textContent=fin?"You finished "+ord(racePlaces(st,st.i).indexOf(uid)+1)+" in "+clock(p.fin-st.T)+".":X.q;
+  const wait=t-p.at,sent=!!pending["step:"+st.round+":"+p.s+":"+guessNo];
+  show("race-hint",!fin);$("race-hint").textContent=wait>=HINT_S?"Hint: "+X.h+(p.s<5?" The answer shows up in "+Math.max(0,Math.ceil(GIVE_S-wait))+".":""):"Hint in "+Math.ceil(HINT_S-wait);$("race-hint").className=wait>=HINT_S?"hint on":"hint";
+  show("step-row",!fin);$("b-step").disabled=sent||(p.s>=5&&cold>0);$("step").disabled=p.s>=5&&cold>0;
+  const msg=fin?"":p.s>=5&&cold>0?"Not it. You can try again in "+cold+".":raceMsg;show("race-msg",!!msg);$("race-msg").textContent=msg;}
 
 // ---------- Actions ----------
 function setHash(){location.hash=linkFor(tvMode).split("#")[1];}
@@ -805,11 +1204,26 @@ document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>act("cfg",{ty:
 function ready(ty){const st=view();if(!st||st.phase==="q")return;const k=stageKey(st);act(ty+":"+k,{ty:ty,k:k});}
 ["b-ready-lobby","b-ready-next","b-ready-again"].forEach(id=>$(id).onclick=()=>ready("ready"));
 ["b-go-lobby","b-go-next","b-go-again"].forEach(id=>$(id).onclick=()=>ready("go"));
-function lockIn(){const st=view();const t=$("answer").value.trim();if(!st||st.phase!=="q"||!t||!st.players[uid]||nowS()<st.T)return;act("ans:"+st.round+":"+st.i,{ty:"ans",r:st.round,i:st.i,t:t.slice(0,60)});}
+function lockIn(){const st=view();const t=$("answer").value.trim();if(!st||st.phase!=="q"||!t||!st.players[uid]||nowS()<st.T)return;const d={ty:"ans",r:st.round,i:st.i,t:t.slice(0,60)},it=itemOf(st,st.i);
+  if(st.mode==="pin"&&!pinRank(it.raw.L,t,it.n)){warned="“"+t.slice(0,30)+"” isn't on this list. Check the spelling or try another.";render();return;}
+  if(st.mode==="clue"){const k=clueIdx(st,nowS());$("answer").value="";act("try:"+st.round+":"+st.i+":"+k,d);return;}
+  act("ans:"+st.round+":"+st.i,d);}
+function now(mode){const st=view();return st&&st.phase==="q"&&st.mode===mode&&st.players[uid]?st:null;}
+$("b-pin").onclick=()=>{const st=now("clue"),M=MAPS["q-map"];if(!st||!M||!M.pick)return;act("ans:"+st.round+":"+st.i,{ty:"ans",r:st.round,i:st.i,la:Math.round(M.pick.la*1000)/1000,lo:Math.round(M.pick.lo*1000)/1000});};
+$("z-in").onclick=()=>{const M=MAPS["q-map"];if(M)M.zoom(1.7);};$("z-out").onclick=()=>{const M=MAPS["q-map"];if(M)M.zoom(1/1.7);};
+document.querySelectorAll("#bets button").forEach(b=>b.onclick=()=>{const st=now("stump");if(!st)return;const k="bet:"+st.round+":"+st.i;act(k,{ty:"bet",r:st.round,i:st.i,f:Number(b.dataset.f)}).then(()=>{delete pending[k];render();});});
+function lockParts(){const st=now("stump");if(!st||nowS()<askAt(st))return;const p=[0,1,2,3].filter(n=>!$("part"+n).hidden).map(n=>$("part"+n).value.trim().slice(0,60)).filter(Boolean);if(p.length)act("ans:"+st.round+":"+st.i,{ty:"ans",r:st.round,i:st.i,p:p});}
+$("b-parts").onclick=lockParts;[0,1,2,3].forEach(n=>$("part"+n).addEventListener("keydown",e=>{if(e.key!=="Enter")return;const x=$("part"+(n+1));if(x&&!x.hidden)x.focus();else e.target.blur();}));
+// Race answers are checked on the phone first, so a wrong guess gets an instant reply. Only right answers and tries at the final are sent.
+function lockStep(){const st=now("race"),t=$("step").value.trim();if(!st||!t)return;const T0=nowS(),p=racer(st,uid,T0),raw=itemOf(st,st.i).raw;if(T0<st.T||p.fin!=null)return;
+  if(p.s<5&&!isRight(t,raw.s[p.s])){raceMsg="Not “"+t.slice(0,30)+"”. Try again.";$("step").value="";render();return;}
+  if(p.s>=5&&T0<p.cold)return;raceMsg="";$("step").value="";guessNo++;act("step:"+st.round+":"+p.s+":"+guessNo,{ty:"step",r:st.round,i:st.i,s:p.s,t:t.slice(0,60)});}
+$("b-step").onclick=lockStep;$("step").addEventListener("keydown",e=>{if(e.key==="Enter")lockStep();});
+document.querySelectorAll("#games button").forEach(b=>b.onclick=()=>act("cfg",{ty:"cfg",mode:b.dataset.mode}).then(()=>{delete pending.cfg;render();}));
 $("b-lock").onclick=lockIn;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")lockIn();});
 $("b-share").onclick=async()=>{const url=linkFor(false);
-  try{if(navigator.share){await navigator.share({title:"Sports trivia night",text:"Join our sports trivia game!",url:url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
-  try{await navigator.clipboard.writeText("Join our sports trivia game! "+url);$("b-share").textContent="Invite copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
+  try{if(navigator.share){await navigator.share({title:"Trivia night",text:"Join our trivia game!",url:url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText("Join our trivia game! "+url);$("b-share").textContent="Invite copied";setTimeout(()=>{$("b-share").textContent="Share the invite link";},2000);}catch(e){$("link").select();}};
 $("link").onclick=()=>$("link").select();
 
 function start(){render();
