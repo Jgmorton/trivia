@@ -366,7 +366,7 @@ body.crowd .tv-lanes .dots{font-size:calc(var(--u)*3.2)}
   <div class="qmeta"><span>Final</span><span id="f-n"></span></div>
   <p class="answer-big" id="f-winner"></p>
   <ul class="rows board" id="f-board"></ul>
-  <div id="f-night" hidden><h3 id="f-title"></h3><ul class="rows board" id="f-nboard"></ul><p class="muted">First place earns 5, second 3, third 2, and everyone else who played 1.</p></div>
+  <div id="f-night" hidden><h3 id="f-title"></h3><ul class="rows board" id="f-nboard"></ul><p class="muted">First place earns 5, second 3 and third 1. Last place gets nothing, and neither does a zero.</p></div>
   <ul class="chips" id="f-ready"></ul>
   <button class="btn" id="b-ready-again">Ready for another game</button>
   <button class="btn ghost" id="b-go-again" hidden>Start without the others</button>
@@ -995,11 +995,11 @@ function advance(st,t,seed){
   else if(st.phase==="final"){st.round++;st.phase="lobby";st.i=-1;st.T=0;st.order=[];st.auto=false;st.lobbyAt=t;}
 }
 // The running scoreboard. A finished game pays by finishing order, so games on different scales count the same.
-const NIGHT_PTS=[5,3,2];
+const NIGHT_PTS=[5,3,1]; // last place never pays: two players pay only first, three pay first and second
 function tookPart(st,u){for(let k=0;k<st.order.length;k++){const B=st.ans[st.round+":"+k];if(!B)continue;if(B.a[u]||B.b[u]!=null||(B.p[u]&&(B.p[u].fin!=null||B.p[u].log.some(x=>!x.given))))return true;}return false;}
 function award(st){st.earned={};const S=standings(st,st.order.length-1).filter(p=>tookPart(st,p.id));if(S.length<2)return; // solo games don't count
   st.games++;const least=st.mode==="race"?1000:1;
-  S.forEach(p=>{const place=S.filter(o=>o.score>p.score).length,n=p.score>=least?NIGHT_PTS[place]||1:1,T=st.night[p.id]||(st.night[p.id]={pts:0,won:0,n:0});T.pts+=n;T.n++;T.name=p.name;if(place===0&&p.score>=least)T.won++;st.earned[p.id]=n;});}
+  S.forEach(p=>{const place=S.filter(o=>o.score>p.score).length,n=p.score>=least&&place<S.length-1?NIGHT_PTS[place]||0:0,T=st.night[p.id]||(st.night[p.id]={pts:0,won:0,n:0});T.pts+=n;T.n++;T.name=p.name;if(place===0&&p.score>=least)T.won++;st.earned[p.id]=n;});}
 function nightBoard(st){const a=Object.keys(st.night).map(u=>({id:u,name:st.players[u]?st.players[u].name:st.night[u].name,pts:st.night[u].pts,won:st.night[u].won,n:st.night[u].n,got:st.phase==="final"?st.earned[u]||0:0}));
   a.forEach(p=>p.rank=1+a.filter(o=>o.pts>p.pts).length);return a.sort((x,y)=>y.pts-x.pts||y.won-x.won||(x.name<y.name?-1:1));}
 // One player's move during a question, by game. Returns nothing; closes the question early once everyone is done.
@@ -1105,7 +1105,7 @@ const H0=readHash();
 let host=H0.d||dbHost(store("tv-db"))||dbHost(DEFAULT_DB),room=host?H0.room:"",tvMode=H0.tv,editDb=false;
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=24;
+const VER=25;
 function allItems(){return[].concat(POOL,CLUES,STUMPS,RACES);}
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");const cur=new Set(allItems().map(qid));return Array.isArray(a)?a.filter(x=>cur.has(x)):[];}catch(e){return[];}}
 // Remember what this phone has seen. When one game's supply is nearly used up, forget that game's items and start over.
