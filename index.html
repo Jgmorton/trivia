@@ -998,8 +998,9 @@ function advance(st,t,seed){
 const NIGHT_PTS=[5,3,1]; // last place never pays: two players pay only first, three pay first and second
 function tookPart(st,u){for(let k=0;k<st.order.length;k++){const B=st.ans[st.round+":"+k];if(!B)continue;if(B.a[u]||B.b[u]!=null||(B.p[u]&&(B.p[u].fin!=null||B.p[u].log.some(x=>!x.given))))return true;}return false;}
 function award(st){st.earned={};const S=standings(st,st.order.length-1).filter(p=>tookPart(st,p.id));if(S.length<2)return; // solo games don't count
+  st.night=Object.assign({},st.night); // a fresh copy: the page redraws from one stored state, so nothing in it may be changed in place
   st.games++;const least=st.mode==="race"?1000:1;
-  S.forEach(p=>{const place=S.filter(o=>o.score>p.score).length,n=p.score>=least&&place<S.length-1?NIGHT_PTS[place]||0:0,T=st.night[p.id]||(st.night[p.id]={pts:0,won:0,n:0});T.pts+=n;T.n++;T.name=p.name;if(place===0&&p.score>=least)T.won++;st.earned[p.id]=n;});}
+  S.forEach(p=>{const place=S.filter(o=>o.score>p.score).length,n=p.score>=least&&place<S.length-1?NIGHT_PTS[place]||0:0,T=st.night[p.id]=Object.assign({pts:0,won:0,n:0},st.night[p.id]);T.pts+=n;T.n++;T.name=p.name;if(place===0&&p.score>=least)T.won++;st.earned[p.id]=n;});}
 function nightBoard(st){const a=Object.keys(st.night).map(u=>({id:u,name:st.players[u]?st.players[u].name:st.night[u].name,pts:st.night[u].pts,won:st.night[u].won,n:st.night[u].n,got:st.phase==="final"?st.earned[u]||0:0}));
   a.forEach(p=>p.rank=1+a.filter(o=>o.pts>p.pts).length);return a.sort((x,y)=>y.pts-x.pts||y.won-x.won||(x.name<y.name?-1:1));}
 // One player's move during a question, by game. Returns nothing; closes the question early once everyone is done.
@@ -1105,7 +1106,7 @@ const H0=readHash();
 let host=H0.d||dbHost(store("tv-db"))||dbHost(DEFAULT_DB),room=host?H0.room:"",tvMode=H0.tv,editDb=false;
 let uid=store("tv-uid");if(!uid){uid=rid(10);store("tv-uid",uid);}
 let myName=store("tv-name")||"";$("name").value=myName;
-const VER=25;
+const VER=26;
 function allItems(){return[].concat(POOL,CLUES,STUMPS,RACES);}
 function loadSeen(){try{const a=JSON.parse(store("tv-seen")||"[]");const cur=new Set(allItems().map(qid));return Array.isArray(a)?a.filter(x=>cur.has(x)):[];}catch(e){return[];}}
 // Remember what this phone has seen. When one game's supply is nearly used up, forget that game's items and start over.
@@ -1194,7 +1195,7 @@ async function joinRoom(name){
   const ids=loadSeen().slice(-600);
   for(let i=0,n=0;i<ids.length;i+=150,n++){try{await send({ty:"seen",n:n,s:ids.slice(i,i+150).join("")});}catch(e){break;}}
 }
-function view(){if(!base)return null;const v=Object.assign({},base,{ans:Object.assign({},base.ans)});tick(v,nowS(),room);return v;}
+function view(){if(!base)return null;const v=Object.assign({},base,{ans:Object.assign({},base.ans)});const k=v.round+":"+v.i,B=v.ans[k];if(B){const p={};for(const u in B.p)p[u]=Object.assign({},B.p[u],{log:B.p[u].log.slice()});v.ans[k]=Object.assign({},B,{p:p});}tick(v,nowS(),room);return v;}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function label(st,u){return st.players[u].name+(u===uid?" (you)":"");}
 function fillBoard(ul,st,upto){ul.replaceChildren();standings(st,upto).forEach((p,i)=>{const li=el("li");const who=el("span","who");who.append(el("span","rank",(i+1)+"."),document.createTextNode(p.name+(p.id===uid?" (you)":"")));li.append(who,el("span","pts",st.mode==="race"?markOf(st,upto,p.id):fmt(p.score)));ul.append(li);});}
